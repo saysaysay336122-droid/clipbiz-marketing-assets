@@ -1,0 +1,8 @@
+{"stock": [
+ {"pexels": 6941383, "use": "j02 처음 2.3초", "title": "A Woman Looking the Humidifier while using a Smartphone"},
+ {"pexels": 6614775, "use": "j03 처음 2.3초", "title": "A Man Fell Asleep While Working"},
+ {"pexels": 35332817, "use": "j04 처음 2.3초", "title": "Flipping Calendar Pages in Motion"},
+ {"pexels": 6353331, "use": "j01 처음 2.3초", "title": "Man Checking his Wallet"}],
+ "license": "Pexels 무료 이용 조건(상업 이용과 편집 허용, 출처 표시 의무 없음). 실사 인물을 보증이나 후기처럼 쓰지 않음.",
+ "voice": "홍책사 목소리 세 조각(궁금하지, 그럼 들어와, 홍책사 한 수)은 w/261125/today/hcs_today1125.mp4 자체 제작 영상에서 잘라 씀",
+ "music": "tools/hcs_music.py 자체 합성"}

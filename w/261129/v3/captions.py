@@ -10,8 +10,8 @@ sys.path.insert(0, str(HERE))
 from v3 import TABLES, JIKS, YEARS, goods, rest, ORDER  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261129/v3"
-NOTE_T = "AI로 만든 가상인물이에요. 재미와 자기 성찰을 위한 풀이예요."
-NOTE_J = "앞부분 실사 장면은 Pexels 무료 영상이고, 홍책사는 AI로 만든 가상인물이에요. 재미와 자기 성찰을 위한 풀이예요."
+NOTE_T = "홍책사는 가상인물이에요. 재미와 자기 성찰을 위한 풀이예요."
+NOTE_J = "앞부분 실사 장면은 Pexels 무료 영상이고, 홍책사는 가상인물이에요. 재미와 자기 성찰을 위한 풀이예요."
 PROFILE = "프로필(채널 이름)을 누르면 바로 가는 링크가 있어요."
 TAGS = "#2027운세 #띠별운세 #신년운세 #정미년 #홍책사"
 YT_TAGS = ["2027운세", "띠별운세", "신년운세", "정미년", "2027년운세", "띠운세", "가족운세", "사주", "홍책사직언", "홍책사"]
@@ -158,7 +158,7 @@ T = {
                 info="\n".join([f"뱀띠({yrs('뱀')}년생): 같은 방향 글자. 혼자 끙끙대지 말고 같이.",
                                 f"토끼띠({yrs('토끼')}년생): 같은 편 글자. 미뤄 둔 일, 꺼내요.",
                                 f"돼지띠({yrs('돼지')}년생): 같은 편 글자. 사람 모이는 자리에 가요.",
-                                f"말띠({yrs('말')}년생): 짝이 맞는 글자. 둘이 하면 빨라요."]),
+                                "넷째 칸은 영상 끝에서 열려요."]),
                 why="2027년 글자 미(未)와 같은 편(삼합), 짝(육합), 같은 방향(방합)인 띠예요.",
                 share="가족 중에 있으면 이 띠예요. 단톡방에는 이 영상 하나면 돼요.",
                 comment="넷째 칸, 무슨 띠일 줄 알았어요?",
@@ -229,10 +229,9 @@ def build():
                                                                               NOTE_J if isj else NOTE_T, c.get("tags", TAGS)]
         text = "\n\n".join(parts)
         th_reply = f"{cta} {utm(vid, date, 'threads', c['slug'])}\n재미와 자기 성찰을 위한 풀이예요."
-        th_text = c["th"] + "\n(" + ("홍책사는 AI로 만든 가상인물" if isj else "AI로 만든 가상인물") + ")\n#" + (
-            "사주" if isj else "띠별운세")
+        th_text = c["th"] + "\n#" + ("사주" if isj else "띠별운세")
         out.append(dict(id=vid, date=date, main=IDS[vid][0], threads=IDS[vid][1], text=text, comment=c["comment"],
-                        media=f"{RAW}/out/hcs_v3_{vid}.mp4", cover=f"{RAW}/cover/hcs_v3_{vid}_cover.jpg", alt=c["alt"],
+                        media=f"{RAW}/out/hcs_v3b_{vid}.mp4", cover=f"{RAW}/cover/hcs_v3b_{vid}_cover.jpg", alt=c["alt"],
                         yt=c["yt"], fb=c["fb"], ytags=c.get("ytags", YT_TAGS), th_text=th_text, th_reply=th_reply))
     return out
 

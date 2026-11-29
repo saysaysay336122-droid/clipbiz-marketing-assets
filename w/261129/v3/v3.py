@@ -170,6 +170,13 @@ def ai_label(d, s="AI로 만든 가상인물", y=236):
     d.text((53, y + 4), s, font=lf, fill=(240, 236, 228))
 
 
+def small_label(d, right, y, s="가상인물"):
+    """공정위 추천·보증 심사지침(2026-06-01): 가상인물이 나오는 동안 인물 가까이에 '가상인물'. 크기는 읽히는 최소로."""
+    f = font(SANS, 28)
+    w = tw(d, s, f)
+    d.text((right - w, y), s, font=f, fill=(245, 242, 235, 210), stroke_width=2, stroke_fill=(0, 0, 0, 150))
+
+
 def pill(d, x, y, s, size=36, fill=GOLD, color=BG):
     f = font(SANS_B, size)
     w = tw(d, s, f)
@@ -291,7 +298,7 @@ def table_overlay(v, L, t, total):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     fade_panel(d, L["top"], 200)
-    ai_label(d, y=560)
+    small_label(d, 1036, 588)
     pill(d, X0, L["title_y"], v["tag"])
     y = L["title_y"] + 84
     t1 = font(SERIF, 58)
@@ -399,8 +406,7 @@ def hook_overlay(j):
     for y in range(520, 1180):
         a = int(120 * (1 - abs(y - 850) / 330))
         d.line([(0, y), (W, y)], fill=(0, 0, 0, max(0, a)))
-    ai_label(d, "실사 영상은 Pexels, 홍책사는 AI로 만든 가상인물")
-    pill(d, X0, 600, "홍책사 직언")
+    pill(d, X0, 600, "홍책사 직언")  # 실사 구간에는 가상인물이 없어 표기하지 않는다
     hf = fit(d, j["hook"], SERIF, 96, XMAX - X0 + 50, 64)
     y = 700
     for k, s in enumerate(j["hook"]):
@@ -413,7 +419,7 @@ def panel_overlay(tag, big, acc=None, body=None, end=False, url_alpha=255):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     fade_panel(d, 1100, 170)
-    ai_label(d)
+    small_label(d, 1036, 1010)
     y = 1070
     pill(d, X0, y, tag)
     y += 100
@@ -509,7 +515,7 @@ def finish(vid, silent, total, ev, voices, music):
     m = json.loads(js)
     af = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
           f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000")
-    out = OUT / f"hcs_v3_{vid}.mp4"
+    out = OUT / f"hcs_v3b_{vid}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-c:v", "libx264", "-preset", "veryfast", "-b:v", "5000k",
                     "-maxrate", "6500k", "-bufsize", "10000k", "-pix_fmt", "yuv420p", "-af", af, "-ac", "2", "-c:a", "aac",
                     "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)

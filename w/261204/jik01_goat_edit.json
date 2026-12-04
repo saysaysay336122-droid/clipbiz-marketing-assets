@@ -1,0 +1,290 @@
+{
+ "title": "홍책사 직언 01 양띠(79 91 03년생) 편집판",
+ "target_sec": 20.2,
+ "reserve_ratio": 0.25,
+ "characters": {
+  "hong": {
+   "name": "홍책사",
+   "face": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_01270877f3174713ad984cf5576307b2/output/output_0.png",
+   "fixed": "인물 홍책사: 30대 후반 한국 남성 카페 사장, 검은 터틀넥과 남색 앞치마, 단정한 짧은 머리, 차분하고 깊은 눈빛, 참고 사진 얼굴과 똑같이.",
+   "voice": "30대 후반 남성의 낮고 차분한 바리톤, 느리고 여유 있는"
+  }
+ },
+ "sets": {
+  "cafe": {
+   "model": "nano-banana-pro",
+   "desc": "오후 2시 동네 카페 카운터 뒤. 부드러운 햇빛이 창으로 비스듬히 들어오고, 원목 카운터와 크림색 벽, 뒤쪽에 원두 유리병과 잔이 흐리게. 간판, 메뉴판, 병 라벨에 글자 없음.",
+   "url": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_b8a196214016480a8022a02c4e7b0ab0/output/output_0.png"
+  }
+ },
+ "style": {
+  "still": "실사 한국 드라마 한 장면, 한 장의 단일 장면, 분할 화면 없음, 85mm 렌즈, 얕은 심도, 부드러운 옆빛, 자연스러운 피부결, 따뜻한 색감, 과한 보정 없음, 화면에 글자와 자막과 로고 없음.",
+  "video": "실사 한국 드라마, 9:16 세로, 720p, 85mm 렌즈 느낌, 얕은 심도, 부드러운 옆빛, 자연스러운 피부결과 움직임, 배경음악 없음, 화면에 글자와 자막과 로고 없음.",
+  "negative": "자막, 글자, 워터마크, 로고, 얼굴 변형, 다른 얼굴로 바뀜, 손가락 왜곡, 과한 보정, 만화풍, 배경음악, 다른 사람 목소리, 장면 전환"
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t": [
+    0.0,
+    2.9
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.0,
+    2.9
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "양띠분들, 이거 맞죠?",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "가슴 위 클로즈업, 정면 눈높이.",
+   "camera": "고정, 아주 천천히 앞으로.",
+   "still": "홍책사가 카운터 뒤에 서서 카메라를 똑바로 보며 입꼬리만 살짝 올린 얼굴, 두 손은 화면 아래 밖, 엽전은 보이지 않는다.",
+   "action": "0~0.3초 눈썹을 살짝 올리고 바로 말한다, 말 끝에 고개를 아주 조금 기울인다.",
+   "caption": "79, 91, 03년생\n양띠, 이거 맞죠?",
+   "sfx": [
+    [
+     0.0,
+     "pop",
+     0.8
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/A_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg",
+   "head": true
+  },
+  {
+   "id": "S2",
+   "t": [
+    2.9,
+    5.8
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.6,
+    3.5
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "부탁받으면 일단 응부터 해요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "허리 위 미디엄 클로즈업, 카메라가 오른쪽 15도에서.",
+   "camera": "고정.",
+   "still": "홍책사가 카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울여 눈을 맞춘 얼굴, 엽전은 보이지 않는다.",
+   "action": "알겠다는 듯 고개를 한 번 끄덕이며 말한다.",
+   "caption": "부탁받으면\n일단 '응'부터",
+   "sfx": [
+    [
+     2.9,
+     "tick",
+     0.6
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/B_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/e7dcede9f7fb4acc823c1e88f986576a/jik01_goat_B_crop.jpg"
+  },
+  {
+   "id": "S3",
+   "t": [
+    5.8,
+    8.35
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.35,
+    2.9
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "그래 놓고 집에 와서 후회하죠.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "가슴 위 클로즈업, 정면 눈높이.",
+   "camera": "고정.",
+   "still": "홍책사가 카운터 뒤에 서서 카메라를 똑바로 보며 입꼬리만 살짝 올린 얼굴, 두 손은 화면 아래 밖, 엽전은 보이지 않는다.",
+   "action": "말하며 짧게 웃고 어깨를 살짝 들썩인다.",
+   "caption": "그래 놓고\n집에 와서 후회",
+   "sfx": [
+    [
+     5.8,
+     "tick",
+     0.6
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/A_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg"
+  },
+  {
+   "id": "S4",
+   "t": [
+    8.35,
+    10.85
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    1.1,
+    3.6
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "근데 내년이 양띠 해예요.",
+   "cue": 0.5,
+   "audio": true,
+   "framing": "허리 위 미디엄 클로즈업, 카메라가 오른쪽 15도에서.",
+   "camera": "0.5초부터 얼굴 쪽으로 천천히 다가간다.",
+   "still": "홍책사가 카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울여 눈을 맞춘 얼굴, 엽전은 보이지 않는다.",
+   "action": "0~0.4초 잠깐 멈췄다가 눈을 반짝이며 또박또박 말한다.",
+   "caption": "2027 정미년\n양띠의 해예요",
+   "sfx": [
+    [
+     8.35,
+     "scratch",
+     0.9
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/B_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/e7dcede9f7fb4acc823c1e88f986576a/jik01_goat_B_crop.jpg",
+   "head": true,
+   "basis": "근거: 2027년 글자 미(未)가 양띠 글자와 같아요",
+   "head_y": 120
+  },
+  {
+   "id": "S5",
+   "t": [
+    10.85,
+    15.35
+   ],
+   "kind": "video",
+   "gen_sec": 5,
+   "use": [
+    0.1,
+    4.6
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "한 수 드릴게요. 다 하려 말고, 하나만 크게.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "가슴 위 클로즈업, 오른손에 엽전.",
+   "camera": "고정, 아주 천천히 앞으로.",
+   "still": "카운터 앞 홍책사가 오른손 엄지와 검지로 가운데 네모 구멍이 뚫린 놋쇠 엽전 하나를 얼굴 옆에 들고 미소 짓는다.",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_e8d97cce5d5d43f2b3e5db59bce311dd/output/output_0.png",
+   "action": "엽전을 든 채 말하고, 마지막 말에서 엽전을 카메라 쪽으로 살짝 내민다.",
+   "caption": "다 하려 말고\n하나만 크게",
+   "sfx": [
+    [
+     10.85,
+     "chime",
+     0.7
+    ],
+    [
+     14.95,
+     "coin",
+     0.8
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/C.png",
+   "low_y": 1560
+  },
+  {
+   "id": "S6",
+   "t": [
+    15.35,
+    17.2
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.15,
+    2.0
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "요약은 무료로 봐요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "가슴 위 클로즈업, 정면 눈높이.",
+   "camera": "고정.",
+   "still": "홍책사가 카운터 뒤에 서서 카메라를 똑바로 보며 입꼬리만 살짝 올린 얼굴, 두 손은 화면 아래 밖, 엽전은 보이지 않는다.",
+   "action": "부드럽게 웃으며 말하고 고개를 한 번 끄덕인다.",
+   "caption": "내 생일로 보는 2027\n요약은 무료",
+   "sfx": [],
+   "src_still": "/home/claude/jik01/stills/A_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg"
+  },
+  {
+   "id": "S7",
+   "t": [
+    17.2,
+    20.2
+   ],
+   "kind": "comp",
+   "note": "끝 화면: 엽전, hongchaksa.kr/2027, '2027 한 수', 가상인물 표기",
+   "caption": "hongchaksa.kr/2027",
+   "sfx": [
+    [
+     17.2,
+     "logo",
+     0.9
+    ]
+   ],
+   "bg": "/home/claude/jik01/stills/C.png"
+  }
+ ],
+ "stills_new": {
+  "A": {
+   "job": "mcp_b8785fa816b24c99b3695e1811f09ef4",
+   "crop": [
+    286,
+    300,
+    1266,
+    2042
+   ],
+   "url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg"
+  },
+  "B": {
+   "job": "mcp_0275f96b04d64bbfb7229bae2fa97bee",
+   "crop": [
+    340,
+    90,
+    1460,
+    2081
+   ],
+   "url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/e7dcede9f7fb4acc823c1e88f986576a/jik01_goat_B_crop.jpg"
+  }
+ },
+ "jobs": {
+  "S1": "mcp_8094d853e6304e9a9ac1244393d472e1",
+  "S2": "mcp_51c5904669fc478eb2a4fbf11059ee35",
+  "S3": "mcp_c9481c54a1ed4c49b1ba0d0069f66df0",
+  "S4": "mcp_d4faf9466b85455e8b55f22d24231664",
+  "S5": "mcp_7a92bf270fd8435baf5196c0172ea8c9",
+  "S6": "mcp_843febe5574f441f963021bec2496bc1",
+  "S1_mini_test": "mcp_cb7f44f367d344b4bf0e9a642c3f05c1"
+ }
+}

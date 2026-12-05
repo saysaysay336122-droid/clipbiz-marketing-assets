@@ -7,7 +7,7 @@
 카드 키: theme, series, foot, brand(서비스 이름), mark(한자), slides
 표지 키: chip, hook, sub, stat(큰 숫자, 선택), hero(사진 경로, 선택), variant(b2b 표지 색: navy, orange, paper)
 본문 장 종류: point, table, grid, list, cta (render_info.py 와 같은 키)
-출력: <ID>_v2_<번호>.png(1080x1350), --short 면 <ID>_v2_s<번호>.png(1080x1920)
+출력: <ID>_<tag>_<번호>.png(1080x1350), --short 면 <ID>_<tag>_s<번호>.png(1080x1920). --tag=v3 처럼 판 이름을 줄 수 있다(기본 v2)
 """
 import base64
 import html
@@ -291,6 +291,7 @@ def main():
     out = Path(sys.argv[2])
     short = "--short" in sys.argv
     only = [a for a in sys.argv[3:] if not a.startswith("--")]
+    tag = next((a.split("=", 1)[1] for a in sys.argv[3:] if a.startswith("--tag=")), "v2")
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -308,7 +309,7 @@ def main():
                     over = pg.evaluate("() => {let m=0; document.querySelectorAll('.mid').forEach(e=>{m=Math.max(m,e.scrollHeight-e.clientHeight)}); return m}")
                     if over > 2:
                         print(f"넘침 {cid} {i} {'s' if sh else ''} {over}px", file=sys.stderr)
-                    pg.screenshot(path=str(out / f"{cid}_v2_{'s' if sh else ''}{i}.png"))
+                    pg.screenshot(path=str(out / f"{cid}_{tag}_{'s' if sh else ''}{i}.png"))
             pg.close()
         b.close()
 

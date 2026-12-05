@@ -4,7 +4,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from music import make_track
 
-spec = json.loads(Path("cards_v2_spec.json").read_text(encoding="utf-8"))
+import os
+TAG = os.environ.get("TAG", "v2")
+spec = json.loads(Path(f"cards_{TAG}_spec.json").read_text(encoding="utf-8"))
 X = 0.35
 
 def dur(s):
@@ -24,7 +26,7 @@ def build(cid, style):
         n = int(round(d * 30))
         seg = tmp / f"{i}.mp4"
         vf = (f"scale=2160:3840,zoompan=z='1+0.035*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps=30,format=yuv420p")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d}", "-i", f"out/{cid}_v2_s{i}.png", "-vf", vf,
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d}", "-i", f"out/{cid}_{TAG}_s{i}.png", "-vf", vf,
                         "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(seg)], check=True)
         segs.append((seg, n / 30))
     # 교차 전환
@@ -39,7 +41,7 @@ def build(cid, style):
     total = sum(d for _, d in segs) - X * (len(segs) - 1)
     wav = tmp / "m.wav"
     make_track(total + 0.5, str(wav), style=style, seed=hash(cid) % 97)
-    out = Path(f"short/{cid}_v2_short.mp4")
+    out = Path(f"short/{cid}_{TAG}_short.mp4")
     pre = tmp / "pre.mp4"
     out.parent.mkdir(exist_ok=True)
     fc.append(f"[{len(segs)}:a]atrim=0:{total:.3f},afade=t=in:d=0.3,afade=t=out:st={total-1.2:.3f}:d=1.2,volume=0.55,loudnorm=I=-16:TP=-2,alimiter=limit=0.7:level=false[a]")

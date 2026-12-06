@@ -397,7 +397,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for sh in ([False, True] if short else [False]):
+        for sh in (([True] if "--shortonly" in sys.argv else [False, True]) if short else [False]):
             W, H = (1080, 1920) if sh else (1080, 1350)
             pg = b.new_page(viewport={"width": W, "height": H})
             for cid, card in spec.items():

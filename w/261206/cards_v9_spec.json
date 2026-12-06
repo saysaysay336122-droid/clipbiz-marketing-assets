@@ -1096,7 +1096,7 @@
     "type": "cover",
     "chip": "작은 회사 대표님께",
     "hook": "직원 20명 회사도\n**받을 수 있는** 돈",
-    "sub": "의무고용 대상이 아니어도 신청할 수 있는 장려금, 기준과 단가",
+    "sub": "직원 20명이 장애인 3명을 고용하면 2명분이 장려금 계산 대상입니다",
     "variant": "navy",
     "stat": "20명",
     "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/IC01.jpg"
@@ -1261,7 +1261,7 @@
     "type": "cover",
     "chip": "적자 회사 체크",
     "hook": "안 돌리는 설비도\n**돈은 계속**\n나갑니다",
-    "sub": "적자 회사라면 사람보다 창고부터 엽니다",
+    "sub": "자리, 관리, 보험, 점검. 서 있는 설비가 쓰는 돈 네 가지",
     "variant": "navy",
     "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/mc02.jpg",
     "pos": "45%"
@@ -2037,7 +2037,7 @@
     "type": "cover",
     "chip": "설비 매각 체크",
     "hook": "같은 기계,\n누구는 **제값을** 받고\n누구는 깎일까요",
-    "sub": "사는 쪽이 모르면 깎습니다. 값을 지키는 정보 네 가지",
+    "sub": "노벨상 '레몬 시장' 이론, 값을 지키는 정보 네 가지",
     "variant": "navy",
     "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/v5_lemon.jpg",
     "pos": "55%"
@@ -2435,7 +2435,7 @@
     "type": "cover",
     "chip": "대표님 질문",
     "hook": "우리가 낸 부담금,\n**다른 회사**\n장려금으로",
-    "sub": "벌금도 세금도 아닌 돈, 기금을 거쳐 어디로 가는지 따라가 봤습니다",
+    "sub": "벌금도 세금도 아닌 돈, 고용한 회사의 장려금으로 돌아갑니다",
     "variant": "paper",
     "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AN05.jpg"
    },

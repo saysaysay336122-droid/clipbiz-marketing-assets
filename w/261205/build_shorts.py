@@ -55,4 +55,4 @@ def build(cid, style):
     print(cid, round(total, 1), out.stat().st_size)
 
 for cid in sys.argv[1:]:
-    build(cid, "playful" if cid.startswith("HC") else "bright")
+    build(cid, "playful" if cid.startswith(("HC", "HN")) else "bright")

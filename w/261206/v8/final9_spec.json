@@ -1,0 +1,543 @@
+{
+ "HC01": {
+  "theme": "hcs",
+  "series": "궁금한 사주",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "雙",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 01",
+    "hook": "쌍둥이는\n**사주도 똑같을까요**",
+    "sub": "답은 '대부분 같아요'. 그런데 사는 모습은 왜 다를까요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/HC01.jpg",
+    "pos": "50%"
+   }
+  ],
+  "topic": "쌍둥이 사주"
+ },
+ "HC09": {
+  "theme": "hcs",
+  "series": "궁금한 사주",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "命",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 02",
+    "hook": "사주는 왜\n**잘 맞는다고**\n느껴질까요",
+    "sub": "누구에게나 맞는 말이 내 얘기로 들리는 이유 세 가지",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/HC09.jpg",
+    "pos": "60%",
+    "shade": true
+   }
+  ],
+  "topic": "사주는 왜 맞을까"
+ },
+ "HC05": {
+  "theme": "hcs",
+  "series": "돈복 이야기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "財",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 03",
+    "hook": "돈복 없는 사주라는 말,\n**반만 맞아요**",
+    "sub": "재물 글자가 하나도 없는 사주는 정말 있어요. 그다음이 중요해요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC05.jpg",
+    "pos": "62%",
+    "shade": true
+   }
+  ],
+  "topic": "돈복"
+ },
+ "HC03": {
+  "theme": "hcs",
+  "series": "사주 이야기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "馬",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 04",
+    "hook": "'**사주가 세다**'는\n말을 들었다면",
+    "sub": "나쁜 사주는 없어요. 읽는 방법이 다를 뿐이에요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC03.jpg"
+   }
+  ],
+  "topic": "사주가 안 좋다는 말"
+ },
+ "HC04": {
+  "theme": "hcs",
+  "series": "궁금한 풍속",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "符",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 05",
+    "hook": "**부적**, 사기 전에\n이것부터 보세요",
+    "sub": "신라 처용 그림부터 입춘대길까지, 붙인 이유와 효과",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC04.jpg",
+    "pos": "60%",
+    "dim": 0.85
+   }
+  ],
+  "topic": "부적"
+ },
+ "HC07": {
+  "theme": "hcs",
+  "series": "궁금한 운세",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "卦",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 06",
+    "hook": "내 고민엔\n사주일까,\n**타로일까**",
+    "sub": "사주, 타로, 주역, 별자리는 보는 것부터 달라요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC07.jpg"
+   }
+  ],
+  "topic": "사주 타로 주역 별자리 비교"
+ },
+ "HC02": {
+  "theme": "hcs",
+  "series": "운 이야기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "福",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 07",
+    "hook": "사주 좋은 사람도\n**놓치기 쉬운**\n습관 세 가지",
+    "sub": "좋은 때 미루기, 남 탓, 가벼운 약속. 하나만 골라 오늘 고쳐 보세요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/HC02.jpg",
+    "pos": "50%",
+    "shade": true
+   }
+  ],
+  "topic": "좋은 사주도 새는 습관"
+ },
+ "HC06": {
+  "theme": "hcs",
+  "series": "궁금한 사주",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "史",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 08",
+    "hook": "조선에선 사주가\n**공무원 시험**\n과목이었어요",
+    "sub": "하늘과 날짜를 맡은 관청, 관상감 관리를 뽑던 시험 이야기",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/hc04.jpg",
+    "pos": "50%",
+    "dim": 0.75
+   }
+  ],
+  "topic": "사주의 역사"
+ },
+ "HC10": {
+  "theme": "hcs",
+  "series": "궁합 이야기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "合",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 09",
+    "hook": "궁합 안 맞는다는 말,\n사주에선 **이렇게** 풀어요",
+    "sub": "잘 맞는 궁합의 기준과, 부딪히는 곳을 미리 아는 법",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC10.jpg"
+   }
+  ],
+  "topic": "궁합 안 맞는 사람과 결혼"
+ },
+ "HC08": {
+  "theme": "hcs",
+  "series": "한 수 이야기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "手",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 10",
+    "hook": "큰 고민 생기면\n**누구한테 먼저**\n전화하나요",
+    "sub": "마음이 급하면 친구, 길이 급하면 선배. 그럼 가족은요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HC08.jpg"
+   }
+  ],
+  "topic": "인생의 한 수"
+ },
+ "HN01": {
+  "theme": "hcs",
+  "series": "궁금한 절기",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "復",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 11",
+    "hook": "동지 팥죽 먹어야\n**한 살 더** 먹는다고요?",
+    "sub": "오늘은 동지. 옛사람들이 작은 설이라 부른 날이에요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/hc06.jpg",
+    "pos": "55%",
+    "dim": 0.8
+   }
+  ],
+  "topic": "1년 중 가장 긴 밤인 동지, 옛사람들은 왜 여기서 새해가 시작된다고 봤을까요?"
+ },
+ "HN02": {
+  "theme": "hcs",
+  "series": "숫자로 보는 사주",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "同",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 12",
+    "hook": "**23명만** 모여도\n생일 같은 사람이\n있을 확률은?",
+    "sub": "정답을 들으면 단톡방에 생일부터 물어보게 돼요",
+    "stat": "23명",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HN02.jpg"
+   }
+  ],
+  "topic": "23명만 모여도 생일 같은 사람이 있을 확률, 몇 퍼센트일까요? 정답은 50.7%예요."
+ },
+ "HN03": {
+  "theme": "hcs",
+  "series": "궁금한 궁합",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "合",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 13",
+    "hook": "닮아서 끌릴까,\n**달라서** 끌릴까",
+    "sub": "크리스마스이브, 커플끼리 한 번은 꼭 다투는 질문",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/v5_cups.jpg",
+    "pos": "60%",
+    "dim": 0.9
+   }
+  ],
+  "topic": "닮아서 끌릴까요, 달라서 끌릴까요? 커플끼리 한 번은 꼭 다투는 질문이에요."
+ },
+ "HN04": {
+  "theme": "hcs",
+  "series": "궁금한 운",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "運",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 14",
+    "hook": "운 좋은 사람은\n**정말 따로** 있을까요",
+    "sub": "심리학자가 건넨 신문 한 부, 둘째 장에 답이 있었어요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/HN04.jpg",
+    "pos": "50%",
+    "dim": 1.0,
+    "shade": true
+   }
+  ],
+  "topic": "운 좋은 사람은 정말 따로 있을까요? 400명을 관찰한 심리학자가 신문 한 부로 답을 냈어요."
+ },
+ "HN05": {
+  "theme": "hcs",
+  "series": "궁금한 성격",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "血",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 15",
+    "hook": "A형은 꼼꼼하다는 말,\n왜 **내 얘기** 같을까요",
+    "sub": "혈액형 성격, 1만 명 넘게 조사한 연구가 내린 답",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HN05.jpg"
+   }
+  ],
+  "topic": "A형은 꼼꼼하다는 말, 왜 내 얘기 같을까요? 일본과 미국에서 1만 명 넘게 조사한 연구가 있어요."
+ },
+ "HN06": {
+  "theme": "hcs",
+  "series": "궁금한 운",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "禍",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 16",
+    "hook": "나쁜 일은 왜\n**꼭 한꺼번에**\n올까요",
+    "sub": "옛말 화불단행, 숫자로 따져 보니 확률의 모양이었어요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HN06.jpg"
+   }
+  ],
+  "topic": "왜 나쁜 일은 한꺼번에 몰려올까요? 옛말 화불단행, 숫자로 따져 봤어요."
+ },
+ "HN07": {
+  "theme": "hcs",
+  "series": "연말에 궁금한 것",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "時",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 17",
+    "hook": "나이 들수록\n**1년이 빨라지는**\n이유",
+    "sub": "5살에게 1년은 인생의 20%, 50살에게는 2%예요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261205/hero/hc03.jpg",
+    "pos": "50%",
+    "dim": 0.8
+   }
+  ],
+  "topic": "나이 들수록 1년이 빨라지는 이유, 과학자들도 오래 궁금해했어요."
+ },
+ "HN08": {
+  "theme": "hcs",
+  "series": "새해 궁금증",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "未",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 18",
+    "hook": "**1월 1일에** 태어나면\n무슨 띠일까요",
+    "sub": "2027년 양띠는 1월 1일에 시작하지 않아요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/HN08.jpg",
+    "pos": "45%",
+    "dim": 0.8
+   }
+  ],
+  "topic": "2027년 1월 1일에 태어나면 무슨 띠일까요? 사주로는 양띠가 아니라 말띠예요."
+ },
+ "HN09": {
+  "theme": "hcs",
+  "series": "새해 첫날",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "三",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 19",
+    "hook": "새해 결심,\n**21일만** 버티면\n습관이 될까요",
+    "sub": "런던대 연구진이 잰 중간값은 21일의 세 배가 넘어요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/HN09.jpg"
+   }
+  ],
+  "topic": "새해 결심, 21일만 버티면 습관이 될까요? 런던대 연구진이 직접 잰 날짜는 따로 있어요."
+ },
+ "HN10": {
+  "theme": "hcs",
+  "series": "궁금한 성격",
+  "foot": "<b>홍책사</b> hongchaksa.kr",
+  "brand": "홍책사",
+  "mark": "知",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "홍책사 상식 20",
+    "hook": "MBTI랑 **사주**,\n뭐가 더 잘 맞을까요",
+    "sub": "하나는 5주 만에 바뀌고, 하나는 평생 그대로예요",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/HN10.jpg"
+   }
+  ],
+  "topic": "MBTI랑 사주, 뭐가 더 잘 맞을까요? 하나는 5주 만에 바뀌고 하나는 평생 그대로예요."
+ },
+ "AC01": {
+  "theme": "b2b",
+  "series": "비용절감왕",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "인사, 재무 담당자",
+    "hook": "직원 100명 넘는 회사,\n1월 부담금 **줄이는 법**\n세 가지",
+    "sub": "기한 안에 한 번에 내면 3%, 거래처 바꾸면 감면, 중증장애인은 2명으로",
+    "variant": "navy",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/AC01.jpg",
+    "pos": "30%"
+   }
+  ],
+  "topic": "비용절감왕"
+ },
+ "AC03": {
+  "theme": "b2b",
+  "series": "적자 회사 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "재무팀 체크",
+    "hook": "적자 회사도\n**꼬박꼬박** 내는 돈",
+    "sub": "100명 이상이면 이익과 상관없이 냅니다. 비용으로도 빼지 못합니다",
+    "variant": "paper",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/AC03.jpg"
+   }
+  ],
+  "topic": "적자 회사도 내는 돈"
+ },
+ "AC04": {
+  "theme": "b2b",
+  "series": "구매 담당자 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "구매 담당자 체크",
+    "hook": "복사용지 거래처만\n바꿨을 뿐인데\n**부담금이** 줄어든다면",
+    "sub": "장애인표준사업장과 거래하면 감면을 신청할 수 있습니다(연계고용)",
+    "variant": "orange",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/AC04.jpg",
+    "pos": "20%"
+   }
+  ],
+  "topic": "거래처 바꾸기(연계고용)"
+ },
+ "AC05": {
+  "theme": "b2b",
+  "series": "인사담당자 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "인사담당자 체크",
+    "hook": "1명을 뽑았는데\n**2명으로**\n쳐 준다고요",
+    "sub": "월 60시간 기준부터 소수점 처리까지, 인원 세는 규칙 다섯 가지",
+    "variant": "navy",
+    "stat": "2배",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AC05.jpg"
+   }
+  ],
+  "topic": "1명을 2명으로"
+ },
+ "IC02": {
+  "theme": "b2b",
+  "series": "채용 담당자 체크",
+  "foot": "<b>하이클립</b> hiclip.kr",
+  "brand": "하이클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "채용 담당자 체크",
+    "hook": "공고마다 붙는\n**'운전면허 필수'**,\n혹시 습관인가요",
+    "sub": "공고 자격 요건, 직무에 꼭 필요한 것만 남기는 세 가지 점검",
+    "variant": "paper",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/IC02.jpg",
+    "pos": "100%"
+   }
+  ],
+  "topic": "운전면허 필수 습관"
+ },
+ "MC01": {
+  "theme": "b2b",
+  "series": "연말 설비 정리",
+  "foot": "<b>클립마켓</b> clipmarket.kr",
+  "brand": "클립마켓",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "연말 설비 정리",
+    "hook": "창고 속 **계륵 설비**,\n12월에 팔면\n이용료 0원",
+    "sub": "1년 넘게 안 돌린 설비, 12월 31일 체결분까지 이용료를 받지 않습니다",
+    "variant": "navy",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/MC01.jpg",
+    "pos": "50%"
+   }
+  ],
+  "topic": "계륵 설비 송년회비"
+ },
+ "MN01": {
+  "theme": "b2b",
+  "series": "설비 담당자 체크",
+  "foot": "<b>클립마켓</b> clipmarket.kr",
+  "brand": "클립마켓",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "설비 담당자 체크",
+    "hook": "비싸게 산 설비라\n못 판다고요?\n**그 생각이 손해입니다**",
+    "sub": "따질 것은 샀던 값이 아니라 지금 팔면 받을 값입니다",
+    "variant": "orange",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos9/MN01.jpg"
+   }
+  ],
+  "topic": "비싸게 산 설비라 못 판다는 생각, 경제학에서는 이름까지 붙은 착각입니다."
+ },
+ "AN01": {
+  "theme": "b2b",
+  "series": "대표님 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "대표님 체크",
+    "hook": "장애인 직원이\n0명인 달에는\n**최저임금만큼** 냅니다",
+    "sub": "의무 인원 1명당, 한 달에 2,156,880원",
+    "variant": "navy",
+    "stat": "0명",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AN01.jpg"
+   }
+  ],
+  "topic": "장애인 직원이 한 명도 없는 달에는 의무 인원 1명당 최저임금만큼 부담금을 냅니다."
+ },
+ "AN02": {
+  "theme": "b2b",
+  "series": "성장하는 회사 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "성장하는 회사 체크",
+    "hook": "직원 **100번째가**\n들어오는 순간\n생기는 돈",
+    "sub": "50명과 100명, 두 개의 선을 아시나요",
+    "variant": "orange",
+    "stat": "100명",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AN02.jpg"
+   }
+  ],
+  "topic": "직원 100번째가 들어오는 순간 생기는 돈이 있습니다. 50명과 100명, 두 개의 선입니다."
+ },
+ "AN04": {
+  "theme": "b2b",
+  "series": "구매 담당자 체크",
+  "foot": "<b>안심클립</b> ansimclip.kr",
+  "brand": "안심클립",
+  "slides": [
+   {
+    "type": "cover",
+    "chip": "구매 담당자 체크",
+    "hook": "6개월 계약이면\n**감면이 안 된다고요**?",
+    "sub": "연계고용 도급계약, 이 세 줄이 없으면 감면도 없습니다",
+    "variant": "navy",
+    "stat": "1년",
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AN04.jpg"
+   }
+  ],
+  "topic": "연계고용 도급계약이 6개월이면 부담금 감면이 안 됩니다. 계약서에 세 줄이 있어야 합니다."
+ }
+}

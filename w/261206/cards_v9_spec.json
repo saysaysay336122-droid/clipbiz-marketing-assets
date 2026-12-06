@@ -726,7 +726,8 @@
     "sub": "신고 담당자가 1월에 볼 납부 규칙 네 가지",
     "variant": "orange",
     "stat": "300만 원",
-    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AC02.jpg"
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/AC02.jpg",
+    "dim": 0.78
    },
    {
     "type": "point",
@@ -2568,10 +2569,11 @@
    {
     "type": "cover",
     "chip": "채용 담당자 체크",
-    "hook": "채용 전에\n'장애가 있는지'\n**검사부터** 하자고요?",
-    "sub": "면접 전에 알아 두면 좋은 법 조항 세 개",
+    "hook": "채용 전에\n'**장애가 있는지**'\n검사부터 하자고요?",
+    "sub": "채용 전에 확인할 법 기준 세 가지",
     "variant": "navy",
-    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos/IN01.jpg"
+    "hero": "/home/claude/clipbiz-marketing-assets/w/261206/v8/photos10/IN01.jpg",
+    "pos": "40%"
    },
    {
     "type": "point",

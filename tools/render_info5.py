@@ -282,7 +282,12 @@ def slide_inner(s, c, short, kick, dark, card=None, idx=0, total=0):
                    f"background:url({uri(cov['hero'])}) center {cov.get('pos','45%')}/cover;filter:brightness(.92) saturate(1.05);"
                    f"box-shadow:0 12px 36px rgba(0,0,0,.25)'></div>")
         foot = (f"<div class='lawnote' style='margin-top:34px;padding-top:20px;border-top:1.5px solid {c['line']};font-size:27px;line-height:1.5;color:{c['sub']}'>근거 {fmt('; '.join(notes))}</div>") if notes else ""
-        return f"{vis}{kick}<div class='{ttl_cls}'>{fmt(s['title'])}</div><div class='bdy'>{fmt(body)}</div>{foot}"
+        bh = fmt(body)
+        m = re.match(r"(.+?(?:다|요|죠)\.)(\s|<br>)(.+)", bh, flags=re.S)
+        if m and len(m.group(1)) <= 70:
+            bh = f"<b class='lead'>{m.group(1)}</b>{m.group(2)}{m.group(3)}"
+        tcls = ttl_cls + ("" if vis else " nonum")
+        return f"{vis}{kick}<div class='{tcls}'>{fmt(s['title'])}</div><div class='bdy'>{bh}</div>{foot}"
     if typ == "table":
         rows = s["rows"]
         n = len(rows)
@@ -356,6 +361,7 @@ def css(theme, short):
     .note{{margin-top:24px;font-size:29px;line-height:1.5;color:{sub}}}
     {emcss}
     {'.ttl{font-size:90px;line-height:1.22}.bdy{font-size:48px;line-height:1.6;color:#D3D9D3}' if theme == 'hcs' else '.ttl{font-size:84px;line-height:1.24}.bdy{font-size:46px;line-height:1.6;color:#33465C}'}
+    .ttl.nonum{{font-size:{98 if theme == 'hcs' else 90}px}} .bdy b.lead{{font-weight:700;color:{fg}}}
     body.tight .ttl{{font-size:76px}} body.tight .bdy{{font-size:42px}} body.tight .bign{{font-size:150px !important}} body.tight .band{{height:220px !important}}
     body.tighter .ttl{{font-size:68px}} body.tighter .bdy{{font-size:39px}} body.tighter .bign, body.tighter .band{{display:none}} body.tighter .ask{{margin-top:26px !important;padding:18px 24px !important}}
     """

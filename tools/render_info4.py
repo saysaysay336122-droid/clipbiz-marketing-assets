@@ -116,9 +116,9 @@ def hcs_page(card, s, idx, total, short):
                 f"{fmt(s['chip'])}</span>")
         if hero:
             hfs = fit(s["hook"], avail, 120)
-            ph = (f"<div style='position:absolute;inset:0;background:url({uri(hero)}) center {s.get('pos','40%')}/cover;filter:brightness({s.get('dim',.86)}) saturate(1.05)'></div>"
-                  f"<div style='position:absolute;inset:0;background:linear-gradient(to bottom, rgba(18,26,23,.62) 0%, rgba(18,26,23,0) 20%, rgba(18,26,23,.18) 40%, rgba(18,26,23,.9) 64%, {c['bg']} 100%)'></div>"
-                  f"<div style='position:absolute;inset:0;background:url({HANJI}) center/cover;opacity:.32'></div>")
+            ph = (f"<div style='position:absolute;inset:0;background:url({uri(hero)}) center {s.get('pos','40%')}/cover;filter:brightness({s.get('dim',1.0)}) saturate(1.08)'></div>"
+                  f"<div style='position:absolute;inset:0;background:linear-gradient(to bottom, rgba(18,26,23,.5) 0%, rgba(18,26,23,0) 18%, rgba(18,26,23,0) {40 if s.get('shade') else 44}%, rgba(18,26,23,{.96 if s.get('shade') else .88}) {62 if s.get('shade') else 68}%, {c['bg']} 100%)'></div>"
+                  f"<div style='position:absolute;inset:0;background:url({HANJI}) center/cover;opacity:.18'></div>")
             body = (ph + frame +
                     f"<div style='position:absolute;left:{padL}px;right:{padR}px;top:{padT}px'>{chip}</div>"
                     f"<div class='cov' style='position:absolute;left:{padL}px;right:{padR}px;bottom:{padB + 70}px'>"
@@ -317,9 +317,9 @@ def render_one(card, s, idx, total, short):
             # 표지와 마무리 색 바탕에서는 강조색을 글자색으로
             extra = f"em{{background:none !important;color:{v.get('em', '#FF9C57')}}}"
             if s["type"] == "cover" and s.get("hero"):
-                extra = ".cov em{background:#E8590C !important;color:#FFFFFF !important;padding:0 .14em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
+                extra = ".cov em{background:#E8590C !important;color:#FFFFFF !important;padding:0 .08em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
     if card["theme"] == "hcs" and s["type"] == "cover" and s.get("hero"):
-        extra = ".cov em{background:#D9B46C;color:#121A17;padding:0 .14em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
+        extra = ".cov em{background:#D9B46C;color:#121A17;padding:0 .08em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
     return W, H, (f"<!doctype html><html><head><meta charset='utf-8'><style>{css(card['theme'], short)}{extra}"
                   f"body{{width:{W}px;height:{H}px}}</style></head><body>{body}</body></html>")
 

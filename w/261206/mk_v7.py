@@ -39,7 +39,12 @@ slide('HC06', 6, save="시험 준비하는 친구, 역사 좋아하는 친구한
 slide('HC05', 6, save="요즘 돈 걱정 많던 친구한테 보내 주세요")
 slide('HN03', 6, save="연애 고민 중인 친구나 연인한테 보내 주세요")
 slide('HN04', 6, save="요즘 기회가 안 온다고 느끼는 친구한테 보내 주세요")
-CHANGED = ['HC08','HC06','HN01','HC04','HC03','HC07','HC10','HN06','AC01','AC03','AC04','AN05','MC02','IN02','IC01','AC05','HC05','HN03','HN04']
+# 제미나이 3차 뒤 남은 85점 미만(클립비즈) 표지 작은 글씨 보완
+cover('IC02', sub="공고 자격 요건, 직무에 꼭 필요한 것만 남기는 세 가지 점검")
+cover('MN01', sub="따질 것은 샀던 값이 아니라 지금 팔면 받을 값입니다")
+cover('MN02', sub="사는 쪽이 모르면 깎습니다. 값을 지키는 정보 네 가지")
+cover('AC02', sub="신고 담당자가 1월에 볼 납부 규칙 네 가지")
+CHANGED = ['HC08','HC06','HN01','HC04','HC03','HC07','HC10','HN06','AC01','AC03','AC04','AN05','MC02','IN02','IC01','AC05','HC05','HN03','HN04','IC02','MN01','MN02','AC02']
 json.dump(s, open('cards_v7_spec.json','w'), ensure_ascii=False, indent=1)
 json.dump({c: s[c] for c in CHANGED}, open('cards_v7_changed.json','w'), ensure_ascii=False, indent=1)
 print(len(CHANGED))

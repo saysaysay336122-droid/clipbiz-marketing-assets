@@ -1,6 +1,6 @@
 import json, subprocess, os, time, sys
 j = json.load(open('jobs.json'))
-work = {'jik02_rabbit': '/home/claude/jik02', 'jik03_pig': '/home/claude/jik03'}
+work = {'jik02_rabbit': '/home/claude/jik02', 'jik03_pig': '/home/claude/jik03', 'jik04_horse': '/home/claude/jik04', 'jik05_ox': '/home/claude/jik05', 'jik06_monkey': '/home/claude/jik06'}
 for rnd in range(int(sys.argv[1]) if len(sys.argv) > 1 else 1):
     left = 0
     for ep, jobs in j.items():

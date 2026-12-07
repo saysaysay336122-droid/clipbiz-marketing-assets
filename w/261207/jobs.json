@@ -16,5 +16,28 @@
   "S4": "mcp_634bc57a8a394978bc82f490c6f98197",
   "S5": "mcp_e4e6ffdf750a40b893bd6c8b2324b12f",
   "S6": "mcp_9a5872bd160249c09f8d55542872477c"
+ },
+ "jik04_horse": {
+  "H2_still": "mcp_79dfc5a00d9641e18c519be913444467",
+  "S1": "mcp_879abdc58ecc46f9bfaca8e05d651943",
+  "S2": "mcp_d47abea3ba674f7a8127133b24c1d2d7",
+  "S3": "mcp_109fff8b7ba44f24b69e0a99b9401ebc",
+  "S4": "mcp_3e53fc80bb5a49208597d06a2e36d575",
+  "S5": "mcp_204dcbc98b7f4170a3bbcd426fcfea2b"
+ },
+ "jik05_ox": {
+  "S1": "mcp_0d408c6c2e514037925e80c3c01e7daa",
+  "S2": "mcp_4936350a68dc437abf4b19b5b6fdbb72",
+  "S3": "mcp_d30e0fe1ebcd42178c794301bdf62a87",
+  "S4": "mcp_da2fe72a83464c80a9f643c792776ba3",
+  "S5": "mcp_a99b69155e794dcfb631827891df2f05"
+ },
+ "jik06_monkey": {
+  "M2_still": "mcp_f618f6fbb3384e728dbf9b11892625c4",
+  "S1": "mcp_0fe911034bae4b928e86c92c825ebb66",
+  "S2": "mcp_50acd202de9e430fbd46c024ed493b68",
+  "S3": "mcp_1d72527e1e2049b8a5071466615fb976",
+  "S4": "mcp_aae6e2eac88149ed893d7006db7b2219",
+  "S5": "mcp_721febc4c89146068e5103a0f9f8d718"
  }
 }

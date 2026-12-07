@@ -70,6 +70,13 @@ def ov_label():
     return _OV["label"]
 
 
+def fit(d, lines, size, maxw=980):
+    """가장 긴 줄이 화면 폭 안에 들어오도록 글자 크기를 줄인다(모든 줄 같은 크기)."""
+    while size > 48 and max(d.textlength(l, font=F(FB, size)) for l in lines) > maxw:
+        size -= 2
+    return size
+
+
 def ov_head(lines, basis=None, y0=210):
     """위쪽 큰 제목(첫 줄 금색). basis가 있으면 아래쪽 어두운 띠 안에 작은 근거 한 줄."""
     key = ("head", tuple(lines), basis, y0)
@@ -77,9 +84,10 @@ def ov_head(lines, basis=None, y0=210):
         im = layer()
         d = ImageDraw.Draw(im)
         y = y0
+        sz = fit(d, lines, 84)
         for i, l in enumerate(lines):
-            text_c(d, y, l, F(FB, 84), GOLD + (255,) if i == 0 else (255, 255, 255, 255), 7)
-            y += 112
+            text_c(d, y, l, F(FB, sz), GOLD + (255,) if i == 0 else (255, 255, 255, 255), 7)
+            y += int(sz * 1.33)
         if basis:
             f = F(FB, 40)
             w = d.textlength(basis, font=f)
@@ -95,8 +103,9 @@ def ov_low(lines, yc=1300):
         im = layer()
         d = ImageDraw.Draw(im)
         y = yc - (len(lines) - 1) * 46
+        sz = fit(d, lines, 70)
         for l in lines:
-            text_c(d, y, l, F(FB, 70), (255, 255, 255, 255), 7)
+            text_c(d, y, l, F(FB, sz), (255, 255, 255, 255), 7)
             y += 96
         _OV[key] = im
     return _OV[key]
@@ -200,7 +209,7 @@ def audio(spec, out, animatic):
     tw = out + ".tmp"
     os.makedirs(tw, exist_ok=True)
     music = f"{tw}/music.wav"
-    twist = next(s for s in spec["shots"] if s["id"] == "S4")["t"][0]
+    twist = next(s for s in spec["shots"] if s["id"] == spec.get("twist", "S4"))["t"][0]
     hcs_music.make(total, [(0, twist - 0.45, "theme", "F"), (twist - 0.45, twist, "stop", "F"), (twist, total, "theme", "F")], music)
     ev = [tuple(e) for s in spec["shots"] for e in s.get("sfx", [])]
     fx = f"{tw}/fx.wav"

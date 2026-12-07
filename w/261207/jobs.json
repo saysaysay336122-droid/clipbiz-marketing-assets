@@ -1,0 +1,20 @@
+{
+ "jik02_rabbit": {
+  "R3_still": "mcp_5918b9df4713486f8ce595a2a372ac04",
+  "S1": "mcp_bed87b68353d4fc99295609e40af17e7",
+  "S2": "mcp_0f94480a4cdd4707b0551dad722f3959",
+  "S3": "mcp_3247fda26771468d96807d14d3ff26b3",
+  "S4": "mcp_6c5d8f263a8646808742f975252a5845",
+  "S5": "mcp_19d8337d13c44d759d0b177ebf9ec6e3",
+  "S6": "mcp_734c853bcb7e484d8bbcaf4745e26d9e"
+ },
+ "jik03_pig": {
+  "P1_still": "mcp_72f8a35272764c6699f4c7fd31044464",
+  "S1": "mcp_9b1d66c12e2c43ddb05a5c7da2b92550",
+  "S2": "mcp_def8c4b650044d8797074cfa94900f26",
+  "S3": "mcp_60c903f3bf5e4b6abd8015f380ec71e3",
+  "S4": "mcp_634bc57a8a394978bc82f490c6f98197",
+  "S5": "mcp_e4e6ffdf750a40b893bd6c8b2324b12f",
+  "S6": "mcp_9a5872bd160249c09f8d55542872477c"
+ }
+}

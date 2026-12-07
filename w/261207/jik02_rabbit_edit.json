@@ -1,0 +1,263 @@
+{
+ "characters": {
+  "hong": {
+   "name": "홍책사",
+   "face": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_01270877f3174713ad984cf5576307b2/output/output_0.png",
+   "fixed": "인물 홍책사: 30대 후반 한국 남성 카페 사장, 검은 터틀넥과 남색 앞치마, 단정한 짧은 머리, 차분하고 깊은 눈빛, 참고 사진 얼굴과 똑같이.",
+   "voice": "30대 후반 남성의 낮고 차분한 바리톤, 느리고 여유 있는"
+  }
+ },
+ "sets": {
+  "cafe": {
+   "model": "nano-banana-pro",
+   "desc": "오후 2시 동네 카페 카운터 뒤. 부드러운 햇빛이 창으로 비스듬히 들어오고, 원목 카운터와 크림색 벽, 뒤쪽에 원두 유리병과 잔이 흐리게. 간판, 메뉴판, 병 라벨에 글자 없음.",
+   "url": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_b8a196214016480a8022a02c4e7b0ab0/output/output_0.png"
+  }
+ },
+ "style": {
+  "still": "실사 한국 드라마 한 장면, 한 장의 단일 장면, 분할 화면 없음, 85mm 렌즈, 얕은 심도, 부드러운 옆빛, 자연스러운 피부결, 따뜻한 색감, 과한 보정 없음, 화면에 글자와 자막과 로고 없음.",
+  "video": "실사 한국 드라마, 9:16 세로, 720p, 85mm 렌즈 느낌, 얕은 심도, 부드러운 옆빛, 자연스러운 피부결과 움직임, 배경음악 없음, 화면에 글자와 자막과 로고 없음.",
+  "negative": "자막, 글자, 워터마크, 로고, 얼굴 변형, 다른 얼굴로 바뀜, 손가락 왜곡, 과한 보정, 만화풍, 배경음악, 다른 사람 목소리, 장면 전환"
+ },
+ "title": "홍책사 직언 02 토끼띠(63 75 87년생) 편집판",
+ "reserve_ratio": 0.25,
+ "work": "/home/claude/jik02",
+ "end": {
+  "line": "미뤄 둔 일 하나, 입춘에",
+  "sub": "내 생일로 보는 2027, 요약은 무료예요"
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t": [
+    0.0,
+    4.1
+   ],
+   "kind": "video",
+   "gen_sec": 5,
+   "use": [
+    0.1,
+    4.2
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "토끼띠분들, 삼재 내년이 마지막이에요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "카운터 뒤 정면 가슴 위 클로즈업, 두 손은 화면 아래 밖.",
+   "camera": "고정, 아주 천천히 앞으로.",
+   "still": "카운터 뒤 정면 가슴 위 클로즈업, 두 손은 화면 아래 밖.",
+   "action": "0~0.3초 눈썹을 살짝 올리고 바로 말한다, 말 끝에 확신하듯 고개를 한 번 끄덕인다.",
+   "caption": "63, 75, 87년생 토끼띠\n3년 삼재, 2027년이 마지막",
+   "sfx": [
+    [
+     0.0,
+     "pop",
+     0.8
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/A_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg",
+   "head": true
+  },
+  {
+   "id": "S2",
+   "t": [
+    4.1,
+    6.65
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.25,
+    2.8
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "삼재라고 하고 싶은 거 다 미뤘죠?",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울인 허리 위 미디엄 클로즈업.",
+   "camera": "고정.",
+   "still": "카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울인 허리 위 미디엄 클로즈업.",
+   "action": "다 안다는 듯 눈을 가늘게 뜨고 짓궂게 웃으며 말한다.",
+   "caption": "삼재라고\n다 미뤘죠?",
+   "sfx": [
+    [
+     4.1,
+     "tick",
+     0.6
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/B_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/e7dcede9f7fb4acc823c1e88f986576a/jik01_goat_B_crop.jpg"
+  },
+  {
+   "id": "S3",
+   "t": [
+    6.65,
+    9.25
+   ],
+   "kind": "video",
+   "gen_sec": 4,
+   "use": [
+    0.65,
+    3.25
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "메모장엔 계획만 한가득이고요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "오른손에 표지가 무지인 갈색 가죽 메모장을 덮은 채 가슴 높이로 든 가슴 위 샷.",
+   "camera": "고정.",
+   "still": "오른손에 표지가 무지인 갈색 가죽 메모장을 덮은 채 가슴 높이로 든 가슴 위 샷.",
+   "action": "덮인 메모장을 살짝 흔들어 보이고 어깨를 으쓱하며 웃으며 말한다. 메모장은 끝까지 덮여 있다.",
+   "caption": "메모장엔\n계획만 한가득",
+   "sfx": [
+    [
+     6.65,
+     "tick",
+     0.6
+    ]
+   ],
+   "src_still": "/home/claude/jik02/stills/R3_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/9d7e3b4b5b804c239b3f9969f13ee0d1/jik02_rabbit_R3_crop.jpg"
+  },
+  {
+   "id": "S4",
+   "t": [
+    9.25,
+    12.3
+   ],
+   "kind": "video",
+   "gen_sec": 5,
+   "use": [
+    0.95,
+    4.0
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "근데 내년 글자가, 토끼띠 편이에요.",
+   "cue": 0.5,
+   "audio": true,
+   "framing": "카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울인 허리 위 미디엄 클로즈업.",
+   "camera": "0.5초부터 얼굴 쪽으로 천천히 다가간다.",
+   "still": "카운터에 오른손을 짚고 몸을 카메라 쪽으로 조금 기울인 허리 위 미디엄 클로즈업.",
+   "action": "0~0.45초 말없이 잠깐 멈췄다가 눈을 반짝이며 또박또박 말한다.",
+   "caption": "2027 정미년 미(未)\n토끼띠와 같은 편",
+   "sfx": [
+    [
+     9.25,
+     "scratch",
+     0.9
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/B_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/e7dcede9f7fb4acc823c1e88f986576a/jik01_goat_B_crop.jpg",
+   "head": true,
+   "basis": "해묘미 삼합: 돼지띠, 토끼띠, 양띠",
+   "head_y": 120
+  },
+  {
+   "id": "S5",
+   "t": [
+    12.3,
+    16.1
+   ],
+   "kind": "video",
+   "gen_sec": 5,
+   "use": [
+    0.45,
+    4.25
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "한 수 드릴게요. 미룬 일 하나, 입춘에 꺼내요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "오른손 엄지와 검지로 가운데 네모 구멍이 뚫린 놋쇠 엽전 하나를 얼굴 옆에 든 가슴 위 클로즈업.",
+   "camera": "고정, 아주 천천히 앞으로.",
+   "still": "오른손 엄지와 검지로 가운데 네모 구멍이 뚫린 놋쇠 엽전 하나를 얼굴 옆에 든 가슴 위 클로즈업.",
+   "action": "엽전을 든 채 말하고, 마지막 말에서 엽전을 카메라 쪽으로 살짝 내민다.",
+   "caption": "2월 4일 입춘\n미뤄 둔 일 하나 꺼내기",
+   "sfx": [
+    [
+     12.3,
+     "chime",
+     0.7
+    ],
+    [
+     15.7,
+     "coin",
+     0.8
+    ]
+   ],
+   "src_still": "/home/claude/jik01/stills/C.png",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/jobs/prod/mcp_e8d97cce5d5d43f2b3e5db59bce311dd/output/output_0.png",
+   "low_y": 1560
+  },
+  {
+   "id": "S6",
+   "t": [
+    16.1,
+    19.65
+   ],
+   "kind": "video",
+   "gen_sec": 5,
+   "use": [
+    0.15,
+    3.7
+   ],
+   "set": "cafe",
+   "chars": [
+    "hong"
+   ],
+   "speaker": "hong",
+   "line": "삼재 핑계 대던 토끼띠한테 보내 주세요.",
+   "cue": 0.3,
+   "audio": true,
+   "framing": "카운터 뒤 정면 가슴 위 클로즈업, 두 손은 화면 아래 밖.",
+   "camera": "고정.",
+   "still": "카운터 뒤 정면 가슴 위 클로즈업, 두 손은 화면 아래 밖.",
+   "action": "부드럽게 웃으며 말하고 마지막에 고개를 한 번 끄덕인다.",
+   "caption": "삼재 핑계 대던\n토끼띠한테 보내 주세요",
+   "sfx": [],
+   "src_still": "/home/claude/jik01/stills/A_crop.jpg",
+   "still_url": "https://cdn.aistudio.dropshot.io/public/mcp-uploads/prod/3EJI06MN/4371905afd02445d9409dff7ec1b4cb1/jik01_goat_A_crop.jpg"
+  },
+  {
+   "id": "S7",
+   "t": [
+    19.65,
+    22.65
+   ],
+   "kind": "comp",
+   "caption": "hongchaksa.kr/2027",
+   "sfx": [
+    [
+     19.65,
+     "logo",
+     0.9
+    ]
+   ],
+   "bg": "/home/claude/jik01/stills/C.png"
+  }
+ ],
+ "target_sec": 22.65
+}

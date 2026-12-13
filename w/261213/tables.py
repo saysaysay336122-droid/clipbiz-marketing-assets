@@ -9,7 +9,7 @@ from spec import TTI  # noqa: E402
 
 TT = "쥐 소 호랑이 토끼 용 뱀 말 양 원숭이 닭 개 돼지".split()
 ONE = {t[0]: " ".join(t[4]) for t in TTI}
-TIP = {t[0]: t[5].rstrip(".") for t in TTI}
+TIP = {t[0]: t[5].rstrip(".").replace("그래서 ", "") for t in TTI}
 P = (1945, 1979)   # 부모님 세대
 K = (1977, 2010)   # 자녀 세대
 G = (1936, 1956)   # 조부모 세대

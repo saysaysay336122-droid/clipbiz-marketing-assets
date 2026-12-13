@@ -35,7 +35,7 @@ OUT.mkdir(exist_ok=True)
 CX = 500  # 자막 가운데(오른쪽 150px은 비움)
 BRAND = {
     "hcs": dict(bg=(22, 32, 28), gold=(222, 184, 108), fg=(242, 239, 230), mute=(160, 168, 162),
-                voice="preset_byteplus_multi_male_sanghee_v3_uranus_bigtts_ko_7dfd7bd0028f140c", pitch=-3),
+                voice="preset_byteplus_multi_male_sangheec_v3_uranus_bigtts_ko_91fb7a8d3df62969", pitch=0),
     "clip": dict(bg=(16, 28, 48), gold=(92, 170, 255), fg=(240, 244, 250), mute=(160, 172, 190),
                  voice="preset_byteplus_multi_female_uje_v3_uranus_bigtts_ko_215e61d8267ca3dc", pitch=0),
 }
@@ -72,8 +72,7 @@ def voice(sp, url):
         urllib.request.urlretrieve(url, raw)
     out = TMP / f"{sp['id']}_voice.wav"
     af = "highpass=f=70,"
-    tempo = sp.get("tempo", 1.16)
-    af += f"rubberband=tempo={tempo}:pitch={2 ** (b['pitch'] / 12):.5f}:formant=preserved,"
+    # 속도와 높이는 음성 생성 단계(speed 1.15)에서 정한다. 늘이고 줄이는 후처리는 소리를 거칠게 만들어 쓰지 않는다.
     af += "acompressor=threshold=-20dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.2:g=2,aresample=48000"
     tmp = TMP / f"{sp['id']}_voice_raw.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", af, "-ac", "1", str(tmp)], check=True)
@@ -250,7 +249,7 @@ def shot(sp, li, k, media, dur, out):
         sp_ = opt.get("speed", 1.0)
         src_f = (f"[0]setpts=PTS/{sp_},scale=1080:1920:force_original_aspect_ratio=increase,"
                  f"crop=1080:1920:(iw-1080)*{cx}:(ih-1920)/2,fps={FPS},{GRADE}[bg]")
-        inp = ["-ss", str(ss), "-i", str(p)]
+        inp = ["-stream_loop", "-1", "-ss", str(ss), "-i", str(p)]
     fc = src_f + ";[1]format=rgba[ov];[bg][ov]overlay=0:0,format=yuv420p"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-loop", "1", "-framerate", str(FPS), "-t", f"{n / FPS:.3f}",
                     "-i", str(ov), "-filter_complex", fc, "-frames:v", str(n), "-r", str(FPS), "-an",

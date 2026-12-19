@@ -356,3 +356,14 @@ add(id="V30_goat_friends", date="2027-02-10", kind="rank", tag="2027 양띠 해"
     q="우리 집 양띠는 몇 명이에요?", fc="ref", ht="#양띠")
 
 BY = {e["id"]: e for e in EP}
+
+# 2026-12-19 구글 플로우 한국 장면 배경(얼굴 있는 장면은 인스타 머리에 '가상인물' 표시)
+FLOW = {
+    "V23_janchi_age": dict(bg=("flow23", 0.6), vlabel=(760, 420)),
+    "V25_ipchun": dict(bg=("flow25", 5.0), bgzoom=1.25, bgoff=(135, 480), vlabel=(830, 700)),
+    "V26_mom_meetups": dict(bg=("flow26", 0.0), vlabel=(60, 860)),
+    "V27_yut_team": dict(bg=("flow27", 1.5), bgzoom=1.12, bgoff=(130, 230), vlabel=(760, 380)),
+    "V28_partner_zodiac": dict(bg=("flow28", 0.0), bgzoom=1.15, bgoff=(81, 288), vlabel=(430, 760)),
+}
+for _k, _v in FLOW.items():
+    BY[_k].update(_v)

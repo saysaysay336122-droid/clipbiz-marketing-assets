@@ -146,8 +146,13 @@ def band(rh, strong=False):
     return b
 
 
-def bg_filter(blur):
-    f = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30"
+def bg_filter(blur, zoom=1.0, off=None):
+    if zoom > 1.0:
+        zw, zh = int(1080 * zoom) // 2 * 2, int(1920 * zoom) // 2 * 2
+        ox, oy = off if off else ("(iw-1080)/2", 0)
+        f = f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop=1080:1920:{ox}:{oy},fps=30"
+    else:
+        f = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30"
     if blur:
         f += ",gblur=sigma=12,eq=brightness=-0.05:saturation=0.85"
     else:
@@ -180,7 +185,7 @@ def render_table(ep, idx, vwav):
     inputs = ["-stream_loop", "-1", "-ss", str(ep["bg"][1]), "-i", str(src), "-loop", "1", "-i", str(ovp)]
     for bp, *_ in hl:
         inputs += ["-loop", "1", "-i", str(bp)]
-    fc = f"[0]{bg_filter(True)}[bg];[bg][1]overlay=0:0[v0]"
+    fc = f"[0]{bg_filter(True, ep.get('bgzoom', 1.0), ep.get('bgoff'))}[bg];[bg][1]overlay=0:0[v0]"
     for i, (_, x, y, a, b) in enumerate(hl):
         fc += f";[v{i}][{i + 2}]overlay={x}:{y}:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}]"
     fc += f";[v{len(hl)}]format=yuv420p[out]"
@@ -233,12 +238,18 @@ def ig_version(ep, total, vtmp, aw, mw):
     d.rounded_rectangle((CX - w // 2 - 22, 1268, CX + w // 2 + 22, 1320), radius=26, fill=(20, 24, 22, 200),
                         outline=GOLD + (255,), width=3)
     d.text((CX - w // 2, 1272), tag, font=tf, fill=GOLD)
+    if ep.get("vlabel"):
+        lx, ly = ep["vlabel"]
+        lf = F(SANS_B, 28)
+        lw = tw(d, "가상인물", lf)
+        d.rounded_rectangle((lx, ly, lx + lw + 28, ly + 44), radius=22, fill=(0, 0, 0, 150))
+        d.text((lx + 14, ly + 5), "가상인물", font=lf, fill=(255, 255, 255, 235))
     hp = TMP / f"{eid}_ighook.png"
     im.save(hp)
     src = STOCK / f"pexels_{ep['bg'][0]}.mp4"
     hv = TMP / f"{eid}_ighook.mp4"
     ffmpeg("-stream_loop", "-1", "-ss", str(ep["bg"][1]), "-i", str(src), "-loop", "1", "-i", str(hp),
-           "-filter_complex", f"[0]{bg_filter(False)}[bg];[bg][1]overlay=0:0,format=yuv420p[out]",
+           "-filter_complex", f"[0]{bg_filter(False, ep.get('bgzoom', 1.0), ep.get('bgoff'))}[bg];[bg][1]overlay=0:0,format=yuv420p[out]",
            "-map", "[out]", "-t", f"{IG_HOOK:.2f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
            "-crf", "18", "-an", str(hv))
     vig = TMP / f"{eid}_ig_v.mp4"

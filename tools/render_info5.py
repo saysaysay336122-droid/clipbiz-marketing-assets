@@ -146,9 +146,9 @@ def hcs_page(card, s, idx, total, short):
                 f"{fmt(s['chip'])}</span>")
         if hero:
             hfs = fit(s["hook"], avail, 120)
-            ph = (f"<div style='position:absolute;inset:0;background:url({uri(hero)}) center {s.get('pos','40%')}/cover;filter:brightness({s.get('dim',1.0)}) saturate(1.08)'></div>"
-                  f"<div style='position:absolute;inset:0;background:linear-gradient(to bottom, rgba(18,26,23,.5) 0%, rgba(18,26,23,0) 18%, rgba(18,26,23,0) {40 if s.get('shade') else 44}%, rgba(18,26,23,{.96 if s.get('shade') else .88}) {62 if s.get('shade') else 68}%, {c['bg']} 100%)'></div>"
-                  f"<div style='position:absolute;inset:0;background:url({HANJI}) center/cover;opacity:.18'></div>")
+            ph = (f"<div style='position:absolute;inset:0;background:url({uri(hero)}) center {s.get('pos','40%')}/cover;filter:{'none' if s.get('flat') else 'brightness(%s) saturate(1.08)' % s.get('dim',1.0)}'></div>"
+                  f"<div style='position:absolute;inset:0;{'display:none;' if s.get('flat') else ''}background:linear-gradient(to bottom, rgba(18,26,23,.5) 0%, rgba(18,26,23,0) 18%, rgba(18,26,23,0) {40 if s.get('shade') else 44}%, rgba(18,26,23,{.96 if s.get('shade') else .88}) {62 if s.get('shade') else 68}%, {c['bg']} 100%)'></div>"
+                  f"<div style='position:absolute;inset:0;{'display:none;' if s.get('flat') else ''}background:url({HANJI}) center/cover;opacity:.18'></div>")
             body = (ph + frame +
                     f"<div style='position:absolute;left:{padL}px;right:{padR}px;top:{padT}px'>{chip}</div>"
                     f"<div class='cov' style='position:absolute;left:{padL}px;right:{padR}px;bottom:{padB + 70}px'>"
@@ -209,8 +209,8 @@ def b2b_page(card, s, idx, total, short):
                     sfs = fit(s["stat"], avail, 260)
                     stat = (f"<div style='font-weight:900;font-size:{sfs}px;line-height:.95;color:{v['stat']};letter-spacing:-8px;margin-bottom:30px;text-shadow:0 4px 24px rgba(0,0,0,.35)'>"
                             f"{fmt(s['stat'])}</div>")
-                ph = (f"<div style='position:absolute;inset:0;background:url({uri(s['hero'])}) center {s.get('pos','45%')}/cover;filter:brightness({s.get('dim',.9)})'></div>"
-                      f"<div style='position:absolute;inset:0;background:linear-gradient(to bottom, rgba(15,42,74,.6) 0%, rgba(15,42,74,0) 20%, rgba(15,42,74,.2) 40%, rgba(15,42,74,.92) 63%, {v['bg']} 100%)'></div>")
+                ph = (f"<div style='position:absolute;inset:0;background:url({uri(s['hero'])}) center {s.get('pos','45%')}/cover;filter:{'none' if s.get('flat') else 'brightness(%s)' % s.get('dim',.9)}'></div>"
+                      f"<div style='position:absolute;inset:0;{'display:none;' if s.get('flat') else ''}background:linear-gradient(to bottom, rgba(15,42,74,.6) 0%, rgba(15,42,74,0) 20%, rgba(15,42,74,.2) 40%, rgba(15,42,74,.92) 63%, {v['bg']} 100%)'></div>")
                 tag = (f"<span style='display:inline-block;background:{v['chipbg']};color:{v['chipfg']};font-size:30px;font-weight:700;padding:10px 26px;border-radius:10px'>"
                        f"{fmt(s.get('chip') or card['series'])}</span>")
                 brandline = f"<span style='font-size:30px;font-weight:900;color:{v['fg']};letter-spacing:-.5px'>{html.escape(brand)}</span>"
@@ -378,9 +378,9 @@ def render_one(card, s, idx, total, short):
             # 표지와 마무리 색 바탕에서는 강조색을 글자색으로
             extra = f"em{{background:none !important;color:{v.get('em', '#FF9C57')}}}"
             if s["type"] == "cover" and s.get("hero"):
-                extra = ".cov em{background:#E8590C !important;color:#FFFFFF !important;padding:0 .08em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
+                extra = ".cov em{background:#E8590C !important;color:#FFFFFF !important;display:inline-block;line-height:1.14;padding:0 .08em;border-radius:8px;text-shadow:none}.cov .hook{line-height:1.28}"
     if card["theme"] == "hcs" and s["type"] == "cover" and s.get("hero"):
-        extra = ".cov em{background:#D9B46C;color:#121A17;padding:0 .08em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}"
+        extra = ".cov em{background:#D9B46C;color:#121A17;display:inline-block;line-height:1.14;padding:0 .08em;border-radius:8px;text-shadow:none}.cov .hook{line-height:1.28}"
     return W, H, (f"<!doctype html><html><head><meta charset='utf-8'><style>{css(card['theme'], short)}{extra}"
                   f"body{{width:{W}px;height:{H}px}}</style></head><body>{body}</body></html>")
 
@@ -408,7 +408,9 @@ def main():
                     _, _, doc = render_one(card, s, i, n, sh)
                     pg.set_content(doc)
                     pg.wait_for_timeout(250 if s.get("hero") else 120)
-                    js = "() => {let m=0; document.querySelectorAll('.mid').forEach(e=>{m=Math.max(m,e.scrollHeight-e.clientHeight)}); return m}"
+                    js = ("() => {let m=0; document.querySelectorAll('.mid').forEach(e=>{m=Math.max(m,e.scrollHeight-e.clientHeight); const r=e.getBoundingClientRect();"
+                          "[...e.children].forEach(c=>{const q=c.getBoundingClientRect(); m=Math.max(m,r.top-q.top,q.bottom-r.bottom)})});"
+                          "document.querySelectorAll('.pg').forEach(e=>{m=Math.max(m,e.scrollHeight-e.clientHeight)}); return Math.ceil(m)}")
                     over = pg.evaluate(js)
                     for cls in ("tight", "tighter"):
                         if over <= 2 or s["type"] == "cover":

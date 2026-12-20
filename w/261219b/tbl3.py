@@ -298,6 +298,8 @@ def yt(ep, idx, vw, vlen):
 
 def ig(ep, idx, vw, vlen):
     eid = ep["id"]
+    if ep.get("igbg"):  # 인스타 첫 장면만 한국인 인물로 바꾼 편(2026-12-20)
+        ep = dict(ep, bg=ep["igbg"])
     n, big, top, bottom, rh = geo(ep)
     od = order(ep)
     step = 0.52 if big else 0.85

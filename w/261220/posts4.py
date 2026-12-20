@@ -6,7 +6,7 @@ P = [
  dict(id="K1_allhands", at="2027-01-15T18:10:00", ai=False, title="전사 단톡방에 숫자를 잘못 보낸 팀장", cat="COMEDY",
   text=f"""팀장이 전사 단톡방에 1억 2천을 잘못 보냈습니다. 그 숫자가 무엇인지는 신입이 먼저 알고 있었습니다.
 
-장애인고용부담금 이야기입니다. 원래 맡기던 인쇄, 청소, 사무용품 같은 일을 장애인 표준사업장에 도급으로 맡기면 연계고용 감면을 신청할 수 있습니다. 우리 회사도 되는지는 계산부터 해 보면 됩니다.
+장애인고용부담금 이야기입니다. 원래 맡기던 인쇄, 청소, 사무용품 같은 일을 장애인 표준사업장에 1년 이상 도급계약으로 맡기면 연계고용 감면을 신청할 수 있습니다. 우리 회사도 되는지는 계산부터 해 보면 됩니다.
 
 예상 감면액 계산 https://ansimclip.kr/{U}K01
 
@@ -29,7 +29,7 @@ https://hiclip.kr/{U}K02
   first="우리 회사 공고에는 추후 협의가 몇 번 나오나요? 문의 070-8098-9342, 카카오톡 채널 클립비즈",
   alt="채용 공고의 모든 칸에 추후 협의를 적던 팀장이 박 대리의 메시지를 받고 내용을 고치는 화면 영상.",
   tags=["채용공고", "인사담당자", "직장인공감", "근무조건", "하이클립", "클립비즈"]),
- dict(id="K3_birthday", at="2027-01-27T18:10:00", ai=True, title="생일 케이크를 결재판 위에 올린 이유", cat="COMEDY",
+ dict(id="K3_birthday", v="_v2", at="2027-01-27T18:10:00", ai=True, title="생일 케이크를 결재판 위에 올린 이유", cat="COMEDY",
   text=f"""생일이 하필 장애인고용부담금 신고 마감 날인 팀장이 있습니다. 작년에도 재작년에도 서류와 함께 초를 불었는데, 올해는 책상이 비어 있었습니다.
 
 올해는 1월 31일이 일요일입니다. 결재까지 생각하면 1월 29일 금요일 전에 예상 금액을 맞춰 두는 편이 안전합니다.
@@ -45,8 +45,8 @@ https://hiclip.kr/{U}K02
 ]
 out = {}
 for p in P:
-    out[p["id"]] = ["7638337", dict(autoPublish=True, draft=False, text=p["text"], firstCommentText=p["first"], media=[RAW + p["id"] + ".mp4"],
-        videoThumbnailUrl=RAW + p["id"] + "_cover.jpg", shortener=False, hasNotReadNotes=False, descendants=[], mediaAltText=[p["alt"]],
+    out[p["id"]] = ["7638337", dict(autoPublish=True, draft=False, text=p["text"], firstCommentText=p["first"], media=[RAW + p["id"] + p.get("v", "") + ".mp4"],
+        videoThumbnailUrl=RAW + p["id"] + p.get("v", "") + "_cover.jpg", shortener=False, hasNotReadNotes=False, descendants=[], mediaAltText=[p["alt"]],
         publicationDate=dict(dateTime=p["at"], timezone="Asia/Seoul"), providers=[{"network": n} for n in ("youtube", "instagram", "facebook")],
         youtubeData=dict(title=p["title"], type="short", privacy="public", category=p["cat"], tags=p["tags"], madeForKids=False, isAiGeneratedContent=p["ai"]),
         instagramData=dict(type="REEL", showReelOnFeed=True, isAiGenerated=p["ai"]), facebookData=dict(type="REEL", title=p["title"]))]

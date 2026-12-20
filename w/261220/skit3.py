@@ -63,7 +63,7 @@ for i, (s, a, b, L) in enumerate(CUTS):
     k = L / (b - a)
     sm = ",minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1" if k > 1.25 else ",fps=30"
     z = "" if i not in (2,) else ",zoompan=z='1+0.05*on/84':x='iw/2-(iw/zoom/2)':y='ih*0.25-(ih/zoom*0.25)':d=1:s=1080x1920:fps=30"
-    fc += (f"[{i}:v]setpts={k:.4f}*(PTS-STARTPTS){sm},scale=1080:1920:flags=lanczos,unsharp=5:5:0.5{z},{GR},"
+    fc += (f"[{i}:v]setpts={k:.4f}*(PTS-STARTPTS){sm},crop=704:1252:8:14,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5{z},{GR},"
            f"tpad=stop_mode=clone:stop_duration=1,trim=duration={L:.3f},setpts=PTS-STARTPTS,settb=AVTB[c{i}];")
 fc += "".join(f"[c{i}]" for i in range(len(CUTS))) + f"concat=n={len(CUTS)}:v=1:a=0[v0];"
 m = len(CUTS)

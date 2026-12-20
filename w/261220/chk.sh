@@ -1,0 +1,1 @@
+f=$1; ffmpeg -hide_banner -i $f -af loudnorm=I=-14:TP=-2:print_format=summary -f null - 2>&1 | grep -E "Input (Integrated|True)"; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of csv=p=0 $f

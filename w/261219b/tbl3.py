@@ -35,7 +35,8 @@ MUSIC = [("theme", "F"), ("romance", "F"), ("theme", "G"), ("romance", "D")]
 TINT = {"year": (9, 20, 17), "month": (10, 18, 36), "digit": (34, 14, 24), "family": (34, 22, 12)}
 CX = 520
 RX = 936          # 글자 오른쪽 끝
-IG_HOOK = 1.3
+IG_HOOK = 2.2      # 인스타 첫 장면. 2026-12-21 대표 지적(글자 읽기 전에 넘어감)으로 1.3에서 늘림
+IG_SUFFIX = "_ig"  # 인스타판 파일 이름 꼬리
 XF = 0.3
 RANK = ("rank", "rankm")
 
@@ -296,14 +297,35 @@ def yt(ep, idx, vw, vlen):
     return total
 
 
+def ig_steps(ep):
+    """인스타판에서 줄 하나가 열린 뒤 다음 줄까지 두는 시간. 글자 줄은 공백 뺀 글자 수로 읽을 시간을 잡고,
+    생년 숫자, 달, 나이 줄은 자기 줄만 찾으면 되니 짧게 둔다."""
+    n, big = len(ep["rows"]), len(ep["rows"]) > 6
+    out = []
+    for r in ep["rows"]:
+        kind = ep["kind"]
+        if kind in ("text", "digit", "rankm"):
+            L = len(str(r[1] if kind != "text" else r[-1]).replace(" ", ""))
+            out.append(min(1.5, max(0.85 if big else 1.1, 0.42 + 0.07 * L)))
+        else:
+            out.append(0.85 if big else 1.2)
+    return out
+
+
 def ig(ep, idx, vw, vlen):
     eid = ep["id"]
     if ep.get("igbg"):  # 인스타 첫 장면만 한국인 인물로 바꾼 편(2026-12-20)
         ep = dict(ep, bg=ep["igbg"])
     n, big, top, bottom, rh = geo(ep)
     od = order(ep)
-    step = 0.52 if big else 0.85
-    t_tab = round(max(0.45 + n * step + (2.6 if big else 2.9), vlen + 1.2), 2)
+    steps = ig_steps(ep)  # 줄마다 읽을 시간(2026-12-21 개정, 예전은 큰 표 0.52초, 작은 표 0.85초 일정)
+    t0s, t = [], 0.45
+    for i, k in enumerate(od):
+        if ep["kind"] in RANK and k == 0:
+            t += 0.35
+        t0s.append(t)
+        t += steps[k]
+    t_tab = round(max(t + (3.0 if big else 2.6), vlen + 1.2), 2)
     off = IG_HOOK - XF
     total = round(off + t_tab, 2)
     base = frame(ep, idx)
@@ -313,24 +335,22 @@ def ig(ep, idx, vw, vlen):
     base.save(fp)
     hook_img(ep).save(hp)
     s = str(STOCK / f"pexels_{ep['bg'][0]}.mp4")
-    inp = ["-stream_loop", "-1", "-ss", str(ep["bg"][1]), "-i", s, "-stream_loop", "-1", "-ss", str(ep["bg"][1] + off), "-i", s,
+    inp = ["-stream_loop", "-1", "-ss", str(ep["bg"][1]), "-i", s, "-ss", str(ep["bg"][1] + off), "-i", s,
            "-loop", "1", "-i", str(hp), "-loop", "1", "-i", str(fp)]
     fc = (f"[0]{bgf(ep, False)},trim=duration={IG_HOOK},setpts=PTS-STARTPTS[h0];[h0][2]overlay=0:0:shortest=1,format=yuv420p,settb=AVTB[h];"
-          f"[1]{bgf(ep, True)}[b];[b][3]overlay=0:0[v0]")
+          f"[1]{bgf(ep, True)},tpad=stop_mode=clone:stop_duration=60[b];[b][3]overlay=0:0[v0]")
     ev = [(0.0, "whoosh", 0.7), (0.06, "ding", 0.35)]
     j = 4
     cur = 0
     for i, k in enumerate(od):
-        t0 = 0.45 + i * step
+        t0 = t0s[i]
         strong = ep["kind"] in RANK and k == 0
-        if strong:
-            t0 += 0.35
         rp = TMP / f"{eid}_r{k}.png"
         rowimg(ep, k, "body").save(rp)
         bp = TMP / f"{eid}_gb{int(strong)}.png"
         band(rh, strong).save(bp)
         inp += ["-loop", "1", "-i", str(bp), "-loop", "1", "-i", str(rp)]
-        t1 = t_tab if strong else t0 + step + 0.1
+        t1 = t_tab if strong else t0 + steps[k] + 0.1
         fc += f";[v{cur}][{j}]overlay=54:{top + k * rh + 3}:enable='between(t,{t0:.2f},{t1:.2f})'[v{cur + 1}]"
         fc += f";[v{cur + 1}][{j + 1}]overlay=0:{top + k * rh}:enable='gte(t,{t0:.2f})'[v{cur + 2}]"
         cur += 2
@@ -340,9 +360,9 @@ def ig(ep, idx, vw, vlen):
            f"[h][tb]xfade=transition=fade:duration={XF}:offset={off:.2f},format=yuv420p[out]")
     aw = audio(eid + "_ig", idx, total, vw, 0.1, ev)
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-i", str(aw), "-filter_complex", fc, "-map", "[out]",
-                    "-map", f"{j}:a", "-t", f"{total:.2f}", *ENC, str(OUT / f"{eid}_ig.mp4")], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.6", "-i", str(OUT / f"{eid}_ig.mp4"), "-frames:v", "1", "-q:v", "3",
-                    str(OUT / f"{eid}_ig_cover.jpg")], check=True)
+                    "-map", f"{j}:a", "-t", f"{total:.2f}", *ENC, str(OUT / f"{eid}{IG_SUFFIX}.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.6", "-i", str(OUT / f"{eid}{IG_SUFFIX}.mp4"), "-frames:v", "1", "-q:v", "3",
+                    str(OUT / f"{eid}{IG_SUFFIX}_cover.jpg")], check=True)
     return total
 
 

@@ -1,0 +1,4 @@
+tmp/
+voice/*.wav
+__pycache__/
+before.json

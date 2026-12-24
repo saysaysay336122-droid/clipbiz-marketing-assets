@@ -1,0 +1,7 @@
+tmp/
+src/
+voice/
+__pycache__/
+*.log
+long/tmp/
+long/*.wav

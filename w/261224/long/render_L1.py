@@ -95,7 +95,7 @@ def left_intro(im, s, li, shown):
     d.text((LX - 4, 168), "열두 띠 순위", font=F(SERIF, 170), fill=FG)
     d.text((LX, 420), "12위부터 1위까지", font=F(SERIF, 92), fill=(236, 214, 164))
     if li >= 2: d.text((LX, 560), "1위는 맨 끝에 있어요", font=F(SANS_B, 64), fill=FG)
-    if li >= 6:
+    if li >= 4:
         d.rectangle((LX, 676, LX + LW, 800), fill=(22, 40, 34), outline=GOLD, width=2)
         t = "1월생과 입춘(2월 4일) 전 2월생은 앞 해 띠"; d.text((LX + 30, 706), t, font=fit(d, t, SANS_B, 50, LW - 60), fill=FG)
     sub(d, s["lines"][li])

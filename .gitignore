@@ -3,3 +3,4 @@ __pycache__/
 *.wav
 stock/
 w/*/long/*.mp4
+w/*/long/*_a.json

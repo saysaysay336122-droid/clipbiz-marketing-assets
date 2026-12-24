@@ -2,3 +2,5 @@ tmp/
 voice/*.wav
 __pycache__/
 before.json
+jik/tmp/
+jik/*.wav

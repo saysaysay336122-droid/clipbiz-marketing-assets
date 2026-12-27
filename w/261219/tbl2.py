@@ -122,9 +122,9 @@ def overlay(ep, idx):
     bx = CX - tw(d, ep["basis"], bf) // 2
     d.text((bx + 2, ly + 2), ep["basis"], font=bf, fill=(0, 0, 0, 180))
     d.text((bx, ly), ep["basis"], font=bf, fill=(214, 216, 208))
-    face = Image.open(REFS / FACES[idx % len(FACES)]).convert("RGB")
-    fw = face.width
-    c = face.crop((int(fw * 0.18), int(face.height * 0.12), int(fw * 0.82), int(face.height * 0.12) + int(fw * 0.64)))
+    # 정수리부터 턱까지 나오게 자른다(12-27 고침)
+    face = Image.open(Path(__file__).resolve().parent.parent / "refs_backup_261213/jik02_rabbit_R3_crop_f4ba33.jpg").convert("RGB")
+    c = face.crop((40, 262, 1040, 1262))
     c = c.resize((140, 140), Image.LANCZOS)
     m = Image.new("L", (140, 140), 0)
     ImageDraw.Draw(m).ellipse((2, 2, 138, 138), fill=255)

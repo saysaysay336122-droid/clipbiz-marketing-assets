@@ -1,0 +1,1187 @@
+[
+ {
+  "id": 485485299,
+  "publicationDate": {
+   "dateTime": "2026-12-28T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-25T21:27:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "나쁜 일은 왜 한 주에 몰려 올까요. 동전을 20번 던지면 같은 면이 4번 이상 이어질 확률이 77%예요. 우연은 원래 몰렸다 비었다 해요.\n꼬인 주에는 하나씩 풀어요, 몰아서 풀어요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 485485300,
+    "publicationDate": {
+     "dateTime": "2026-12-28T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-25T21:27:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "내 2027 흐름이 궁금하면 요약부터 무료로 봐요. https://hongchaksa.kr/2027?ref=thhn06\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 485485299,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "-3213544325869912063",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 477288433,
+  "publicationDate": {
+   "dateTime": "2026-12-29T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-21T02:48:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "띠별 연말 모임에서 집에 가는 법\n\n뱀띠는 언제 갔는지 아무도 모르고, 원숭이띠는 갔다가 다시 와요.\n\n홍책사 한 수: 들어가면 들어갔다고 한 줄.\n\n오늘 모이는 단톡방에 올려 두고 누가 먼저 사라지는지 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#연말모임 #2027운세 #홍책사",
+  "firstCommentText": "제일 먼저 사라지는 사람, 무슨 띠예요?",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-12588835849525310134.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-9751557136979767138.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "띠별 연말 모임에서 집에 가는 법"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "띠별 연말 모임에서 집에 가는 법",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "가족띠",
+    "띠궁합"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "3863211771644692752",
+  "brandTags": []
+ },
+ {
+  "id": 485484196,
+  "publicationDate": {
+   "dateTime": "2026-12-31T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-25T21:26:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 1월 재물운이 좋은 띠 순위 1위부터 12위\n\n1위 뱀띠는 1월 글자와 같은 편이면서 재물 글자까지 겹쳐요.\n\n1위 뱀띠 53, 65, 77, 89, 01년생\n2위 호랑이띠 50, 62, 74, 86, 98년생\n3위 토끼띠 51, 63, 75, 87, 99년생\n\n홍책사 한 수: 새해 첫 지출은 하루만 참기.\n\n오늘 밤 새해 인사에 이어서 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#1월재물운 #2027운세 #홍책사",
+  "firstCommentText": "가족 생일을 앱에 넣어 두면 설날 모임에서 내 띠 순위를 바로 찾아 보여 줄 수 있어요. 플레이 스토어에서 홍책사를 찾으면 돼요.",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-18054808871969953200.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-17566409066949315904.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "2027년 1월 재물운이 좋은 띠 순위 1위부터 12위"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "2027년 1월 재물운이 좋은 띠 순위 1위부터 12위",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "7305689540449813924",
+  "brandTags": []
+ },
+ {
+  "id": 485484203,
+  "publicationDate": {
+   "dateTime": "2027-01-02T20:00:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-25T21:26:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "태어난 달로 보는 말년복 순위 1위부터 12위\n\n10월생이 1위예요. 가을걷이를 곳간에 넣는 달이라, 늦게 갈수록 쌓이는 쪽으로 풀어요.\n\n1위 10월생: 거둔 게 곳간에 가득해요\n2위 7월생: 베푼 사람들이 찾아와요\n3위 1월생: 아껴 둔 게 빛을 봐요\n\n홍책사 한 수: 말년복은 오늘 안부에서 시작해요.\n\n부모님 생신 달부터 찾아서 보내 드리세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#말년복 #2027운세 #홍책사",
+  "firstCommentText": "몇 월생이세요? 숫자만 남겨 주세요.",
+  "providers": [
+   {
+    "network": "instagram",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-4081451070987547758.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   "태어난 달로 보는 말년복 순위 1위부터 12위 표를 한 줄씩 여는 영상."
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-4603223716401178531.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "type": "REEL",
+   "showReelOnFeed": true,
+   "isAiGenerated": true,
+   "isPaidPartnership": false
+  },
+  "hasNotReadNotes": false,
+  "uuid": "-8648006987716933809",
+  "brandTags": []
+ },
+ {
+  "id": 485487206,
+  "publicationDate": {
+   "dateTime": "2027-01-02T20:30:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-25T21:29:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "instagram",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-4081451070987547758.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "STORY"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "type": "STORY",
+   "showReelOnFeed": true,
+   "isAiGenerated": true,
+   "isPaidPartnership": false
+  },
+  "hasNotReadNotes": false,
+  "uuid": "4850522494946986129",
+  "brandTags": []
+ },
+ {
+  "id": 483836504,
+  "publicationDate": {
+   "dateTime": "2027-01-03T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-24T17:18:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "1월 4일부터 10일, 이번 주 운이 좋은 띠 순위\n\n1위 쥐띠는 5일과 10일이 편한 날이에요. 일요일마다 한 주 순위를 올려요.\n\n1위 쥐띠 48, 60, 72, 84, 96년생\n2위 돼지띠 47, 59, 71, 83, 95년생\n3위 원숭이띠 44, 56, 68, 80, 92년생\n\n홍책사 한 수: 새해 첫 주는 반만 채워도 돼요.\n\n월요일 출근하는 가족한테 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#이번주운세 #2027운세 #홍책사",
+  "firstCommentText": "지난주에는 몇 위였어요?",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-15436395891128766908.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-14879915752998978624.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "1월 4일부터 10일, 이번 주 운이 좋은 띠 순위 | 내 띠는 몇 위?"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "1월 4일부터 10일, 이번 주 운이 좋은 띠 순위 | 내 띠는 몇 위?",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "-1364341470728990766",
+  "brandTags": []
+ },
+ {
+  "id": 456055762,
+  "publicationDate": {
+   "dateTime": "2027-01-04T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-06T13:52:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "부모님 생일은 음력, 내 생일은 양력으로 챙기는 집이 많죠. 그런데 사주의 달은 음력도 양력도 아닌 24절기로 나눠요.\n내 생일은 양력으로 챙겨요, 음력으로 챙겨요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 456055763,
+    "publicationDate": {
+     "dateTime": "2027-01-04T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-06T13:52:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "생일만 넣으면 내 사주를 무료로 먼저 볼 수 있어요. https://hongchaksa.kr/saju?ref=th0104\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 456055762,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "-2955041054445254165",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 477669858,
+  "publicationDate": {
+   "dateTime": "2027-01-05T20:00:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-21T08:42:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 일복 터지는 띠 순위 1위부터 12위\n\n1위 원숭이띠는 올해 맡는 일이 늘어요. 고된 만큼 이름도 남아요.\n\n1위 원숭이띠 56, 68, 80, 92, 04년생\n2위 닭띠 57, 69, 81, 93, 05년생\n3위 말띠 54, 66, 78, 90, 02년생\n\n홍책사 한 수: 1위는 휴가부터 잡아 두세요.\n\n늘 일이 몰리는 그 사람한테 위로 대신 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#원숭이띠 #2027운세 #홍책사",
+  "firstCommentText": "몇 위였어요? 숫자로만 남겨 주세요. 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=n0105i261221",
+  "providers": [
+   {
+    "network": "instagram",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-16303849133961653390.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   "2027년 일복 터지는 띠 순위 1위부터 12위 표를 한 줄씩 여는 영상."
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-8811002972551937357.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "type": "REEL",
+   "showReelOnFeed": true,
+   "isAiGenerated": true,
+   "isPaidPartnership": false
+  },
+  "hasNotReadNotes": false,
+  "uuid": "-6744821295235576043",
+  "brandTags": []
+ },
+ {
+  "id": 456056475,
+  "publicationDate": {
+   "dateTime": "2027-01-06T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-06T13:54:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "태어난 해에만 띠가 있는 게 아니에요. 태어난 시간에도 동물이 있어요. 낮 11시 반부터 1시 반 무렵은 말 시예요.\n내가 태어난 시간의 동물, 내 성격이랑 닮았어요 딴판이에요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 456056479,
+    "publicationDate": {
+     "dateTime": "2027-01-06T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-06T13:54:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "사주는 하루를 두 시간씩 열두 칸으로 나눠 쥐, 소, 호랑이 순으로 붙여요. 많은 풀이에서 30분쯤 늦춰 봐요.\n생일만 넣으면 내 사주를 무료로 먼저 볼 수 있어요. https://hongchaksa.kr/saju?ref=th0106\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 456056475,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "-8006793898646679623",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 456056508,
+  "publicationDate": {
+   "dateTime": "2027-01-08T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-06T13:54:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "스물아홉, 서른아홉에는 결혼이나 이사를 미루라는 아홉수. 사주 풀이에는 나이 끝자리 9를 따로 보는 법이 없어요.\n아홉수 같은 말, 은근히 신경 쓰여요 전혀 안 쓰여요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 456056510,
+    "publicationDate": {
+     "dateTime": "2027-01-08T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-06T13:54:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "생일만 넣으면 2027 정미년 요약을 무료로 먼저 볼 수 있어요. https://hongchaksa.kr/2027?ref=th0108\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 456056508,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "908336913252501047",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 483836512,
+  "publicationDate": {
+   "dateTime": "2027-01-09T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-24T17:18:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 귀인 만나는 띠 순위 1위부터 12위\n\n1위 말띠는 올해 글자와 짝이에요. 낮은 순위도 걱정 마세요. 먼저 돕는 쪽이 먼저 받아요.\n\n1위 말띠 54, 66, 78, 90, 02년생\n2위 돼지띠 47, 59, 71, 83, 95, 07년생\n3위 토끼띠 51, 63, 75, 87, 99년생\n\n홍책사 한 수: 순위가 낮으면 내가 먼저 귀인 되기.\n\n고마웠던 사람한테 순위와 함께 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#말띠 #2027운세 #홍책사",
+  "firstCommentText": "최근에 제일 고마웠던 사람은 누구예요? 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=n0109261221",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-12956044587108533093.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-2199261250740203555.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "2027년 귀인 만나는 띠 순위, 내 띠는 몇 위일까요?"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "2027년 귀인 만나는 띠 순위, 내 띠는 몇 위일까요?",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "7883893896451802716",
+  "brandTags": []
+ },
+ {
+  "id": 477669926,
+  "publicationDate": {
+   "dateTime": "2027-01-09T20:00:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-21T08:42:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 귀인 만나는 띠 순위 1위부터 12위\n\n1위 말띠는 올해 글자와 짝이에요. 낮은 순위도 걱정 마세요. 먼저 돕는 쪽이 먼저 받아요.\n\n1위 말띠 54, 66, 78, 90, 02년생\n2위 돼지띠 47, 59, 71, 83, 95, 07년생\n3위 토끼띠 51, 63, 75, 87, 99년생\n\n홍책사 한 수: 순위가 낮으면 내가 먼저 귀인 되기.\n\n고마웠던 사람한테 순위와 함께 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#말띠 #2027운세 #홍책사",
+  "firstCommentText": "최근에 제일 고마웠던 사람은 누구예요? 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=n0109i261221",
+  "providers": [
+   {
+    "network": "instagram",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-14247608169514885722.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   "2027년 귀인 만나는 띠 순위 1위부터 12위 표를 한 줄씩 여는 영상."
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-9311500889245415470.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "type": "REEL",
+   "showReelOnFeed": true,
+   "isAiGenerated": true,
+   "isPaidPartnership": false
+  },
+  "hasNotReadNotes": false,
+  "uuid": "-5796860265832165469",
+  "brandTags": []
+ },
+ {
+  "id": 483587457,
+  "publicationDate": {
+   "dateTime": "2027-01-11T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-24T12:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 이사 운 들어오는 띠 순위 1위부터 12위\n\n마주 보는 글자는 부딪힘보다 자리를 바꾸는 움직임으로 많이 풀어요. 그래서 소띠가 1위예요.\n\n1위 소띠 49, 61, 73, 85, 97년생\n2위 뱀띠 53, 65, 77, 89, 01년생\n3위 개띠 46, 58, 70, 82, 94년생\n\n홍책사 한 수: 옮기기 전에 버리는 게 먼저.\n\n집 알아보는 자녀한테 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#이사운 #2027운세 #홍책사",
+  "firstCommentText": "올해 옮기고 싶은 것 하나, 집이에요 일이에요? 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=f261224",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-13246188483517401903.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-14179530825210085705.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "2027년 이사 운 들어오는 띠 순위 1위부터 12위"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "2027년 이사 운 들어오는 띠 순위 1위부터 12위",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "8173435502385447296",
+  "brandTags": []
+ },
+ {
+  "id": 456056552,
+  "publicationDate": {
+   "dateTime": "2027-01-11T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-06T13:54:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "처음 만난 자리의 '무슨 띠세요?'는 사실 나이를 묻는 말이죠. 띠를 들으면 머릿속에서 열두 해씩 더하고 빼요.\n처음 본 사람 나이가 궁금하면, 몇 년생이냐고 물어요 무슨 띠냐고 물어요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 456056553,
+    "publicationDate": {
+     "dateTime": "2027-01-11T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-06T13:54:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "생일만 넣으면 내 사주를 무료로 먼저 볼 수 있어요. https://hongchaksa.kr/saju?ref=th0111\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 456056552,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "292829333539211887",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 456056874,
+  "publicationDate": {
+   "dateTime": "2027-01-13T21:10:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-06T13:55:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "사주에서 '나'를 뜻하는 글자는 태어난 날의 앞 글자 하나예요. 큰 나무, 촛불, 바위, 바다처럼 열 가지 자연에 빗대요.\n나는 어느 쪽인지 바로 떠올라요, 한참 고민돼요?\n#사주",
+  "firstCommentText": "",
+  "providers": [
+   {
+    "network": "threads",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "shortener": false,
+  "draft": false,
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "descendants": [
+   {
+    "id": 456056875,
+    "publicationDate": {
+     "dateTime": "2027-01-13T21:10:00",
+     "timezone": "Asia/Seoul"
+    },
+    "creationDate": {
+     "dateTime": "2026-12-06T13:55:00",
+     "timezone": "Asia/Seoul"
+    },
+    "text": "열 가지는 갑 큰 나무, 을 풀꽃, 병 해, 정 촛불, 무 큰 산, 기 밭, 경 바위, 신 보석, 임 바다, 계 빗물이에요.\n생일만 넣으면 내 사주를 무료로 먼저 볼 수 있어요. https://hongchaksa.kr/saju?ref=th0113\n재미와 자기 성찰을 위한 풀이예요.",
+    "firstCommentText": "",
+    "providers": [
+     {
+      "network": "threads",
+      "status": "PENDING",
+      "detailedStatus": "Pending"
+     }
+    ],
+    "autoPublish": true,
+    "saveExternalMediaFiles": false,
+    "shortener": false,
+    "draft": false,
+    "parentId": 456056874,
+    "imageVariants": false,
+    "twitterData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "autoPublish": true,
+     "type": "POST",
+     "showReelOnFeed": true,
+     "isAiGenerated": false,
+     "isPaidPartnership": false
+    },
+    "hasNotReadNotes": false,
+    "threadsData": {
+     "replyControl": "EVERYONE",
+     "type": "POST",
+     "shareAsInstagramStory": false,
+     "isAiGenerated": false
+    }
+   }
+  ],
+  "hasNotReadNotes": false,
+  "uuid": "6610238991001930398",
+  "threadsData": {
+   "replyControl": "EVERYONE",
+   "type": "POST",
+   "shareAsInstagramStory": false,
+   "isAiGenerated": false
+  },
+  "brandTags": []
+ },
+ {
+  "id": 483832787,
+  "publicationDate": {
+   "dateTime": "2027-01-16T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-24T17:14:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "말년복 타고난 띠 순위, 내 띠는 몇 위일까요?\n\n1위는 개띠예요. 개, 양, 소, 용은 사주에서 거둔 것을 넣어 두는 곳간 글자라 뒤로 갈수록 쌓인다고 봐요.\n\n1위 개띠 46, 58, 70, 82, 94년생\n2위 양띠 43, 55, 67, 79, 91년생\n3위 소띠 49, 61, 73, 85, 97년생\n\n홍책사 한 수: 늦복은 오늘 밥부터 챙겨 먹기.\n\n부모님 순위부터 찾아서 보내 드리세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#말년복 #2027운세 #홍책사",
+  "firstCommentText": "우리 집 1등은 누구예요? 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=q01261224",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-6955329657353189345.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-12174863172703435671.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "말년복 타고난 띠 순위, 내 띠는 몇 위일까요?"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "말년복 타고난 띠 순위, 내 띠는 몇 위일까요?",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "3415778697344991283",
+  "brandTags": []
+ },
+ {
+  "id": 483587521,
+  "publicationDate": {
+   "dateTime": "2027-01-19T17:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "creationDate": {
+   "dateTime": "2026-12-24T12:17:00",
+   "timezone": "Asia/Seoul"
+  },
+  "text": "2027년 일복 터지는 띠 순위 1위부터 12위\n\n1위 원숭이띠는 올해 맡는 일이 늘어요. 고된 만큼 이름도 남아요.\n\n1위 원숭이띠 56, 68, 80, 92, 04년생\n2위 닭띠 57, 69, 81, 93, 05년생\n3위 말띠 54, 66, 78, 90, 02년생\n\n홍책사 한 수: 1위는 휴가부터 잡아 두세요.\n\n늘 일이 몰리는 그 사람한테 위로 대신 보내 보세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n1월생과 입춘 전 2월생은 앞 해 띠로 봐요.\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#원숭이띠 #2027운세 #홍책사",
+  "firstCommentText": "몇 위였어요? 숫자로만 남겨 주세요. 내 생일로 자세히 보기 hongchaksa.kr/2027?ref=n0105261221",
+  "providers": [
+   {
+    "network": "facebook",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   },
+   {
+    "network": "youtube",
+    "status": "PENDING",
+    "detailedStatus": "Pending"
+   }
+  ],
+  "media": [
+   "https://static.metricool.com/planner/202612/7637847-file-10893012495171134705.mp4"
+  ],
+  "autoPublish": true,
+  "saveExternalMediaFiles": false,
+  "mediaAltText": [
+   null
+  ],
+  "shortener": false,
+  "draft": false,
+  "videoThumbnailUrl": "https://static.metricool.com/planner/202612/7637847-file-12080968446270805524.jpeg",
+  "imageVariants": false,
+  "twitterData": {
+   "type": "POST"
+  },
+  "facebookData": {
+   "type": "REEL",
+   "title": "2027년 일복 터지는 띠 순위 1위부터 12위"
+  },
+  "instagramData": {
+   "autoPublish": true,
+   "isAiGenerated": false,
+   "isPaidPartnership": false
+  },
+  "youtubeData": {
+   "title": "2027년 일복 터지는 띠 순위 1위부터 12위",
+   "type": "short",
+   "privacy": "public",
+   "tags": [
+    "2027운세",
+    "정미년",
+    "2027년띠운세",
+    "홍책사",
+    "출생연도",
+    "띠별운세"
+   ],
+   "category": "ENTERTAINMENT",
+   "madeForKids": false,
+   "isAiGeneratedContent": true
+  },
+  "hasNotReadNotes": false,
+  "uuid": "-6634012811863110325",
+  "brandTags": []
+ }
+]

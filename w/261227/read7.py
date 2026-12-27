@@ -77,7 +77,8 @@ def cap(ep, i, end="구독"):
 def brand(ep):
     """왼쪽 위 얼굴과 이름, 주제 줄. 끝까지 둔다."""
     im = Image.new("RGBA", (W, HH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    fc = Image.open(REFS / jik7.D).convert("RGB"); w, h = fc.size; cx, cy, r = .46 * w, .31 * h, .17 * w; c = fc.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((132, 132), Image.LANCZOS)
+    fc = Image.open(REFS / jik7.N).convert("RGB"); w, h = fc.size; cx, cy, r = .5 * w, .397 * h, .463 * w;  # 정수리부터 턱까지(12-27 고침)
+    c = fc.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((132, 132), Image.LANCZOS)
     m = Image.new("L", (132, 132), 0); ImageDraw.Draw(m).ellipse((2, 2, 130, 130), fill=255); f = F(SR, 48); g = F(SN, 26); t = F(SB, 40); wchip = max(tw(d, ep["chip"], t), 230)
     d.rounded_rectangle((44, 168, 44 + 150 + wchip + 44, 316), radius=74, fill=(12, 22, 18, 215), outline=GOLD + (255,), width=3)
     im.paste(c, (52, 176), m); d.ellipse((50, 174, 186, 310), outline=GOLD + (255,), width=3)

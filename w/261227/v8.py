@@ -56,7 +56,8 @@ def table(e):
             put(112, f"{k + 1}위", F(BK, 54), GOLD, True); put(196, r + "띠", F(BK, 62), (255, 255, 255))
             for j, z in enumerate(Y[r].split()[:4]): put(536 + 140 * j, z, F(BK, 70), (255, 255, 255) if j % 2 else GOLD, True)
     yb = top + 12 * rh + 14
-    fc = Image.open(REFS / jik7.D).convert("RGB"); w, h = fc.size; cx, cy, q = .46 * w, .31 * h, .17 * w; c = fc.crop((int(cx - q), int(cy - q), int(cx + q), int(cy + q))).resize((116, 116), Image.LANCZOS); m = Image.new("L", (116, 116), 0); ImageDraw.Draw(m).ellipse((2, 2, 114, 114), fill=255)
+    fc = Image.open(REFS / jik7.N).convert("RGB"); w, h = fc.size; cx, cy, q = .5 * w, .397 * h, .463 * w;  # 정수리부터 턱까지(12-27 고침)
+    c = fc.crop((int(cx - q), int(cy - q), int(cx + q), int(cy + q))).resize((116, 116), Image.LANCZOS); m = Image.new("L", (116, 116), 0); ImageDraw.Draw(m).ellipse((2, 2, 114, 114), fill=255)
     d.rounded_rectangle((36, yb, 1044, yb + 136), radius=68, fill=(5, 14, 11, 238), outline=GOLD + (255,), width=3); im.paste(c, (48, yb + 10), m); d.ellipse((46, yb + 8, 166, yb + 128), outline=GOLD + (255,), width=3)
     d.text((188, yb + 4), e.get("foot", "저녁마다 새 순위가 올라와요"), font=F(BK, 54), fill=(255, 255, 255)); d.text((188, yb + 82), "홍책사, 가상인물. 띠로 보는 재미와 자기 성찰 풀이예요", font=F(SN, 29), fill=(206, 212, 204))
     return im, top, rh

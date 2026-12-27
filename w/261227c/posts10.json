@@ -1,0 +1,95 @@
+{
+ "F03_listener": {
+  "id": "477671115",
+  "uuid": "9086653416261176106",
+  "info": {
+   "autoPublish": true,
+   "draft": false,
+   "text": "친구 고민은 다 들어 주고, 내 고민은 삼켰죠?\n\n사주에서는 듣는 힘을 물로 봐요. 물은 담기만 하면 넘쳐서, 내 얘기 비울 자리도 있어야 해요.\n\n홍책사 한 수: 오늘은 먼저 나도 할 말 있다고 해 봐요.\n\n내 얘기 다 들어 준 친구한테, 너는 어때? 하고 보내 주세요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#친구 #2027운세 #홍책사",
+   "firstCommentText": "친구 얘기 들어 주다 새벽까지 간 적 있어요?",
+   "media": [
+    "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F03_listener.mp4"
+   ],
+   "mediaAltText": [
+    "홍책사가 잘 들어 주는 친구에게 한 수를 건네는 영상"
+   ],
+   "videoThumbnailUrl": "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F03_listener_cover.jpg",
+   "publicationDate": {
+    "dateTime": "2027-01-23T20:00:00",
+    "timezone": "Asia/Seoul"
+   },
+   "providers": [
+    {
+     "network": "instagram"
+    }
+   ],
+   "instagramData": {
+    "type": "REEL",
+    "showReelOnFeed": true,
+    "isAiGenerated": true
+   }
+  }
+ },
+ "F02_youngest": {
+  "id": "477671171",
+  "uuid": "-2212502445784022216",
+  "info": {
+   "autoPublish": true,
+   "draft": false,
+   "text": "막내들, 아직도 심부름은 내 몫이죠?\n\n사주에서는 형제를 비견이라고 불러요. 어깨를 나란히 한다는 뜻이라, 막내도 똑같이 한 자리예요.\n\n홍책사 한 수: 이번 설엔 심부름 말고 메뉴를 정해 봐요.\n\n우리 집 막내한테 보내 주세요. 물은 내가 뜬다고요.\n\n내 생일로 보는 2027 흐름은 hongchaksa.kr/2027\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#막내 #2027운세 #홍책사",
+   "firstCommentText": "우리 집 막내는 올해 몇 살이에요?",
+   "media": [
+    "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F02_youngest.mp4"
+   ],
+   "mediaAltText": [
+    "홍책사가 집안의 막내에게 한 수를 건네는 영상"
+   ],
+   "videoThumbnailUrl": "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F02_youngest_cover.jpg",
+   "publicationDate": {
+    "dateTime": "2027-01-27T20:00:00",
+    "timezone": "Asia/Seoul"
+   },
+   "providers": [
+    {
+     "network": "instagram"
+    }
+   ],
+   "instagramData": {
+    "type": "REEL",
+    "showReelOnFeed": true,
+    "isAiGenerated": true
+   }
+  }
+ },
+ "F01_dad": {
+  "id": "477671201",
+  "uuid": "-2140963658865095624",
+  "info": {
+   "autoPublish": true,
+   "draft": false,
+   "text": "아빠들, 나는 됐다는 말 오늘도 했죠?\n\n사주에서는 아빠를 편재라고 불러요. 재물과 같은 글자라, 늘 지갑부터 여는 사람으로 풀어요.\n\n홍책사 한 수: 이번 주 하루는 지갑 말고 숟가락부터 들어요.\n\n아빠한테 보내고, 이번엔 내가 산다고 하세요.\n\n아빠 생신으로 보는 2027 흐름은 hongchaksa.kr/2027\n\n영상 속 인물과 홍책사는 가상인물, 재미와 자기 성찰을 위한 풀이예요.\n\n#아빠 #2027운세 #홍책사",
+   "firstCommentText": "아빠가 제일 좋아하는 음식, 바로 떠올라요?",
+   "media": [
+    "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F01_dad.mp4"
+   ],
+   "mediaAltText": [
+    "홍책사가 아빠에게 한 수를 건네는 영상"
+   ],
+   "videoThumbnailUrl": "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/main/w/261227c/jikf/pub/F01_dad_cover.jpg",
+   "publicationDate": {
+    "dateTime": "2027-01-30T20:00:00",
+    "timezone": "Asia/Seoul"
+   },
+   "providers": [
+    {
+     "network": "instagram"
+    }
+   ],
+   "instagramData": {
+    "type": "REEL",
+    "showReelOnFeed": true,
+    "isAiGenerated": true
+   }
+  }
+ }
+}

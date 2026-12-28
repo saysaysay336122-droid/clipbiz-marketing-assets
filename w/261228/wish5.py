@@ -78,9 +78,9 @@ def main(check=False):
     def ctr(l,y,t,size,sw=1):
         rg2=ImageFont.truetype(HAND,size); w=sum(rg2.getlength(c) if c!=" " else size*.27 for c in t); hand(l,540-w/2,y,t,size,sw)
     CR=(248,236,212); GO=(240,206,150)
-    t1=layer(lambda l:ctr(l,730,"읽다가 떠오른 사람 있죠?",126,2),CR); t2=layer(lambda l:ctr(l,880,"그 사람 몫으로 하나 빌어 주세요",104,1),CR)
+    t1=layer(lambda l:ctr(l,730,"읽다가 떠오른 사람 있죠?",126,2),CR); t2=layer(lambda l:ctr(l,884,"복은 나눌수록 커진대요",126,2),CR)
     def adr(l):
-        d=ImageDraw.Draw(l); d.text((540,1108),"hongchaksa.kr 안 가상 절, 일수사",font=ImageFont.truetype(SERIF,48,index=1),fill=255,anchor="mm"); d.text((540,1180),"소원 한 줄 적고 태우기, 무료",font=ImageFont.truetype(SERIF,44,index=1),fill=225,anchor="mm")
+        d=ImageDraw.Draw(l); d.text((540,1108),"hongchaksa.kr 안 가상 절, 일수사",font=ImageFont.truetype(SERIF,48,index=1),fill=255,anchor="mm"); d.text((540,1180),"그 사람 소원 한 줄 적고 태우기, 무료",font=ImageFont.truetype(SERIF,44,index=1),fill=225,anchor="mm")
     t3=layer(adr,GO)
     I=Path("/home/claude/ilsu"); X0,CW=96,760; l=Image.new("L",(W,HH),0); hand(l,92,206,"소원 빌러 오는 길",124,2,.6); G=P.copy(); rs=[]; y=346
     def card(fn,y0,y1):                               # 실제 화면을 잘라 둥근 모서리로

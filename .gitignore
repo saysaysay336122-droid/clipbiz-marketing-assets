@@ -4,3 +4,5 @@ __pycache__/
 stock/
 w/*/long/*.mp4
 w/*/long/*_a.json
+backup_sched_*.jsonl
+sched_all*.jsonl

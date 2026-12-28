@@ -7,7 +7,7 @@ H=Path(__file__).resolve().parent; sys.path.insert(0,str(H.parents[1]/"tools"));
 S=Path("/home/claude/stock261228"); T=H/"tmp"; W,HH,FPS,TOT=1080,1920,30,17.6
 HAND=None; SERIF="/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
 rg=np.random.default_rng(27); INK=(34,32,46); RED=(168,34,34)
-K=next((a for a in sys.argv[1:] if a!="check"),"parent")
+K=next((a for a in sys.argv[1:] if a not in("check","early")),"parent")
 CFG=dict(
  all=dict(font="eommasalang",title="이걸 받은 사람의 2027년",ts=128,fs=87,sw=1,ink=(34,32,46),tint=(247,239,220),rule=0,seed=31,rg=27,key="F",e1="읽다가 떠오른 사람 있죠?",note="이게 제일 큰 복",
   rows=["걱정하던 일이 싱겁게 끝남","세뱃돈, 나간 만큼 들어옴","작년 바지가 그냥 들어감","빌려준 돈이 먼저 연락 옴","자식이 전화함, 용건 없음","자다가 한 번도 안 깸","장마인데 무릎이 조용함","휴가 다녀왔는데 돈이 남음","명절인데 아무도 안 다툼","로또 맞춰 보고 조용히 방문 닫음","드디어 들음, 고생했다는 말","별일 없이 한 해가 감"]),
@@ -15,10 +15,18 @@ CFG=dict(
   rows=["병원에서 내년에 보자고 함","손주가 집에 안 간다고 함","계단을 올랐는데 숨이 안 참","꽃구경 사진이 잘 나옴","꽃 말고 자식이 직접 옴","새벽에 안 깨고 푹 주무심","비 오는데 무릎이 모르고 지나감","더운데 안 참고 에어컨 켜심","명절 끝나고도 전화가 옴","수상한 전화를 먼저 끊으심","엄마 김치가 제일이란 말 들으심","한 명도 안 빠지고 다 모임"]),
  family=dict(font="a-ppageul",title="이걸 받은 우리 가족의 2027년",ts=108,fs=84,sw=1,ink=(30,34,44),tint=(249,242,226),rule=0,seed=53,rg=58,key="F",e1="읽다가 우리 집 생각났죠?",note="이게 제일 큰 복",
   rows=["떡국 먹는데 나이 얘기 안 나옴","설날 윷놀이, 아무도 안 삐짐","아침에 깨우면 한 번에 일어남","가족사진에 눈 감은 사람 없음","외식 메뉴가 한 번에 정해짐","건강검진, 온 식구 이상 없음","에어컨 온도로 안 싸움","여행 간 날만 비가 안 옴","추석 설거지, 서로 하겠다고 함","단톡방 글에 전원 답장함","김장 날 한 명도 안 도망감","내년 떡국도 이 식구 그대로"]),
+ coworker=dict(font="gangbujangnimche",title="이걸 받은 직장 동료의 2027년",ts=98,fs=78,sw=1,ink=(30,34,44),tint=(249,247,240),rule=1,seed=17,rg=62,key="G",e1="읽다가 옆자리 생각났죠?",note="이게 제일 큰 복",early=1,
+  rows=["첫 회의가 10분 만에 끝남","설 연휴에 단톡방이 조용함","'잠깐 시간 돼요?'가 좋은 소식","최종 파일이 진짜 최종임","연차 사유를 안 물어봄","회식이 1차에서 끝남","메일 답장에 고맙다는 말이 옴","휴가 뒤에도 일이 안 쌓임","점심 메뉴를 3초 만에 정함","월요일 아침이 덜 무서움","평가 면담이 칭찬으로 끝남","버틴 게 아니라, 같이 다녔음"]),
+ husband=dict(font="a-ppageul",title="이걸 받은 남편의 2027년",ts=118,fs=84,sw=1,ink=(26,40,92),tint=(249,243,228),rule=0,seed=83,rg=71,key="G",e1="읽다가 한 사람 떠올랐죠?",note="이거 하나면 됨",early=1,
+  rows=["양말을 똑바로 벗어 놓음","설날에 먼저 일어나 전 부침","'내가 뭐 잘못했어?' 묻기 전에 앎","아무 날도 아닌데 꽃 사 옴","장모님 생신을 먼저 말함","'아무거나' 말고 메뉴를 말함","에어컨 필터를 혼자 닦음","휴가 계획을 짜 옴","리모컨을 넘겨줌","건강검진을 스스로 예약함","코 골다가 스스로 돌아누움","'당신 덕분이야' 소리 내서 말함"]),
+ wife=dict(font="eommasalang",title="이걸 받은 아내의 2027년",ts=124,fs=86,sw=1,ink=(52,34,46),tint=(250,240,228),rule=0,seed=39,rg=88,key="F",e1="읽다가 그 사람 생각났죠?",note="이게 제일 큰 복",early=1,
+  rows=["떡국을 남이 끓여 줌","설날에 제일 먼저 앉음","머리 자른 걸 하루 만에 알아봄","혼자 카페에 두 시간 앉아 있음","어버이날에 손이 안 젖음","장바구니를 안 들고 걸음","낮잠 자는데 아무도 안 깨움","휴가지에서도 밥을 안 함","추석 전날에 친구를 만남","사진에 찍사 말고 주인공임","김장이 '올해는 사 먹자'로 끝남","'고생했어' 말고 '고마워'를 들음"]),
  friend=dict(font="pen-script",title="이걸 받은 친구의 2027년",ts=122,fs=86,sw=1,ink=(24,44,108),tint=(250,250,246),rule=1,seed=91,rg=44,key="G",e1="읽다가 떠오른 친구 있죠?",note="이게 제일 큰 복",
   rows=["작심삼일을 서른 번 함","세뱃돈, 아직 받는 쪽임","월급이 카드값을 이김","벚꽃을 둘이 보러 감","답 없던 사람이 먼저 연락함","퇴근 5분 전에 아무도 안 부름","소개팅에 사진 그대로 나옴","휴가 내내 회사 전화 안 옴","추석에 아무도 결혼 안 물어봄","물려 있던 주식이 본전 옴","같이 일해서 좋다는 말 들음","이걸 보낸 사람이 아직 옆에 있음"]))[K]
 ROWS=CFG["rows"]; import glob; HAND=glob.glob(f"/home/claude/fonts/ttf/*{CFG['font']}*")[0]; rg=np.random.default_rng(CFG["rg"]); INK=CFG["ink"]
 R0,R1,N0,N1,B0,B1,E0=5.7,6.5,6.6,7.2,9.0,11.2,11.0
+EARLY="early" in sys.argv or CFG.get("early")
+if EARLY: R0,R1,N0,N1=2.3,3.0,3.1,3.7          # 평균 5초에 나가므로 제일 좋은 줄을 3초 안에
 ROW0=402
 def noise(h,w,s,seed):
     r=np.random.default_rng(seed); a=r.normal(0,1,(max(3,int(h/s)+3),max(3,int(w/s)+3))).astype(np.float32); a=cv2.resize(a,(w,h),interpolation=cv2.INTER_CUBIC); return (a-a.mean())/a.std()
@@ -94,7 +102,7 @@ def main(check=False):
     def ctr(l,y,t,size,sw=1,tr=0):
         k=len(t.replace(" ",""))*tr; size=int(min(size,size*(880-k)/width(t,size))); hand(l,540-(width(t,size)+k)/2,y,t,size,sw,track=tr)
     CR=(248,236,212); GO=(240,206,150)
-    t1=layer(lambda l:ctr(l,520,CFG["e1"],118,2),CR); t2=layer(lambda l:ctr(l,668,"함께 나눈 소원은 이뤄진대요",124,2,5),(255,214,140))
+    t1=layer(lambda l:ctr(l,520,CFG["e1"],118,2),CR); t2=layer(lambda l:ctr(l,668,"소원은 많이 나눌수록 잘 이뤄진대요",124,2,5),(255,214,140))
     def adr(l):
         d=ImageDraw.Draw(l); d.text((540,906),"소원 비는 곳, 가상 절 일수사 오는 법",font=ImageFont.truetype(SERIF,42,index=1),fill=215,anchor="mm"); d.line((210,956,870,956),fill=110,width=2)
         z=int(min(88,88*720/width("3. 소원 한 줄 적고 태우기, 무료",88))); x=hand(l,200,1032,"1.",z,2,.3); d.text((x+z*.3,1034),"hongchaksa.kr",font=ImageFont.truetype(SERIF,62,index=1),fill=255,anchor="lm"); hand(l,x+z*.3+ImageFont.truetype(SERIF,62,index=1).getlength("hongchaksa.kr")+z*.3,1032,"열기",z,2,.4)

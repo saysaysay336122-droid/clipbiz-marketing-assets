@@ -1,0 +1,2 @@
+# 제일 좋은 줄을 3초 안에 보이는 판. 이름을 넣어 만든다
+for n in "$@"; do python3 wish7.py $n early >tmp/log_$n.txt 2>&1 && ffmpeg -v error -y -i tmp/s_$n.mp4 -i pub/tmp_$n.mp4 -map 0:v -map 1:a -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -c:a copy -map_metadata -1 -movflags +faststart -shortest pub/wish2027_${n}_e.mp4 && rm pub/tmp_$n.mp4 && ffmpeg -v error -y -ss 8.2 -i pub/wish2027_${n}_e.mp4 -frames:v 1 tmp/c0_$n.png && ffmpeg -v error -y -ss 11.2 -i pub/wish2027_${n}_e.mp4 -frames:v 1 tmp/c1_$n.png && python3 cover.py $n && echo $n >> tmp/done_e.txt; done

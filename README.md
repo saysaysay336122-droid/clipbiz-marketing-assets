@@ -15,4 +15,4 @@ tools/build_week.py 구글 시트 '클립비즈_제작지시'를 읽어 카드, 
 .github/workflows/render.yml 15분마다 제작지시 시트를 확인해 build_week.py를 돌리고 main에 올린다(시트 주소는 비밀값 SHEET_CSV)
 docs/ 클립비즈 인사이트 블로그 https://insight.clipbiz.kr (GitHub Pages, Jekyll). 글은 docs/_posts/ 에 둔다
 
-문의 clipbiz@naver.com
+문의 clipbiz@clipbiz.kr

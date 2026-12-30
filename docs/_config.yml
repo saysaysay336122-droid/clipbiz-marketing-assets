@@ -5,7 +5,7 @@ lang: ko
 url: https://insight.clipbiz.kr
 baseurl: ""
 author: 클립비즈
-email: clipbiz@naver.com
+email: clipbiz@clipbiz.kr
 timezone: Asia/Seoul
 theme: minima
 show_excerpts: true

@@ -10,5 +10,5 @@ permalink: /about/
 2. 하이클립 [hiclip.kr](https://hiclip.kr/?utm_source=blog&utm_medium=content&utm_campaign=about). 직무, 근무조건, 지원 환경을 함께 적는 장애인 채용정보 서비스입니다. 구직자 이용료는 없습니다.
 3. 클립마켓 [clipmarket.kr](https://clipmarket.kr/?utm_source=blog&utm_medium=content&utm_campaign=about). 기업이 쓰지 않는 자재, 중고설비, 장기재고를 다른 기업에 매각하는 거래 플랫폼입니다. 시범 운영 중입니다.
 
-문의 070-8098-9342, clipbiz@naver.com, 카카오톡 채널 클립비즈
+문의 070-8098-9342, clipbiz@clipbiz.kr, 카카오톡 채널 클립비즈
 회사 안내 [www.clipbiz.kr](https://www.clipbiz.kr)

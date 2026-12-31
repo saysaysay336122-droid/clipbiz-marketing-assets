@@ -19,7 +19,7 @@ def layer():
     for i, y in enumerate(YS):
         c, r = i % 6, i // 6; a, b = x0 + cw * c, y0 + rh * r; s = score(y); hi = s >= 90
         d.rounded_rectangle((a + 5, b + 5, a + cw - 5, b + rh - 5), radius=18, fill=(255, 226, 150) if hi else (255, 255, 252), outline=(206, 160, 70) if hi else (222, 208, 180), width=3)
-        d.text((a + cw // 2, b + 32), f"{y % 100}년생", font=F(SB, 34), fill=(70, 58, 44), anchor="mm"); d.text((a + cw // 2, b + 82), f"{s}", font=F(BK, 64), fill=RED if hi else INK, anchor="mm")
+        d.text((a + cw // 2, b + 35), f"{y % 100}년생", font=F(BK, 44), fill=(52, 42, 32), anchor="mm"); d.text((a + cw // 2, b + 87), f"{s}", font=F(BK, 62), fill=RED if hi else INK, anchor="mm")
     y = y0 + rh * 7 + 16
     fc = Image.open(REFS / jik7.N).convert("RGB"); w, h = fc.size; cx, cy, q = .5 * w, .397 * h, .463 * w; c = fc.crop((int(cx - q), int(cy - q), int(cx + q), int(cy + q))).resize((116, 116), Image.LANCZOS); mm = Image.new("L", (232, 232), 0); ImageDraw.Draw(mm).ellipse((3, 3, 229, 229), fill=255); im.paste(c, (56, y + 4), mm.resize((116, 116), Image.LANCZOS)); d.text((114, y + 136), "가상인물", font=F(SB, 23), fill=(110, 96, 78), anchor="mm")
     d.text((196, y + 34), "홍책사 한 수", font=F(SB, 36), fill=RED, anchor="lm"); d.text((196, y + 92), "제일 낮은 사람은 밥값 면제", font=F(BK, 56), fill=INK, anchor="lm")

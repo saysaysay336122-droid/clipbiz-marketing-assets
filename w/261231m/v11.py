@@ -19,7 +19,7 @@ def frame(t, a, l, fl):
 if __name__ == "__main__":
     k = sys.argv[1]; a, l = np.asarray(art()), np.asarray(layer()); rg = np.random.default_rng(3); fl = [(rg.uniform(0, W), rg.uniform(0, 560), rg.uniform(3, 7), int(rg.integers(1, 3)), rg.uniform(0, 6)) for _ in range(46)]
     wav, out = M / f"{k}.wav", HERE / f"score_{k}.mp4"; subprocess.run([sys.executable, str(HERE / "loop_music.py"), k, str(wav)], check=True)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-nostats", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     n = int(round(TOT * FPS))
     for f in range(n): p.stdin.write(frame(f / FPS, a, l, fl).tobytes())
     p.stdin.close(); p.wait(); print(out, n)

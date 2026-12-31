@@ -13,22 +13,22 @@ REC, OUT = sys.argv[1], sys.argv[2]; T = Path("/home/claude/wk/voice/tmp"); T.mk
 RANK = "돼지 개 소 호랑이 쥐 토끼 용 말 양 뱀 원숭이 닭".split()
 # (녹음 시작, 끝, 뒤 쉼, 화면 글, 그림, 순위)
 P = [
- (0.65, 4.52, .28, None, "@N", None),
- (5.13, 6.29, .24, "", "rooster", r(12, "닭")), (6.42, 7.97, .24, "", "monkey", r(11, "원숭이")), (46.34, 47.62, .28, "", "snake", r(10, "뱀")),
- (47.85, 49.71, .34, "이번 주는\n*서두르지 않으면* 돼요", "road", None),
- (50.20, 51.21, .24, "", "sheep", r(9, "양")), (51.39, 52.45, .24, "", "horse", r(8, "말")), (52.88, 53.96, .30, "", "dragon", r(7, "용")),
- (54.21, 55.35, .24, "", "rabbit", r(6, "토끼")), (55.66, 56.75, .24, "", "rat", r(5, "쥐")), (57.12, 58.40, .32, "", "tiger", r(4, "호랑이")),
- (58.67, 59.95, .36, "이제 *셋* 남았어요", "sun", None),
- (60.38, 61.43, .85, "지난주 *12위*에서 올라왔어요", "ox", r(3, "소")), (64.16, 65.10, .55, "", "dog", r(2, "개")),
- (65.33, 65.80, .70, "*1위*는", "store", None), (65.825, 66.37, .22, "", "pig", r(1, "돼지")),
- (66.61, 68.62, .50, "*토요일도 일요일도*\n편한 날이에요", None, r(1, "돼지")),
- (69.06, 71.62, .36, "T", None, None), (72.04, 74.17, 1.10, "T", None, None)]
+ (44.70, 48.62, .28, None, "@N", None),
+ (49.11, 51.19, .26, "", "rooster", r(12, "닭")), (51.48, 53.28, .26, "", "monkey", r(11, "원숭이")), (53.57, 54.82, .28, "", "snake", r(10, "뱀")),
+ (55.20, 57.07, .34, "이번 주는\n*서두르지 않으면* 돼요", "road", None),
+ (57.56, 58.59, .24, "", "sheep", r(9, "양")), (58.95, 60.05, .24, "", "horse", r(8, "말")), (60.21, 61.29, .30, "", "dragon", r(7, "용")),
+ (61.63, 62.66, .24, "", "rabbit", r(6, "토끼")), (62.95, 63.98, .24, "", "rat", r(5, "쥐")), (64.36, 65.52, .32, "", "tiger", r(4, "호랑이")),
+ (65.78, 67.09, .36, "이제 *셋* 남았어요", "sun", None),
+ (67.53, 68.52, .22, "", "ox", r(3, "소")), (68.94, 70.83, .32, "지난주 *맨 끝*에서 올라왔어요", None, r(3, "소")), (71.23, 72.21, .45, "", "dog", r(2, "개")),
+ (72.50, 73.00, .65, "*1위*는", "store", None), (73.03, 73.58, .24, "", "pig", r(1, "돼지")),
+ (74.19, 76.36, .45, "*토요일도 일요일도*\n편한 날이에요", None, r(1, "돼지")),
+ (76.89, 79.53, .34, "T", None, None), (79.81, 82.02, 1.10, "T", None, None)]
 raw = T / "enh.wav"
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", REC, "-af", "aresample=48000,highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=1.1:g=3,aexciter=amount=2:drive=6:freq=5200:ceil=14000,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:makeup=2", "-ac", "1", "-ar", str(SR), str(raw)], check=True)
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", REC, "-af", "aresample=48000,highpass=f=75,afftdn=nr=8:nf=-52,equalizer=f=260:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.1:g=1.5,acompressor=threshold=-24dB:ratio=3:attack=6:release=110:makeup=2", "-ac", "1", "-ar", str(SR), str(raw)], check=True)
 Y, _ = librosa.load(str(raw), sr=SR); y0, _ = librosa.load(REC, sr=SR)
 def cut(a, b, pre=.03, post=.05):
-    if abs(b - 65.80) < .001: post = .01
-    if abs(a - 65.825) < .001: pre = 0
+    if abs(b - 73.00) < .001: post = .01
+    if abs(a - 73.03) < .001: pre = 0
     s = Y[int((a - pre) * SR):int((b + post) * SR)].copy(); f = int(.008 * SR); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
     e = np.array([np.sqrt(np.mean(s[i:i + 2400] ** 2)) for i in range(0, max(1, len(s) - 2400), 1200)]); lv = np.percentile(e, 80); return s * float(np.clip(.12 / lv, .6, 1.7))
 st, out, t = [], [np.zeros(int(.04 * SR))], .04
@@ -49,9 +49,9 @@ def pill(a, b):
     d.rounded_rectangle((176, y1 + 5, 1010, y1 + 131), radius=50, fill=(5, 14, 11, 255))
     d.text((190, y1 + 38), a, font=v8.F(v8.SB, 44), fill=(255, 255, 255), anchor="lm"); d.text((190, y1 + 98), b, font=v8.F(v8.BK, 54), fill=v8.GOLD, anchor="lm")
     g = v8.F(v8.SN, 30); s = "홍책사는 가상인물, 띠로 보는 재미와 자기 성찰 풀이예요"; d.text((540, y1 + 168), s, font=g, fill=(226, 230, 222), stroke_width=3, stroke_fill=(0, 0, 0), anchor="mm"); return im
-pl = [pill("추운 주엔", "따뜻한 밥부터 챙겨 드세요"), pill("다음 주 순위는 일요일 저녁에", "구독해 두세요")]
+pl = [pill("추운 주엔", "따뜻한 밥부터 챙겨 드세요"), pill("새 순위는 일요일 저녁마다", "구독해 두세요")]
 # 소리
-ranks = [s0[i] for i, p in enumerate(P[:iT]) if p[5] and p[3] == "" and p[5]["rank"] not in (1,)] + [s0[12]]
+ranks = [s0[i] for i, p in enumerate(P[:iT]) if p[5] and p[3] == "" and p[5]["rank"] not in (1,)]
 one = next(s0[i] for i, p in enumerate(P) if p[5] and p[5]["rank"] == 1)
 mw = T / "m.wav"; hcs_music.make(tot, [(0, tot, "theme", "F")], str(mw), room=.25)
 bed = T / "bed.wav"; sfx.mix(tot, str(bed), music=str(mw), music_gain=.5, events=[(0.0, "coin", .8)] + [(x, "pop", .4) for x in ranks] + [(one - .02, "bell", .75), (s0[iT], "coin", .6)])

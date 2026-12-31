@@ -11,8 +11,18 @@ def scene_src(i, a, d, top, y0=980, y1=700):
     if c.exists():
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-i", str(c), "-t", str(d + X + .1), "-vf", f"fps=30,scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE).stdout
         f = np.frombuffer(r, np.uint8).reshape(-1, HH, W, 3); g = lambda t: f[min(len(f) - 1, max(0, int(t * 30)))]
+        if i == 1: g = back(g, a)
     else: g = kb(cv2.cvtColor(cv2.imread(str(P / f"s{i}.jpg")), cv2.COLOR_BGR2RGB), d, 1.0, 1.06, 540, 1150); g = K.snowy(g)
     return lambda t: cv2.multiply(g(t), m, scale=1 / 255)
+def back(g, a):
+    """대한이 다가오며 커지는 만큼 화면을 아래 가운데 기준으로 줄여 갓 끝을 585 아래에 둔다. 모자란 가장자리는 바깥쪽 배경(하늘, 담)을 조금 늘려 메운다. 표시 무늬는 남는다."""
+    U, V_ = np.arange(W, dtype=np.float32), np.arange(HH, dtype=np.float32)
+    def h(t):
+        top = np.interp(t + a, [0, 1, 2, 3, 4, 5], [591, 563, 516, 479, 469, 500]); z = min(1.0, (HH - 585) / (HH - top)); e = (1 - z) * W / 2; gy = (1 - z) * HH
+        if z > .999: return g(t)
+        mx = np.interp(U, [0, e + z * 150, W - e - z * 150, W], [0, 150, W - 150, W]).astype(np.float32); my = np.interp(V_, [0, gy + z * 260, HH], [0, 260, HH]).astype(np.float32)
+        return cv2.remap(g(t), np.tile(mx, (HH, 1)), np.repeat(my[:, None], W, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return h
 def who(g, x, y):
     im = Image.new("L", (W, HH), 0); ImageDraw.Draw(im).text((x, y), "가상인물", font=K.Z.F(SA, 34), fill=255, anchor="mm"); a = np.asarray(im, np.float32)[..., None] / 255
     sk = Image.new("L", (W, HH), 0); ImageDraw.Draw(sk).text((x, y), "가상인물", font=K.Z.F(SA, 34), fill=255, anchor="mm", stroke_width=5, stroke_fill=255); b = cv2.GaussianBlur(np.asarray(sk, np.float32) / 255, (0, 0), 2)[..., None]; s = slice(max(0, y - 50), y + 50)
@@ -29,7 +39,7 @@ def score(g):
             f = (f * (1 - np.clip(sh * 1.5, 0, .75)) * (1 - M) + k.astype(np.float32)).clip(0, 255).astype(np.uint8)
         return f
     return h
-SC = [(q[0], who(scene_src(1, .2, q[0], .45), 260, 960), [("대한이 소한 집에", 286, 104, WH, SE, -1), ("놀러 갔다가", 412, 104, WH, SE, -1), ("얼어 죽었대요", 540, 112, GO, SE, -1)]),
+SC = [(q[0], who(scene_src(1, .2, q[0], .45), 260, 960), [("대한이 소한 집에", 266, 98, WH, SE, -1), ("놀러 갔다가", 382, 98, WH, SE, -1), ("얼어 죽었대요", 500, 108, GO, SE, -1)]),
       (q[1], who(scene_src(2, .2, q[1], .86, 1000, 520), 860, 1130), [("이름은 대한이", 290, 96, WH, SE, .28), ("더 큰데", 410, 96, WH, SE, .28), ("더 추운 건 소한이래요", 532, 92, GO, SE, 1.6)]),
       (q[2], who(score(scene_src(3, 0, q[2], .84, 1040, 420)), 600, 1050), [("진짜로 재 보면", 286, 100, WH, SE, .28), ("47년 동안 더 추웠던 해는", 402, 70, WH, SE, 1.6), ("딱 한 번 차이", 512, 104, GO, SE, 6.0), ("1973년부터 2019년까지, 문화일보 보도", 598, 38, SM, SA, 4.2)]),
       (q[3], who(scene_src(4, .2, q[3], .60, 900, 620), 106, 905), [("오늘 밤 11시 10분, 소한", 286, 82, WH, SE, .28), ("이름 작다고 얕보지 말고", 400, 84, WH, SE, 1.8), ("목도리 하나 더", 520, 112, GO, SE, 3.6)])]
@@ -40,7 +50,7 @@ def scene(i, t):
     if i < N: put(f, TAG, 9)
     return f
 if __name__ == "__main__":
-    chk = "check" in sys.argv; sil = T / f"{n}_s.mp4"; out = []; f = SC[0][1](1.2).copy(); put(f, TX[0], 9); put(f, TAG, 9); Image.fromarray(f).save(H / f"pub/{n}_cover.jpg", quality=93)
+    chk = "check" in sys.argv; sil = T / f"{n}_s.mp4"; out = []; f = SC[0][1](2.2).copy(); put(f, TX[0], 9); put(f, TAG, 9); Image.fromarray(f).save(H / f"pub/{n}_cover.jpg", quality=93)
     p = None if chk else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{HH}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", str(sil)], stdin=subprocess.PIPE)
     st = {0, int((B[1] + 3) * 30), int((B[2] + 3) * 30), int((B[2] + 7.4) * 30), int((B[3] + 5) * 30), int((B[4] + 3.5) * 30)}
     for k in range(int(TOT * 30)):
@@ -52,6 +62,6 @@ if __name__ == "__main__":
     p.stdin.close(); p.wait(); mu, mx = T / f"{n}_m.wav", T / f"{n}_x.wav"; c = float(B[N]); vo = [(x, a) for x, a in ((V / "so_a.wav", .25), (V / "so_b.wav", float(B[2]) + .2), (V / "so_c.wav", float(B[3]) + .2)) if x.exists()]
     hcs_music.make(TOT, [(0, c, "comedy", "G"), (c, TOT, "theme", "G")], str(mu), room=.22); sfx.mix(TOT, str(mx), music=str(mu), music_gain=.34 if vo else .70, events=[(float(B[2]) + 4.2, "pop", .26), (float(B[2]) + 4.9, "pop", .30), (float(B[2]) + 6.0, "chime", .26), (c + .2, "coin", .34)])
     IN = sum([["-i", str(x)] for x, _ in vo], []); cl = [(P / f"s{i + 1}.mp4", [.2, .2, 0, .2][i], q[i], float(B[i])) for i in range(4) if (P / f"s{i + 1}.mp4").exists()]; IN += sum([["-ss", str(a), "-t", str(d), "-i", str(x)] for x, a, d, _ in cl], [])
-    z = [f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay={int(a * 1000)}:all=1[v{j}]" for j, (_, a) in enumerate(vo)] + [f"[{j + 2 + len(vo)}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.12,afade=t=out:st={d - .5}:d=0.5,volume=0.35,adelay={int(b * 1000)}:all=1[c{j}]" for j, (_, a, d, b) in enumerate(cl)]
+    z = [f"[{j + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay={int(a * 1000)}:all=1[v{j}]" for j, (_, a) in enumerate(vo)] + [f"[{j + 2 + len(vo)}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.12,afade=t=out:st={d - .5}:d=0.5,volume={(.5, 0, .4, .6)[j]},adelay={int(b * 1000)}:all=1[c{j}]" for j, (_, a, d, b) in enumerate(cl)]
     lab = "".join(f"[v{j}]" for j in range(len(vo))) + "".join(f"[c{j}]" for j in range(len(cl))); z += [f"[1:a]aformat=channel_layouts=stereo,aresample=48000[m]", f"[m]{lab}amix=inputs={1 + len(vo) + len(cl)}:normalize=0:duration=first,afade=t=out:st={TOT - .7}:d=0.7,loudnorm=I=-15:TP=-2:LRA=11,aresample=192000,alimiter=limit=.60:level=false,aresample=48000,lowpass=f=15500[o]"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(sil), "-i", str(mx)] + IN + ["-filter_complex", ";".join(z), "-map", "0:v", "-map", "[o]", "-c:v", "copy", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "256k", "-map_metadata", "-1", "-movflags", "+faststart", "-shortest", str(H / f"pub/{n}.mp4")], check=True); print(n, round(TOT, 1))

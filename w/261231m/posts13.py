@@ -4,7 +4,7 @@ B = "https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-a
 END = "내 생일로 보는 2027 흐름은 hongchaksa.kr/2027 에서 무료로 먼저 봐요."; GO = "영상 속 인물은 모두 가상인물이에요. 재미로 만든 이야기예요."
 P = []
 def add(date, nets, f, text, first, title, tags, alt, draft=True):
-    i = dict(autoPublish=True, draft=draft, providers=[{"network": n} for n in nets], publicationDate=dict(dateTime=f"2027-{date}:00", timezone="Asia/Seoul"), text=text, firstCommentText=first, media=[B + f + ".mp4"], videoThumbnailUrl=B + f + "_cover.jpg", mediaAltText=[alt])
+    i = dict(autoPublish=True, draft=draft, providers=[{"network": n} for n in nets], publicationDate=dict(dateTime=f"2027-{date}:00", timezone="Asia/Seoul"), text=text, firstCommentText=first, media=[B + f + "_v2.mp4"], videoThumbnailUrl=B + f + "_cover.jpg", mediaAltText=[alt])
     if "facebook" in nets: i["facebookData"] = dict(type="REEL", title=title, isAiGenerated=True)
     if "instagram" in nets: i["instagramData"] = dict(autoPublish=True, type="REEL", showReelOnFeed=True, isAiGenerated=True)
     if "youtube" in nets: i["youtubeData"] = dict(title=title, type="short", privacy="public", tags=tags, category="COMEDY", madeForKids=False, isAiGeneratedContent=True)

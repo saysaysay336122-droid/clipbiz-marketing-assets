@@ -29,7 +29,7 @@ def run(c, check):
     raw, _ = librosa.load(str(T / f"{c['src']}.wav"), sr=SR, mono=False); raw = np.atleast_2d(raw); raw = np.vstack([raw, raw])[:2]
     vo = np.zeros((2, int(TOT * SR) + SR), np.float32); xf = int(.03 * SR)
     for i, (a, b) in enumerate(seg):
-        m = int(fr[i] / FPS * SR); s = raw[:, int(a * SR):int(a * SR) + m].copy(); r = np.linspace(0, 1, xf); s[:, :xf] *= r; s[:, -xf:] *= r[::-1]; p = int(B[i] * SR)
+        a = c.get('asrc', {}).get(i, a); m = int(fr[i] / FPS * SR); s = raw[:, int(a * SR):int(a * SR) + m].copy(); r = np.linspace(0, 1, xf); s[:, :xf] *= r; s[:, -xf:] *= r[::-1]; p = int(B[i] * SR)
         for (x, y, g) in c.get("mute", {}).get(i, []): s[:, int((x - a) * SR):int((y - a) * SR)] *= g
         vo[:, p:p + s.shape[1]] += s
     for (x, y, at, g) in c.get("lay", []):

@@ -72,7 +72,7 @@ def sound(k):
     import pyloudnorm as pl; e = E[k]; m, sr = sf.read(H / f"tmp/loop_{e['mus']}.wav"); m = np.asarray(m); n = len(m); v = np.zeros(n); g = np.full(n, 1.0)
     if e.get("v"):
         import librosa; y, _ = librosa.load(str(H / f"voice/{e['v']}.wav"), sr=sr); a, b = e["cut"]; y = y[int(a * sr):int(b * sr)]; f = int(.02 * sr); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); y *= 10 ** ((-15.5 - pl.Meter(sr).integrated_loudness(np.tile(y, 2))) / 20); i = int(.06 * sr); assert i + len(y) < n - .5 * sr, (k, len(y) / sr); v[i:i + len(y)] = y
-        t = np.arange(n) / sr; end = .06 + len(y) / sr; lo = 10 ** (-11 / 20); hi = 10 ** (-1.5 / 20); g = np.interp(t, [0, end, end + .45, 6.75, 7.0], [lo, lo, hi, hi, lo])
+        t = np.arange(n) / sr; end = .06 + len(y) / sr; lo = 10 ** (e.get("duck", -11) / 20); hi = 10 ** (-1.5 / 20); g = np.interp(t, [0, end, end + .45, 6.75, 7.0], [lo, lo, hi, hi, lo])
     x = m * g[:, None] + v[:, None]; c = 10 ** (-1.8 / 20)
     from scipy.ndimage import maximum_filter1d, gaussian_filter1d
     for _ in range(4): x = x * 10 ** ((-14.2 - pl.Meter(sr).integrated_loudness(np.tile(x, (2, 1)))) / 20); pk = np.abs(x).max(1); q = np.minimum(1, c / np.maximum(maximum_filter1d(pk, 480, mode="wrap"), 1e-6)); q = np.minimum(gaussian_filter1d(q, 120, mode="wrap"), c / np.maximum(pk, 1e-6)); x = x * q[:, None]

@@ -1,0 +1,2 @@
+i=$1; f=$2
+ffmpeg -v error -y -i "$f" -filter_complex "[0:v]split[a][b];[a]gblur=sigma=45,colorchannelmixer=rr=0.55:gg=0.55:bb=0.55[bg];[b]scale=950:-2,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(min((W-1-X)/34,X/18),min((H-1-Y)/120,Y/110)))'[fg];[bg][fg]overlay=16:70:shortest=1,format=yuv420p[v]" -map "[v]" -map 0:a -c:v libx264 -crf 19 -preset fast -r 30 -c:a copy -movflags +faststart out/t$i.mp4 && echo $i ok

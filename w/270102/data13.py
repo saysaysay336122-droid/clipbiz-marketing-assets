@@ -49,6 +49,7 @@ E = {
  "U0117_week": dict(kind="rank", th="navy", pic="pig", mus="A", l1="1월 18일부터 24일", l2="운이 좋은 띠 순위", rows="돼지 개 소 호랑이 쥐 토끼 용 말 양 뱀 원숭이 닭".split(), foot="추운 주엔 따뜻한 밥이 먼저", why="이레 동안 내 띠와 짝이거나 같은 편인 날을 셌어요", sub=1),
 }
 E["B03_food"]["rows"][7] = ("양", "산적", COL[IN["양"]][1])
+import more; more.add(E, days, Z, TT, yy, RICH)
 for k, e in E.items():
     if e["kind"] == "rank": assert sorted(e["rows"]) == sorted(TT), k
 if __name__ == "__main__":

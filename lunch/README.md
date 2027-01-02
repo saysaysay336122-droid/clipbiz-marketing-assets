@@ -7,5 +7,7 @@
 3. python3 lunch.py still data/번호.json 으로 out.jpg를 눈으로 본다. 그다음 build. 검사를 통과하지 못하면 만들어지지 않는다.
 4. 필요한 것: pip install soundfile opencv-python-headless pillow numpy --break-system-packages, ffmpeg.
 5. 줄은 4~6개. kind를 quiz로 두면 뜻이 한 줄씩 나타난다(몇 개나 아세요 꼴).
+6. 같은 이름으로 영상을 다시 만들면 raw 주소의 main은 몇 분 동안 옛 파일을 줄 수 있다. 그때는 main 자리에 커밋 번호를 넣은 주소로 예약한다.
+7. 소재, 사실 확인, 글, 예약 규칙은 프로젝트 문서 claude/규칙_점심얘깃거리.md에 있다.
 
 사진 번호: 270104 6804191, 270105 7680748, 270106 1028444, 270107 8571946, 270108 7474247, 270111 35977195. 글꼴 Pretendard(OFL). 소리는 직접 적은 곡을 실제로 녹음한 기타 음원(FreePats, CC0)으로 낸 것이다(tone.py). 평소에는 tone.flac을 그대로 쓴다.

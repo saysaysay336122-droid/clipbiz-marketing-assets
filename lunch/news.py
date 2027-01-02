@@ -1,12 +1,13 @@
 """AI와 유행 소식: 실제 촬영 영상 위에 소식 세 가지를 읽어 주는 24~30초 릴스. 공식 발표 화면 캡처(제목 한 줄), 순위 줄, 사용자 수 막대를 쓴다.
-사용: python3 news.py check|voice|still|build 파일.json [n|m]     n 새로 만든 기자 목소리(기본), m 대표 목소리를 본뜬 것
+사용: python3 news.py check|voice|still|build 파일.json [n|o|m]     n 기자 목소리(기본), o 앞에 쓰던 낮은 목소리, m 대표 목소리를 본뜬 것
 자료 형식은 data/n270102.json을 본다. 배경은 bg/번호.mp4(Pexels, 1188x2112, 소리 없음), 캡처는 cap/이름.png(공식 발표 화면에서 제목만 자른 것).
+읽어야 하는 글자는 세로 11~76% 안에 둔다(페이스북은 78% 아래를 제목과 소개글이 덮는다).
 남의 뉴스 화면과 유튜브 영상은 쓰지 않는다. 순위와 숫자는 출처를 밝히고 우리 표로 다시 그린다."""
 import sys, json, pathlib, subprocess, re, unicodedata, numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw
 from lunch import F, tw, fit, BAD, WORDS, ease, W, HH, FPS
 from three import chain, SR
-H = pathlib.Path(__file__).resolve().parent; L, R = 64, 984; GAP, LEAD, TAIL = .15, .10, 1.1; TEMPO = dict(n=1.24, m=1.2); RED, YEL, WH, GR = (212, 30, 38), (255, 214, 51), (255, 255, 255), (206, 208, 214); PY = 716
+H = pathlib.Path(__file__).resolve().parent; L, R = 64, 984; GAP, LEAD, TAIL = .15, .10, 1.1; TEMPO = dict(n=1.2, o=1.24, m=1.2); RED, YEL, WH, GR = (212, 30, 38), (255, 214, 51), (255, 255, 255), (206, 208, 214); PY = 690
 COL = {"AI": (212, 30, 38), "유행": (206, 32, 104), "제도": (24, 92, 196), "사업": (10, 124, 82)}  # 왼쪽 위 표와 강조 줄의 색. 자료의 corner로 고른다
 def check(e):
     o = []; P = e["items"] + [e["end"]]; t = []
@@ -114,7 +115,7 @@ class S:
                 a = float(ease((t - a0 - .055 * m) / .15)) if (i or g) else 1.0
                 if isinstance(q, dict): q = q["f"](float(ease((t - a0 - .055 * m) / .5)) if (i or g) else 1.0)
                 if a > 0: s.put(f, q, PY + y, a, int(70 * (1 - a)))
-        a = 1.0 if (i == 0 and j == 0) else float(np.clip((t - cu[j] + .04) / .07, 0, 1)); s.put(f, s.cap[i][j], 1296, a); s.put(f, sr[min(j, len(sr) - 1)], 1478 if p.get("src") else 730); return np.clip(f, 0, 255).astype(np.uint8)
+        a = 1.0 if (i == 0 and j == 0) else float(np.clip((t - cu[j] + .04) / .07, 0, 1)); s.put(f, s.cap[i][j], 1280, a); s.put(f, sr[min(j, len(sr) - 1)], 1224 if p.get("src") else 730); return np.clip(f, 0, 255).astype(np.uint8)
 def audio(e, who, out):
     import pyloudnorm as pl
     P, T = timing(e, who); m = np.zeros(int(T * SR) + 1); v = np.zeros_like(m)

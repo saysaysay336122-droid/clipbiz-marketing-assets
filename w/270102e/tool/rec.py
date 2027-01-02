@@ -7,6 +7,27 @@ PD = '/home/claude/wk3/font/Pretendard-%s.otf'; _f = {}
 def F(w, z):
     if (w, z) not in _f: _f[(w, z)] = ImageFont.truetype(PD % w, z)
     return _f[(w, z)]
+_m = {}
+def mk_(w, h, r):
+    """가장자리가 매끈한 둥근 네모 본"""
+    k = (w, h, round(r, 1))
+    if k not in _m: q = Image.new('L', (w * 4, h * 4), 0); ImageDraw.Draw(q).rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), r * 4, fill=255); _m[k] = q.resize((w, h), Image.LANCZOS)
+    return _m[k]
+class AD:
+    def __init__(s, im): s.im = im; s.d = ImageDraw.Draw(im)
+    def __getattr__(s, n): return getattr(s.d, n)
+    def rounded_rectangle(s, b, r, fill=None, outline=None, width=1):
+        x0, y0, x1, y1 = [int(round(v)) for v in b]; w, h = x1 - x0 + 1, y1 - y0 + 1
+        if w < 3 or h < 3: return
+        r = min(r, w / 2, h / 2)
+        if outline is None: s.im.paste(fill, (x0, y0), mk_(w, h, r)); return
+        inn = Image.new('L', (w, h), 0); inn.paste(mk_(w - 2 * width, h - 2 * width, max(1, r - width)), (width, width)); from PIL import ImageChops; s.im.paste(outline, (x0, y0), ImageChops.subtract(mk_(w, h, r), inn))
+        if fill is not None: s.im.paste(fill, (x0, y0), inn)
+    def ellipse(s, b, fill=None, outline=None, width=1): s.rounded_rectangle(b, 9999, fill, outline, width)
+    def polygon(s, p, outline=None, width=4):
+        x0 = int(min(a for a, _ in p)) - 6; y0 = int(min(b for _, b in p)) - 6; w = int(max(a for a, _ in p)) + 7 - x0; h = int(max(b for _, b in p)) + 7 - y0; k = tuple((round(a - x0, 1), round(b - y0, 1)) for a, b in p) + (width,)
+        if k not in _m: q = Image.new('L', (w * 4, h * 4), 0); c = [((a - x0) * 4, (b - y0) * 4) for a, b in p]; ImageDraw.Draw(q).line(c + c[:2], fill=255, width=width * 4, joint='curve'); _m[k] = q.resize((w, h), Image.LANCZOS)
+        s.im.paste(outline, (x0, y0), _m[k])
 LT = dict(bg=(248, 248, 249), card=(255, 255, 255), ink=(22, 24, 28), sub=(132, 137, 146), line=(228, 230, 234), kb=(209, 212, 219), key=(255, 255, 255), key2=(174, 179, 189), hit=(150, 156, 168), cur=(38, 104, 232), me=(38, 42, 50), meink=(255, 255, 255), you=(233, 235, 239))
 DK = dict(bg=(17, 18, 21), card=(36, 38, 43), ink=(240, 241, 244), sub=(142, 147, 157), line=(44, 46, 52), kb=(30, 31, 35), key=(74, 77, 84), key2=(50, 52, 58), hit=(120, 125, 136), cur=(112, 160, 255), me=(232, 234, 238), meink=(20, 21, 24), you=(44, 47, 53))
 # ---------------------------------------------------------------- 두벌식 조합
@@ -101,7 +122,7 @@ class Search:
             st.append((t, tm, tx, 'enter', list(rows), 0)); snd.append((t, 'tap', 0, -15)); t += .1; rows.append((day, tx)); st.append((t, tm, '', None, list(rows), t)); t += .08
         return st, t
     def draw(s, st, t):
-        RH = min(112, int((KY - 160 - LY) / max(len(s.qs) + len(s.old), 6))); C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); cur = [x for x in st if x[0] <= t + 1e-6][-1] if t >= st[0][0] else st[0]; _, tm, tx, k, rows, born = cur; bar(d, C, tm, s.dark); head(d, C, s.big, s.sub)
+        RH = min(112, int((KY - 160 - LY) / max(len(s.qs) + len(s.old), 6))); C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); cur = [x for x in st if x[0] <= t + 1e-6][-1] if t >= st[0][0] else st[0]; _, tm, tx, k, rows, born = cur; bar(d, C, tm, s.dark); head(d, C, s.big, s.sub)
         for i, (a, q) in enumerate(rows):
             y = LY + i * RH + RH / 2; f = 1.
             if born and i == len(rows) - 1: f = min(1, (t - born) / .16); y += (1 - f) * 26
@@ -134,7 +155,7 @@ class Chat:
             t += max(.5, len(tx.replace(' ', '')) * .07 + .30)
         return st, t
     def draw(s, st, t):
-        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); _, n, tx, k, born, tm = [x for x in st if x[0] <= t + 1e-6][-1] if t >= st[0][0] else st[0]; z = 56; f = F('Medium', z); items = []; h = 0
+        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); _, n, tx, k, born, tm = [x for x in st if x[0] <= t + 1e-6][-1] if t >= st[0][0] else st[0]; z = 56; f = F('Medium', z); items = []; h = 0
         for i, m in enumerate(s.ms[:n]):
             if m[0] == 'ban': continue
             dt = m[3] if len(m) > 3 else None
@@ -171,7 +192,7 @@ class Calls:
     def draw(s, st, t):
         C = s.C
         if t >= s.call + .12: return s.dial(t)
-        im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); bar(d, C, '18:20', False); head(d, C, s.big, s.sub); rh = 150; mom = t >= s.sum
+        im = Image.new('RGB', (W, H), C['bg']); d = AD(im); bar(d, C, '18:20', False); head(d, C, s.big, s.sub); rh = 150; mom = t >= s.sum
         for i, (nm, dt, dur) in enumerate(s.rows):
             if t < s.at[i]: break
             f = min(1, (t - s.at[i]) / .18); y = 400 + i * rh + (1 - f) * 24; dim = mom and nm != s.who; a = f * (.28 if dim else 1); mixc = lambda c: tuple(int(c[j] * a + C['bg'][j] * (1 - a)) for j in range(3)); miss = dur == '부재중'; red = (205, 52, 48)
@@ -181,7 +202,7 @@ class Calls:
             if t >= s.call - .5: cx, cy = W - 170, y + 84; r = 66 - (6 if t >= s.call else 0); d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(38, 150, 84)); phone(d, cx, cy, 1, (255, 255, 255))
         return im
     def dial(s, t):
-        im = Image.new('RGB', (W, H), (24, 27, 33)); d = ImageDraw.Draw(im); C = DK; bar(d, C, '18:21', True); d.ellipse((W / 2 - 130, 360, W / 2 + 130, 620), fill=(52, 57, 67)); d.text((W / 2, 490), s.who[0], font=F('Bold', 110), fill=(236, 238, 242), anchor='mm'); d.text((W / 2, 720), s.who, font=F('Bold', 96), fill=(246, 247, 249), anchor='mm')
+        im = Image.new('RGB', (W, H), (24, 27, 33)); d = AD(im); C = DK; bar(d, C, '18:21', True); d.ellipse((W / 2 - 130, 360, W / 2 + 130, 620), fill=(52, 57, 67)); d.text((W / 2, 490), s.who[0], font=F('Bold', 110), fill=(236, 238, 242), anchor='mm'); d.text((W / 2, 720), s.who, font=F('Bold', 96), fill=(246, 247, 249), anchor='mm')
         if t < s.conn: d.text((W / 2, 830), '전화 거는 중', font=F('Medium', 50), fill=C['sub'], anchor='mm')
         else:
             u = t - s.conn; T = s.stop - s.conn; w = u / T; n = int(44 * min(1, (w / .55)) ** 1.25) if w < .55 else 44 + int((u - .55 * T) / .42); n = min(n, 99); big = n >= 48; d.text((W / 2, 838), f'00:{n:02d}' if n < 60 else f'01:{n - 60:02d}', font=F('SemiBold', 96 if big else 72), fill=(255, 255, 255) if big else (190, 195, 205), anchor='mm')
@@ -198,7 +219,7 @@ class Listing:
             done.append(l); st.append((t, list(done), '', None)); t += .62
         return st, t
     def draw(s, st, t):
-        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); _, done, tx, k = [x for x in st if x[0] <= t + 1e-6][-1]; bar(d, C, s.tm, False); head(d, C, s.big, s.sub)
+        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); _, done, tx, k = [x for x in st if x[0] <= t + 1e-6][-1]; bar(d, C, s.tm, False); head(d, C, s.big, s.sub)
         for i, (a, b) in enumerate(s.rows): y = 420 + i * 104; d.text((70, y + 50), a, font=F('Medium', 46), fill=C['sub'], anchor='lm'); d.text((W - 76, y + 50), b, font=F('SemiBold', 54), fill=C['ink'], anchor='rm'); d.line((70, y + 102, W - 70, y + 102), fill=C['line'], width=2)
         y = 420 + len(s.rows) * 104 + 40; d.text((70, y + 30), '설명', font=F('Medium', 46), fill=C['sub'], anchor='lm'); L = done + ([tx] if tx or len(done) < len(s.lines) else []); f = F('SemiBold', 70)
         for i, l in enumerate(L):
@@ -217,7 +238,7 @@ class Alarm:
             t += (1.25 if i == s.pre - 1 else 0) if pr else max(.74, len(b.replace(' ', '')) * .07 + .40)
         t += .35; s.sat = t; snd.append((t, 'tick', 0, -20)); t += 1.0; s.pun = t; snd.append((t, 'tick', 0, -14)); return [(0,)], t + .9
     def draw(s, st, t):
-        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); bar(d, C, '21:05', False); head(d, C, s.big, s.sub); rh = 166; y0 = 378
+        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); bar(d, C, '21:05', False); head(d, C, s.big, s.sub); rh = 166; y0 = 378
         for i, (a, b) in enumerate(s.rows):
             if t < s.at[i]: break
             f = min(1, (t - s.at[i]) / .18); y = y0 + i * rh + (1 - f) * 22; m = lambda c: mix3(C['bg'], c, f); d.text((68, y + 66), a, font=F('Medium', 100), fill=m(C['ink']), anchor='lm'); d.text((356, y + 70), b, font=F('SemiBold', 52), fill=m(C['ink']), anchor='lm'); on = max(0, min(1, (t - s.at[i] - .12) / .14)); s.sw(d, W - 168, y + 40, on, f); d.line((70, y0 + (i + 1) * rh - 14, W - 60, y0 + (i + 1) * rh - 14), fill=C['line'], width=2)
@@ -246,9 +267,9 @@ class Heat:
         if 0 < u < 1: return Image.blend(s.pic(t, 0), s.pic(t, 1), u * u * (3 - 2 * u))
         return s.pic(t, u)
     def pic(s, t, u):
-        C = {k: mix3(LT[k], DK[k], u) for k in ('bg', 'ink', 'sub', 'line')}; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); n = [i for i, a in enumerate(s.at) if t >= a]; cur = s.rows[n[-1]]; last = n[-1] == len(s.rows) - 1; bar(d, C, '02:47' if u else cur[0], u > .5); head(d, C, s.big, s.sub)
+        C = {k: mix3(LT[k], DK[k], u) for k in ('bg', 'ink', 'sub', 'line')}; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); n = [i for i, a in enumerate(s.at) if t >= a]; cur = s.rows[n[-1]]; last = n[-1] == len(s.rows) - 1; bar(d, C, '02:47' if u else cur[0], u > .5); head(d, C, s.big, s.sub)
         a = s.at[n[-1]]; pv = float(s.rows[n[-2]][2]) if len(n) > 1 else float(cur[2]); g = min(1, max(0, (t - a) / .35)) if a > 0 else 1; g = 1 - (1 - g) ** 3; T = pv + (float(cur[2]) - pv) * g; cx, cy, r = W / 2, 560, 168; w = (T - 18) / 9
-        im2 = Image.new('RGB', (2 * (r + 30), 2 * (r + 30)), C['bg']); S4 = im2.resize((im2.width * 3, im2.height * 3)); q = ImageDraw.Draw(S4); b = (45, 45, S4.width - 45, S4.height - 45); q.arc(b, 135, 405, fill=C['line'], width=54); q.arc(b, 135, 135 + 270 * max(.05, min(1, w)), fill=mix3((92, 128, 168), (222, 104, 48), max(0, min(1, (T - 20) / 5))), width=54); im.paste(S4.resize(im2.size, Image.LANCZOS), (int(cx - r - 30), int(cy - r - 30))); d = ImageDraw.Draw(im); d.text((cx, cy - 2), f'{T:.0f}도', font=F('Bold', 122), fill=C['ink'], anchor='mm')
+        im2 = Image.new('RGB', (2 * (r + 30), 2 * (r + 30)), C['bg']); S4 = im2.resize((im2.width * 3, im2.height * 3)); q = ImageDraw.Draw(S4); b = (45, 45, S4.width - 45, S4.height - 45); q.arc(b, 135, 405, fill=C['line'], width=54); q.arc(b, 135, 135 + 270 * max(.05, min(1, w)), fill=mix3((92, 128, 168), (222, 104, 48), max(0, min(1, (T - 20) / 5))), width=54); im.paste(S4.resize(im2.size, Image.LANCZOS), (int(cx - r - 30), int(cy - r - 30))); d = AD(im); d.text((cx, cy - 2), f'{T:.0f}도', font=F('Bold', 122), fill=C['ink'], anchor='mm')
         rh = 110; y0 = 790
         for i in n:
             tm, who, v, ex = s.rows[i]; f = min(1, (t - s.at[i]) / .16) if s.at[i] > 0 else 1; L = i == len(s.rows) - 1; y = y0 + i * rh + (1 - f) * 20 + (18 if L else 0); al = f * ((.42 if t >= s.at[-1] else 1) if not L else 1); m = lambda c: mix3(C['bg'], c, al); z = 62 if L else 54
@@ -272,7 +293,7 @@ class Group:
             t += .95 if pr else (1.15 if x in ('사진1', '사진2') else max(.8, len(x.replace(' ', '')) * .07 + .5))
         s.marks = s.at; return [(0,)], t
     def draw(s, st, t):
-        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im); f = F('Medium', s.z); it = []; h = 0; prev = None
+        C = s.C; im = Image.new('RGB', (W, H), C['bg']); d = AD(im); f = F('Medium', s.z); it = []; h = 0; prev = None
         for i, (who, x, _) in enumerate(s.rows):
             if t < s.at[i]: break
             pic = moon(x == '사진2') if x in ('사진1', '사진2') else None; nm = who != '나' and who != prev; hh = (pic.height if pic else s.b) + 20 + (62 if nm else 12); it.append((i, who, x, pic, nm, hh)); h += hh; prev = who

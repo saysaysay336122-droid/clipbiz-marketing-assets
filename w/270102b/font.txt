@@ -1,0 +1,1 @@
+글꼴(모두 OFL): Pretendard Black, ExtraBold, Bold, SemiBold, Medium(github.com/orioncactus/pretendard)과 Noto Serif CJK KR Black. font 폴더에 받아 두고 쓴다.

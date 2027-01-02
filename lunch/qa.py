@@ -1,0 +1,119 @@
+"""완성한 소식 편을 올리기 전에 기계로 걸러 낸다. 하나라도 걸리면 예약하지 않는다.
+사용: python3 qa.py data/번호.json [커밋]     build까지 끝낸 뒤에 돌린다. 커밋을 붙이면 저장소에 올라간 파일이 내 파일과 같은지도 본다.
+결과는 qa/번호.json, 화면 모음은 qa/번호.jpg(검수자에게 보여 줄 것). 끝 값이 0이면 통과."""
+import sys, json, re, pathlib, subprocess, difflib, tempfile, numpy as np, cv2, soundfile as sf
+from PIL import Image
+from lunch import F, tw
+import news
+H = pathlib.Path(__file__).resolve().parent; L, R = news.L, news.R
+LEN = {"셋": (17, 29), "하나": (27, 57)}; YEAR = ("올해", "내년", "작년", "지난해", "재작년", "내후년"); BIZ = ("ansimclip", "hiclip", "clipmarket", "clipbiz.kr", "안심클립", "하이클립", "클립마켓", "070-8098")
+HYPE = ("충격", "속보", "대박", "난리", "경악", "필독", "레전드", "무조건", "100%", "역대급")
+POST = ("ig", "fb", "fbc", "fbtitle", "threads", "tt", "ttitle")
+def texts(e): return {**{k: e.get(k, "") for k in POST}, "yt제목": e.get("yt", {}).get("title", ""), "yt설명": e.get("yt", {}).get("text", ""), "yt댓글": e.get("yt", {}).get("q", "")}
+def screen(e):
+    o = []
+    for p in e["items"] + [e["end"]]:
+        o += p["head"] + [l for c in p["cap"] for l in c] + p.get("src", [])
+        for q in p.get("panel", []): o += [q.get("title", "")] + [str(x) for r in q.get("rows", []) for x in r[:4]] + [str(x) for r in q.get("bars", []) for x in r[:2]]
+    return o
+def words(e):
+    f = []; T = texts(e)
+    for k, v in T.items():
+        if not v.strip(): f.append(f"글이 비었다: {k}")
+    lim = dict(threads=480, ig=1500, tt=1500, ttitle=85, fbtitle=60, yt제목=45, fb=1500)
+    f += [f"글이 길다: {k} {len(T[k])}자(최대 {n})" for k, n in lim.items() if len(T[k]) > n]
+    f += [f"해시태그가 여섯 개 이상: {k}" for k in T if T[k].count("#") > 5]
+    a = "\n".join(T.values()) + "\n" + "\n".join(screen(e)) + "\n".join(s for p in e["items"] + [e["end"]] for s in p["say"])
+    f += [f"해를 가리키는 말은 연도로: {w}" for w in YEAR if w in a] + [f"사업 이름과 연락처를 뺀다: {w}" for w in BIZ if w in a] + [f"부풀린 말: {w}" for w in HYPE if w in a]
+    f += [f"합성 음성 안내가 없다: {k}" for k in ("ig", "fb", "tt", "yt설명") if "합성 음성" not in T[k]]
+    first = {k: re.split(r"[\n.?]", T[k].strip())[0] for k in ("ig", "fb", "threads", "tt", "yt설명")}; K = list(first)
+    f += [f"첫 문장이 닮았다: {x}, {y}" for i, x in enumerate(K) for y in K[i + 1:] if difflib.SequenceMatcher(None, first[x], first[y]).ratio() > .72]
+    return f
+def numbers(e):
+    """화면과 글에 적은 수가 모두 facts에 있는지. facts는 [적은 수나 이름, 근거 한 줄, 주소] 줄이다"""
+    F_ = e.get("facts", []); N = lambda t: {x.strip(",.") for x in re.findall(r"\d[\d,.]*", t)}; ok = set()
+    for r in F_: ok |= N(r[0]) | N(r[1])
+    ok |= N(e["day"])
+    a = "\n".join(screen(e) + [v for v in texts(e).values()]); miss = sorted(N(a) - ok, key=len)
+    f = [] if F_ else ["facts가 비었다"]; f += [f"근거 줄이 없는 수: {miss}"] if miss else []
+    f += [f"주소가 없는 근거: {r[0]}" for r in F_ if len(r) < 3 or not str(r[2]).startswith("http")]
+    return f
+def widths(e):
+    f = []
+    for p in e["items"]:
+        for q in p.get("panel", []):
+            if "title" in q and tw(q["title"], F("B", 42)) > R - L: f.append(f"표 제목이 길다: {q['title']}")
+            for r in q.get("rows", []):
+                x = (L + 96 if str(r[0]) else L + 28) + tw(r[1], F("B", 56)) + (20 + tw(r[2], F("S", 38)) if r[2] else 0)
+                if x + 22 > R - 28 - tw(r[3], F("K", 62)): f.append(f"표 글자가 겹친다: {r[1]} {r[2]} {r[3]}")
+            for r in q.get("bars", []):
+                if L + 28 + tw(r[0], F("B", 56)) + 24 > R - 28 - tw(r[1], F("K", 60)): f.append(f"막대 글자가 겹친다: {r[0]} {r[1]}")
+            if len(q.get("rows") or q.get("bars") or []) > 4: f.append("표는 네 줄까지")
+    return f
+def repeat(e):
+    f, w = [], []; n = re.sub(r"\D", "", e["id"]); mine = {(b[0] if isinstance(b, list) else b) for p in e["items"] + [e["end"]] for b in p["bg"]}; h = " ".join(" ".join(p["head"]) for p in e["items"]); t = e["yt"]["title"]
+    import datetime as D
+    day = lambda s: D.date(2000 + int(s[:2]), int(s[2:4]), int(s[4:6])); reserve = e["id"][0] != "n"
+    for q in sorted((H / "data").glob("[nr]*.json")):
+        if q.stem == e["id"]: continue
+        x = json.loads(q.read_text()); m = re.sub(r"\D", "", x["id"])
+        if not reserve and len(m) == 6 and not 0 <= (day(n) - day(m)).days <= 14: continue
+        b = {(c[0] if isinstance(c, list) else c) for p in x["items"] + [x["end"]] for c in p["bg"]} & mine
+        if b: w.append(f"{x['id']}와 같은 배경 {sorted(b)}")
+        if b & {(c[0] if isinstance(c, list) else c) for c in e["items"][0]["bg"][:1]}: f.append(f"첫 장면 배경이 {x['id']}에서 쓴 것이다")
+        if difflib.SequenceMatcher(None, t, x.get("yt", {}).get("title", "")).ratio() > .62 or difflib.SequenceMatcher(None, h, " ".join(" ".join(p["head"]) for p in x["items"])).ratio() > .6: f.append(f"{x['id']}와 소재나 제목이 닮았다")
+    return f, w
+def video(e):
+    f, w, info = [], [], {}; v = H / "pub" / f"{e['id']}.mp4"; j = v.with_suffix(".jpg")
+    if not v.exists() or not j.exists(): return ["완성 파일이 없다"], w, info
+    P = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(v)], capture_output=True, text=True).stdout); vs = next(s for s in P["streams"] if s["codec_type"] == "video"); T = float(P["format"]["duration"]); info["길이"] = round(T, 1); lo, hi = LEN[e.get("kind", "셋")]
+    if (vs["width"], vs["height"]) != (1080, 1920): f.append("크기가 1080x1920이 아니다")
+    if not lo <= T <= hi: f.append(f"길이 {T:.1f}초, {lo}~{hi}초 밖")
+    if Image.open(j).size != (1080, 1920): f.append("표지 크기")
+    if v.stat().st_mtime < (H / "data" / f"{e['id']}.json").stat().st_mtime - 1: w.append("자료를 고친 뒤에 다시 만들지 않았다. 화면이나 대본을 고쳤으면 build부터 다시")
+    c = cv2.VideoCapture(str(v)); fps = c.get(5); N = int(c.get(7)); prev = None; still = 0; S = []; k = 0
+    shots = []
+    try: marks = [x + .9 for p in news.timing(e, e.get("who", "n"))[0] for x in p[1]]
+    except FileNotFoundError: marks = [T * (i + .5) / 12 for i in range(12)]  # 다른 자리에서 만든 편은 말소리 자료가 없어 고르게 뽑는다
+    marks = sorted({round(min(m, T - .2), 2) for m in marks})
+    while True:
+        ok, a = c.read()
+        if not ok: break
+        t = k / fps
+        if k % 15 == 0:
+            g = cv2.resize(a, (108, 192)).astype(np.float32); m = float(g.mean())
+            if m < 10: f.append(f"{t:.1f}초 화면이 너무 어둡다")
+            if prev is not None: still = still + 1 if float(np.abs(g - prev).mean()) < .15 else 0
+            if still == 4: f.append(f"{t:.1f}초 화면이 멈췄다")
+            prev = g
+        if marks and t >= marks[0]: shots.append(Image.fromarray(a[..., ::-1]).resize((270, 480), Image.LANCZOS)); marks.pop(0)
+        k += 1
+    (H / "qa").mkdir(exist_ok=True); n = 6; o = Image.new("RGB", (n * 276, 486 * -(-len(shots) // n)), "white"); [o.paste(s, (i % n * 276, i // n * 486)) for i, s in enumerate(shots)]; o.save(H / "qa" / f"{e['id']}.jpg", quality=88)
+    import pyloudnorm as pl
+    with tempfile.TemporaryDirectory() as d:
+        g = f"{d}/a.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-ac", "1", g], check=True); x, sr = sf.read(g); lu = pl.Meter(sr).integrated_loudness(x); pk = 20 * np.log10(np.abs(x).max() + 1e-9); X = np.abs(np.fft.rfft(x)) ** 2; fr = np.fft.rfftfreq(len(x), 1 / sr); low = X[fr < 120].sum() / X.sum() * 100; info.update(음량=round(lu, 1), 최고=round(pk, 1), 저음=round(low, 1))
+        if not -18.6 <= lu <= -14.4: f.append(f"음량 {lu:.1f}")
+        if pk > -.6: f.append(f"최고 음량 {pk:.1f}dB")
+        if low > 25: f.append(f"120Hz 아래가 {low:.0f}%")
+        from faster_whisper import WhisperModel
+        from voice import model
+        a16 = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(v), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+        q, _ = WhisperModel(model("mobiuslabsgmbh/faster-whisper-large-v3-turbo", "mobiuslabsgmbh/faster-whisper-large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=2).transcribe(a16, language="ko", beam_size=3, word_timestamps=True); W = [y for s in q for y in (s.words or [])]
+    hear = "".join(y.word for y in W).strip(); info["들린 말"] = hear; z = lambda t: re.sub(r"[^가-힣]", "", t); say = [s for p in e["items"] + [e["end"]] for s in p["say"]]; ratio = difflib.SequenceMatcher(None, z(" ".join(say)), z(hear), autojunk=False).ratio(); info["대본과 닮은 정도"] = round(ratio, 2)
+    if ratio < .74: f.append(f"받아쓴 말이 대본과 다르다({ratio:.2f})")
+    if "구독" not in hear[-60:] or "팔로" not in hear[-60:]: f.append("끝에 구독, 팔로우 말이 들리지 않는다")
+    gap = max([(b.start - a.end, a.end) for a, b in zip(W, W[1:])] or [(0, 0)]); info["가장 긴 쉼"] = round(gap[0], 2)
+    if gap[0] > .95: f.append(f"{gap[1]:.1f}초에 {gap[0]:.1f}초 쉰다")
+    if W and W[0].start > .8: f.append("첫 말이 늦다")
+    return f, w, info
+def remote(e, ref):
+    f = []
+    for x in ("mp4", "jpg"):
+        u = f"https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/{ref}/lunch/pub/{e['id']}.{x}"; b = subprocess.run(["curl", "-sSfL", u], capture_output=True).stdout
+        if b != (H / "pub" / f"{e['id']}.{x}").read_bytes(): f.append(f"저장소 파일이 내 파일과 다르다: {x}")
+    return f
+if __name__ == "__main__":
+    e = json.loads(pathlib.Path(sys.argv[1]).read_text()); fail = news.check(e) + words(e) + numbers(e) + widths(e); a, warn = repeat(e); fail += a; b, w, info = video(e); fail += b; warn += w
+    if len(sys.argv) > 2: fail += remote(e, sys.argv[2]); info["커밋"] = sys.argv[2]
+    (H / "qa").mkdir(exist_ok=True); (H / "qa" / f"{e['id']}.json").write_text(json.dumps(dict(통과=not fail, 걸린_것=fail, 살필_것=warn, **info), ensure_ascii=False, indent=1))
+    print("통과" if not fail else "걸림"); [print(" 고칠 것:", x) for x in fail]; [print(" 살필 것:", x) for x in warn]; print(json.dumps(info, ensure_ascii=False)); sys.exit(1 if fail else 0)

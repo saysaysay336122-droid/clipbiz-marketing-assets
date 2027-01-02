@@ -24,7 +24,7 @@ def model(hf, ms):
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "modelscope"], check=True); from modelscope import snapshot_download as m; return m(ms)
 H = pathlib.Path(__file__).resolve().parent; WHO = sys.argv[3] if len(sys.argv) > 3 else "m"; RT0 = "우유팩을 종이와 함께 버리면 안 됩니다. 이달부터 300세대 이상 아파트는 따로 모아야 합니다."
 REF, HZ, RT = {"m": (pathlib.Path(os.environ.get("OWNER_VOICE", "/home/claude/private_hcs/voice/owner.wav")), 147, "태어난 해, 끝자리로 보는 나의 2027년이에요. 1월 22일, 보름달에 소원 빌기 좋은 띠예요. 2027년, 웃을 일 많은 출생연도예요. 우리 집엔 누가 있나요?"), "n": (H / "voice" / "ref_n2.wav", 178, "한국 이용자가 한 달 새 두 배로 늘었습니다. 어제까지는 일 위였는데, 하루 만에 순위가 뒤집혔습니다. 왜 그럴까요? 지금 바로 확인해 보시죠."), "o": (H / "voice" / "ref.wav", 118, RT0), "f": (H / "voice" / "ref_f.wav", 238, RT0)}[WHO]
-if not REF.exists(): sys.exit(f"기준 소리가 없다: {REF}")
+if __name__ == "__main__" and not REF.exists(): sys.exit(f"기준 소리가 없다: {REF}")
 D = {"영": "0", "공": "0", "일": "1", "이": "2", "삼": "3", "사": "4", "오": "5", "육": "6", "칠": "7", "팔": "8", "구": "9"}
 def pitch(x, sr):
     """목소리 높이의 가운데 값. 대목마다 높이가 크게 다르면 다른 사람처럼 들려 버린다"""

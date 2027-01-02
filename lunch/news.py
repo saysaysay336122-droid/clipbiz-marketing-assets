@@ -1,4 +1,5 @@
-"""AI와 유행 소식: 실제 촬영 영상 위에 소식 세 가지를 읽어 주는 24~30초 릴스. 공식 발표 화면 캡처(제목 한 줄), 순위 줄, 사용자 수 막대를 쓴다.
+"""AI와 유행 소식을 실제 촬영 영상 위에 읽어 주는 릴스. 꼴은 둘이다. kind "셋"은 소식 세 가지를 18~28초에, kind "하나"는 한 가지 이야기를 네댓 대목으로 나눠 28~55초에 읽는다.
+공식 발표 화면 캡처(제목 한 줄), 순위 줄, 길이가 수에 비례하는 막대를 쓴다.
 사용: python3 news.py check|voice|still|build 파일.json [n|o|m]     n 기자 목소리(기본), o 앞에 쓰던 낮은 목소리, m 대표 목소리를 본뜬 것
 자료 형식은 data/n270102.json을 본다. 배경은 bg/번호.mp4(Pexels, 1188x2112, 소리 없음), 캡처는 cap/이름.png(공식 발표 화면에서 제목만 자른 것).
 읽어야 하는 글자는 세로 11~76% 안에 둔다(페이스북은 78% 아래를 제목과 소개글이 덮는다).
@@ -22,6 +23,7 @@ def check(e):
     if e.get("corner", "AI") not in COL: o.append("corner는 AI, 유행, 제도, 사업 가운데 하나")
     if "팔로우" not in e["end"]["say"][-1] or "구독" not in e["end"]["say"][-1]: o.append("마지막 문장에 구독, 팔로우 안내 멘트가 없다")
     if len(e.get("sources", [])) < 4: o.append("출처 주소 네 곳 이상")
+    if e.get("kind", "셋") not in ("셋", "하나") or len(e["items"]) not in ((3,) if e.get("kind", "셋") == "셋" else (4, 5)): o.append("kind 셋은 items 세 개, 하나는 네댓 개")
     return o
 def vdir(e, who): return H / "voice" / "take" / f"{e['id']}_{who}"
 def timing(e, who):
@@ -75,7 +77,7 @@ class S:
         o = []; n = len(q.get("rows") or q["bars"]); im, d = layer(70); d.text((L, 34), q["title"], font=F("B", 42), fill=GR, anchor="lm"); o.append((0, pre(im))); top = max((r[2] for r in q.get("bars", [])), default=1)
         for k, r in enumerate(q.get("rows") or q["bars"]):
             hot = r[-1] == "hot"; im, d = layer(118); d.rectangle((L, 0, R, 106), fill=(RED + (238,)) if hot else (14, 17, 25, 214))
-            if "rows" in q: d.text((L + 46, 53), str(r[0]), font=F("K", 62), fill=YEL if k == 0 else WH, anchor="mm"); d.text((L + 96, 53), r[1], font=F("B", 56), fill=WH, anchor="lm"); d.text((L + 96 + tw(r[1], F("B", 56)) + 20, 56), r[2], font=F("S", 38), fill=WH if hot else GR, anchor="lm"); d.text((R - 28, 53), r[3], font=F("K", 62), fill=YEL if k == 0 else WH, anchor="rm")
+            if "rows" in q: x0 = L + 96 if str(r[0]) else L + 28; d.text((L + 46, 53), str(r[0]), font=F("K", 62), fill=YEL if k == 0 else WH, anchor="mm"); d.text((x0, 53), r[1], font=F("B", 56), fill=WH, anchor="lm"); d.text((x0 + tw(r[1], F("B", 56)) + 20, 56), r[2], font=F("S", 38), fill=WH if hot else GR, anchor="lm"); d.text((R - 28, 53), r[3], font=F("K", 62), fill=YEL if k == 0 and str(r[0]) else WH, anchor="rm")
             else: o.append((74 + 118 * k, dict(f=s.bar(r, k, top)))); continue
             o.append((74 + 118 * k, pre(im)))
         return o

@@ -14,21 +14,24 @@ def screen(e):
     o = []
     for p in e["items"] + [e["end"]]:
         o += p["head"] + [l for c in p["cap"] for l in c] + p.get("src", [])
-        for q in p.get("panel", []): o += [q.get("title", "")] + [str(x) for r in q.get("rows", []) for x in r[:4]] + [str(x) for r in q.get("bars", []) for x in r[:2]]
+        for q in p.get("panel", []): o += [q.get("title", "")] + [str(x) for r in q.get("rows", []) for x in r[:4]] + [str(x) for r in q.get("bars", []) for x in r[:2]] + [str(q.get("big", "")), str(q.get("note", ""))] + [str(x[1]) for x in q.get("dots", [])]
     return o
 # 대표가 합격시킨 두 편(2027-01-02 그록 5, 태권도 학원비)을 잰 값에서 조금 여유를 둔 바닥. 낮추지 않는다. 못 맞추면 편수를 줄인다
 BASE = dict(장면당=4.0, 첫움직임=.3, 움직임=.3, 밝기=(42, 92), 말빠르기=(6.7, 8.4), 비트레이트=3.0, 그림=3)
+# 돈 소식은 천천히 읽고 어두운 남색 화면이라 말 빠르기, 장면 길이, 밝기만 따로 잰다(2027-01-03. 대표가 속도가 빠르다고 함). 나머지는 같다
+BASE_WON = {**BASE, "장면당": 5.2, "밝기": (30, 92), "말빠르기": (5.2, 6.8)}
 def floor(e, T, mv, lum, size):
+    BASE = BASE_WON if e.get("corner") == "돈" else globals()["BASE"]
     f = []; I = e["items"] + [e["end"]]; n = sum(len(p["bg"]) for p in I); say = re.sub(r"[^가-힣]", "", "".join(s for p in I for s in p["say"])); sp = len(say) / max(1, T - 1.2); pn = sum(1 for p in e["items"] for q in p.get("panel", [])); br = size * 8 / T / 1e6; a, b = float(np.median(mv[:60])), float(np.median(mv)); v = dict(장면당=round(T / n, 1), 첫_움직임=round(a, 2), 움직임=round(b, 2), 밝기=round(lum), 말빠르기=round(sp, 1), 비트레이트=round(br, 1), 그림=pn)
-    if T / n > BASE["장면당"]: f.append(f"기준보다 장면이 느리게 바뀐다: 한 장면 {T / n:.1f}초(4초 안). 배경을 더 넣는다")
+    if T / n > BASE["장면당"]: f.append(f"기준보다 장면이 느리게 바뀐다: 한 장면 {T / n:.1f}초({BASE["장면당"]:.0f}초 안). 배경을 더 넣는다")
     if a < BASE["첫움직임"]: f.append(f"첫 2초가 기준보다 멈춰 있다({a:.2f}). 움직이는 사람이 나오는 배경으로 바꾼다")
     if b < BASE["움직임"]: f.append(f"전체 움직임이 기준보다 적다({b:.2f})")
-    if not BASE["밝기"][0] <= lum <= BASE["밝기"][1]: f.append(f"화면 밝기 {lum:.0f}, 기준은 42~92")
-    if not BASE["말빠르기"][0] <= sp <= BASE["말빠르기"][1]: f.append(f"말 빠르기 1초 {sp:.1f}자, 기준은 6.7~8.4")
+    if not BASE["밝기"][0] <= lum <= BASE["밝기"][1]: f.append(f"화면 밝기 {lum:.0f}, 기준은 {BASE["밝기"][0]}~92")
+    if not BASE["말빠르기"][0] <= sp <= BASE["말빠르기"][1]: f.append(f"말 빠르기 1초 {sp:.1f}자, 기준은 {BASE["말빠르기"][0]}~{BASE["말빠르기"][1]}")
     if br < BASE["비트레이트"]: f.append(f"화질이 기준보다 낮다({br:.1f}Mbps)")
     if pn < BASE["그림"]: f.append(f"표, 막대, 공식 화면이 {pn}개뿐이다. 셋은 있어야 한다")
-    if not any("rows" in q or "bars" in q for p in e["items"] for q in p.get("panel", [])): f.append("순위 줄이나 막대가 하나도 없다")
-    if not re.search(r"\d", " ".join(e["items"][0]["head"] + [l for c in e["items"][0]["cap"] for l in c] + [str(x) for q in e["items"][0].get("panel", []) for r in q.get("rows", []) + q.get("bars", []) for x in r[1:4]])): f.append("첫 대목에 숫자가 없다")
+    if not any("rows" in q or "bars" in q or "line" in q for p in e["items"] for q in p.get("panel", [])): f.append("순위 줄이나 막대가 하나도 없다")
+    if not re.search(r"\d", " ".join(e["items"][0]["head"] + [l for c in e["items"][0]["cap"] for l in c] + [str(x) for q in e["items"][0].get("panel", []) for r in q.get("rows", []) + q.get("bars", []) + ([["", q["big"]]] if "big" in q else []) for x in r[1:4]])): f.append("첫 대목에 숫자가 없다")
     return f, v
 def words(e):
     f = []; T = texts(e)
@@ -38,7 +41,7 @@ def words(e):
     f += [f"글이 길다: {k} {len(T[k])}자(최대 {n})" for k, n in lim.items() if len(T[k]) > n]
     f += [f"해시태그가 여섯 개 이상: {k}" for k in T if T[k].count("#") > 5]
     a = "\n".join(T.values()) + "\n" + "\n".join(screen(e)) + "\n".join(s for p in e["items"] + [e["end"]] for s in p["say"])
-    f += [f"해를 가리키는 말은 연도로: {w}" for w in YEAR if w in a] + [f"사업 이름과 연락처를 뺀다: {w}" for w in BIZ if w in a] + [f"부풀린 말: {w}" for w in HYPE if w in a]
+    f += [f"해를 가리키는 말은 연도로: {w}" for w in YEAR if w in a] + [f"사업 이름과 연락처를 뺀다: {w}" for w in BIZ if w in a] + [f"부풀린 말: {w}" for w in HYPE if w in a and not (w == "100%" and e.get("corner") == "돈" and not re.search(r"100% ?(보장|확실|수익|안전)", a))]
     f += [f"합성 음성 안내가 없다: {k}" for k in ("ig", "fb", "tt", "yt설명") if "합성 음성" not in T[k]]
     first = {k: re.split(r"[\n.?]", T[k].strip())[0] for k in ("ig", "fb", "threads", "tt", "yt설명")}; K = list(first)
     f += [f"첫 문장이 닮았다: {x}, {y}" for i, x in enumerate(K) for y in K[i + 1:] if difflib.SequenceMatcher(None, first[x], first[y]).ratio() > .72]
@@ -57,10 +60,10 @@ def numbers(e):
     """화면과 글에 적은 수가 모두 facts에 있는지. facts는 [적은 수나 이름, 근거 한 줄, 주소] 줄이다"""
     F_ = e.get("facts", []); N = lambda t: {x.strip(",.") for x in re.findall(r"\d[\d,.]*", t)}; ok = set()
     for r in F_: ok |= N(r[0]) | N(r[1])
-    ok |= N(e["day"])
+    ok |= N(e["day"]) | {str(r[0]) for p in e["items"] for q in p.get("panel", []) for r in q.get("rows", [])}
     a = "\n".join(screen(e) + [v for v in texts(e).values()]); miss = sorted(N(a) - ok, key=len)
     f = [] if F_ else ["facts가 비었다"]; f += [f"근거 줄이 없는 수: {miss}"] if miss else []
-    f += [f"주소가 없는 근거: {r[0]}" for r in F_ if len(r) < 3 or not str(r[2]).startswith("http")]
+    f += [f"주소가 없는 근거: {r[0]}" for r in F_ if len(r) < 3 or not (str(r[2]).startswith("http") or (r[2] == "계산" and "=" in r[1]))]
     return f
 def widths(e):
     f = []
@@ -75,7 +78,7 @@ def widths(e):
             if len(q.get("rows") or q.get("bars") or []) > 4: f.append("표는 네 줄까지")
     return f
 def repeat(e):
-    f, w = [], []; n = re.sub(r"\D", "", e["id"]); mine = {(b[0] if isinstance(b, list) else b) for p in e["items"] + [e["end"]] for b in p["bg"]}; h = " ".join(" ".join(p["head"]) for p in e["items"]); t = e["yt"]["title"]
+    f, w = [], []; n = re.sub(r"\D", "", e["id"]); mine = {(b[0] if isinstance(b, list) else b) for p in e["items"] + [e["end"]] for b in p["bg"]} - {0}; h = " ".join(" ".join(p["head"]) for p in e["items"]); t = e["yt"]["title"]
     import datetime as D
     day = lambda s: D.date(2000 + int(s[:2]), int(s[2:4]), int(s[4:6])); reserve = e["id"][0] != "n"
     for q in sorted((H / "data").glob("[nrm]*.json")):

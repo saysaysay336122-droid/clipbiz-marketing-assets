@@ -1,8 +1,9 @@
-"""소식과 이야기 원고를 읽는다. 기준 소리가 네 가지다.
+"""소식과 이야기 원고를 읽는다. 기준 소리가 다섯 가지다.
+  e  돈 소식의 경제 기자 목소리(voice/ref_e.wav. 2027-01-03 새벽에 글로 설명해 여덟을 만들고 다섯을 추려, 앞의 기자 목소리까지 여섯을 이름 가리고 견줘 가장 사람 같은 것을 고름)
   m  대표 목소리(기본). 기준 소리는 공개 저장소에 없다. 환경 변수 OWNER_VOICE나 /home/claude/private_hcs/voice/owner.wav에서 읽고, 없으면 멈춘다
   n  글로 설명해 새로 만든 기자 목소리(voice/ref_n2.wav. 2027-01-02 밤에 다섯 후보를 가려 듣기로 두 번 견줘 고름), o  그 앞의 낮은 남자 목소리(voice/ref.wav), f  여자 목소리(voice/ref_f.wav). 모두 실제 사람의 것이 아니다
 모델: Qwen3-TTS 1.7B Base(Apache 2.0). 받아쓰기: faster-whisper large-v3-turbo.
-사용: python3 voice.py 대본.json 폴더 [n|o|f|m]. 대본은 [{"id": "1", "say": ["문장", "문장"], "tail": "a"}]. 숫자는 한글로 적는다.
+사용: python3 voice.py 대본.json 폴더 [n|e|o|f|m]. 대본은 [{"id": "1", "say": ["문장", "문장"], "tail": "a"}]. 숫자는 한글로 적는다.
 한 대목을 두 번 읽혀 빠르기와 높이가 고르고 받아쓰기가 맞는 것을 고른다. 결과는 폴더/번호.wav, 폴더/timing.json"""
 import os, sys, json, re, gc, ctypes, pathlib, subprocess, time, numpy as np, soundfile as sf
 FILES = {"Qwen/Qwen3-TTS-12Hz-1.7B-Base": "config.json generation_config.json merges.txt model.safetensors preprocessor_config.json tokenizer_config.json vocab.json speech_tokenizer/config.json speech_tokenizer/configuration.json speech_tokenizer/model.safetensors speech_tokenizer/preprocessor_config.json", "mobiuslabsgmbh/faster-whisper-large-v3-turbo": "config.json model.bin preprocessor_config.json tokenizer.json vocabulary.json"}
@@ -23,7 +24,8 @@ def model(hf, ms):
     if ok: return str(d)
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "modelscope"], check=True); from modelscope import snapshot_download as m; return m(ms)
 H = pathlib.Path(__file__).resolve().parent; WHO = sys.argv[3] if len(sys.argv) > 3 else "m"; RT0 = "우유팩을 종이와 함께 버리면 안 됩니다. 이달부터 300세대 이상 아파트는 따로 모아야 합니다."
-REF, HZ, RT = {"m": (pathlib.Path(os.environ.get("OWNER_VOICE", "/home/claude/private_hcs/voice/owner.wav")), 147, "태어난 해, 끝자리로 보는 나의 2027년이에요. 1월 22일, 보름달에 소원 빌기 좋은 띠예요. 2027년, 웃을 일 많은 출생연도예요. 우리 집엔 누가 있나요?"), "n": (H / "voice" / "ref_n2.wav", 178, "한국 이용자가 한 달 새 두 배로 늘었습니다. 어제까지는 일 위였는데, 하루 만에 순위가 뒤집혔습니다. 왜 그럴까요? 지금 바로 확인해 보시죠."), "o": (H / "voice" / "ref.wav", 118, RT0), "f": (H / "voice" / "ref_f.wav", 238, RT0)}[WHO]
+REF, HZ, RT = {"m": (pathlib.Path(os.environ.get("OWNER_VOICE", "/home/claude/private_hcs/voice/owner.wav")), 147, "태어난 해, 끝자리로 보는 나의 2027년이에요. 1월 22일, 보름달에 소원 빌기 좋은 띠예요. 2027년, 웃을 일 많은 출생연도예요. 우리 집엔 누가 있나요?"), "n": (H / "voice" / "ref_n2.wav", 178, "한국 이용자가 한 달 새 두 배로 늘었습니다. 어제까지는 일 위였는데, 하루 만에 순위가 뒤집혔습니다. 왜 그럴까요? 지금 바로 확인해 보시죠."), "o": (H / "voice" / "ref.wav", 118, RT0), "f": (H / "voice" / "ref_f.wav", 238, RT0), "e": (H / "voice" / "ref_e.wav", 105, "지수는 올랐는데, 내 계좌는 왜 그대로일까요? 숫자를 하나씩 뜯어봤습니다. 열 종목 가운데 일곱 종목은, 오히려 떨어졌거든요.")}[WHO]
+PACE = 5.0 if WHO == "e" else 6.1  # 1초에 읽는 글자. 돈 소식은 천천히 읽는 쪽을 고른다
 if __name__ == "__main__" and not REF.exists(): sys.exit(f"기준 소리가 없다: {REF}")
 D = {"영": "0", "공": "0", "일": "1", "이": "2", "삼": "3", "사": "4", "오": "5", "육": "6", "칠": "7", "팔": "8", "구": "9"}
 def pitch(x, sr):
@@ -34,7 +36,7 @@ def speak(items, out, takes=2, seed=5):
     from qwen_tts import Qwen3TTSModel
     m = Qwen3TTSModel.from_pretrained(model("Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-1.7B-Base"), device_map="cpu", dtype=torch.bfloat16); p = m.create_voice_clone_prompt(ref_audio=str(REF), ref_text=RT)
     for e in items:
-        ok = len(list(out.glob(f"{e['id']}_?.wav"))); n = len(key("".join(e["say"]))); cap = int(n / 4.4 * 12.5) + 24  # 1초에 12.5칸. 끝을 못 맺고 늘어지면 여기서 끊기고 버린다
+        ok = len(list(out.glob(f"{e['id']}_?.wav"))); n = len(key("".join(e["say"]))); cap = int(n / (3.3 if WHO == "e" else 4.4) * 12.5) + 24  # 1초에 12.5칸. 끝을 못 맺고 늘어지면 여기서 끊기고 버린다
         for k in range(6):
             if ok >= takes: break
             f = out / f"{e['id']}_{k}.wav"
@@ -69,7 +71,7 @@ def pick(items, out):
             for w in W: acc += w; pre.append(acc)
             for m in range(1, n):  # 문장 사이: 앞 문장까지의 원고와 받아쓰기가 가장 가까운 낱말 뒤, 비슷하면 쉼이 긴 자리
                 a0 = key("".join(e["say"][:m])); k = min(range(len(pre) - 1), key=lambda k: dist(pre[k], a0) - 1.5 * gaps[k][1]) if len(pre) > 1 else 0; cut.append(round(float(gaps[k][0]) if gaps else tot[m - 1] * L, 2))
-            sc = err * 4 + abs(rate - 6.1) * .25 + abs(12 * np.log2(f0 / HZ)) * .16 + max(0, max([g_[1] for g_ in gaps] or [0]) - .75) - .06 * min(wid, 11);  # 높낮이가 살아 있는 쪽을 고른다
+            sc = err * 4 + abs(rate - PACE) * .25 + abs(12 * np.log2(f0 / HZ)) * .16 + max(0, max([g_[1] for g_ in gaps] or [0]) - .75) - .06 * min(wid, 11);  # 높낮이가 살아 있는 쪽을 고른다
             print(f.name, "점수", round(sc, 2), "초당", round(rate, 1), "높이", round(f0), "폭", round(wid, 1), "어긋남", round(err, 2), cut, txt)
             if best is None or sc < best[0]: best = (sc, x, sr, cut, txt)
         sf.write(out / f"{e['id']}.wav", best[1], best[2]); T[e["id"]] = dict(len=len(best[1]) / best[2], cut=best[3], heard=best[4])

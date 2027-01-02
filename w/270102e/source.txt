@@ -1,0 +1,5 @@
+소리와 사진 출처 (모두 CC0 또는 Pexels 이용 허락)
+Freesound CC0: 234016 499189 펜, 784653 도장, 445048 휴대폰 자판, 181420 인쇄, 345057 영수증 출력, 129443 방 안, 550862 종이
+FreePats CC0: Upright Piano KW, Spanish Classical Guitar (음악은 직접 적어 이 악기로 낸다)
+Pexels 사진 번호는 tool/doc.py의 ph 값
+글꼴: Pretendard, 나눔 손글씨와 고딕과 명조 (OFL)

@@ -87,7 +87,7 @@ class S:
         def f(u):
             u = round(u * 24) / 24
             if u not in mem:
-                im, d = layer(118); d.rectangle((L, 0, R, 106), fill=(14, 17, 25, 214)); d.rectangle((L, 0, L + max(4, int((R - L) * r[2] / top * u)), 106), fill=(RED if k == 0 else (70, 84, 112)) + (240,)); d.text((L + 28, 53), r[0], font=F("B", 56), fill=WH, anchor="lm"); d.text((R - 28, 53), r[1] if u >= 1 else (f"{r[2] * u:.1f}" if "." in r[1] else f"{int(r[2] * u):,}") + re.sub(r"[0-9,.]", "", r[1]), font=F("K", 60), fill=WH, anchor="rm"); mem[u] = pre(im)
+                im, d = layer(118); d.rectangle((L, 0, R, 106), fill=(14, 17, 25, 214)); d.rectangle((L, 0, L + max(4, int((R - L) * r[2] / top * u)), 106), fill=(RED if (r[3] == "hot" if len(r) > 3 else k == 0) else (70, 84, 112)) + (240,)); d.text((L + 28, 53), r[0], font=F("B", 56), fill=WH, anchor="lm"); d.text((R - 28, 53), r[1] if u >= 1 else (f"{r[2] * u:.1f}" if "." in r[1] else f"{int(r[2] * u):,}") + re.sub(r"[0-9,.]", "", r[1]), font=F("K", 60), fill=WH, anchor="rm"); mem[u] = pre(im)
             return mem[u]
         return f
     def bg(s, v, t, z):

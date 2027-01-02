@@ -23,6 +23,7 @@ GRADE = np.stack([np.interp(_k, [0, .32, .70, 1], c) for c in ([7, 34, 112, 226]
 def shade(im, y0, y1, pad=26, a=.42):
     """종이 아래에 옅은 그늘을 깔아 배경에서 떼어 낸다"""
     m = np.zeros((HH, W), np.float32); m[y0 + 10:y1 + 14, L - 2:R + 2] = a; return cv2.GaussianBlur(m, (0, 0), pad)[..., None]
+LOW = np.interp(np.arange(HH), [1110, 1205, 1450, 1600], [1, .46, .46, .86]).astype(np.float32)[:, None, None]
 class Won(news.S):
     def __init__(s, e, who):
         s.e = e; s.P, s.T = timing(e, who); s.N = int(s.T * FPS); s.I = e["items"] + [e["end"]]; s.vc = {}; s.head = []; s.cap = []; s.pan = []; s.sh = []
@@ -69,6 +70,7 @@ class Won(news.S):
         if t > .3 and u < .28:  # 앞 장면에서 부드럽게 넘어온다
             a = float(ease(u / .28)); ii, bb = (i, b - 1) if b else (i - 1, len(s.cuts(i - 1)) - 1)
             if ii >= 0: f = back(ii, bb, t) * (1 - a) + f * a
+        if not last: f = f * LOW  # 자료 줄과 자막 뒤를 눌러 밝은 배경에서도 읽히게 한다
         f = f + s.gr[int(t * FPS) % 4]; s.put(f, s.top, 222); w = R - L; f[322:325, L:R] = f[322:325, L:R] * .55 + 60; f[321:326, L:L + int(w * min(1, t / s.P[-1][2]))] = GO
         k = 1.0 if i == 0 else float(ease((t - C[0]) / .30)); s.put(f, s.head[i], 360 + 14 * (1 - k), k); pn, sr = s.pan[i]
         if pn:

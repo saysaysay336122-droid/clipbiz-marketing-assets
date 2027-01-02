@@ -10,7 +10,7 @@ def packs(e, ref="main", tiktok=False):
     b = lambda t, w, tx, **k: (f"{d}T{t}:00+09:00", dict(autoPublish=True, draft=False, text=tx, providers=[dict(network=w)], publicationDate=dict(dateTime=f"{d}T{t}:00", timezone="Asia/Seoul"), **k))
     v = dict(media=[RAW + i + ".mp4"], videoThumbnailUrl=RAW + i + ".jpg", mediaAltText=[e["alt"]]); o = [b(A, "instagram", e["ig"], instagramData=dict(type="REEL", showReelOnFeed=True, isAiGenerated=voice), **v), b(A, "facebook", e["fb"], facebookData=dict(type="REEL", title=e["fbtitle"], isAiGenerated=voice), firstCommentText=e.get("fbc") or e.get("fbq", ""), **v), b(B, "threads", e["threads"], threadsData=dict(isAiGenerated=False))]
     if voice: o.append(b(Y, "youtube", e["yt"]["text"], firstCommentText=e["yt"]["q"], youtubeData=dict(title=e["yt"]["title"], type="short", privacy="public", category="EDUCATION", madeForKids=False, isAiGeneratedContent=True, tags=e["yt"]["tags"]), **v))
-    if voice and tiktok: o.append(b(A, "tiktok", e.get("tt") or e["threads"] + "\n\n읽는 목소리는 합성 음성입니다.", tiktokData=dict(privacyOption="PUBLIC_TO_EVERYONE", isAigc=True, disableComment=False, disableDuet=False, disableStitch=False, autoAddMusic=False), **v))
+    if voice and tiktok: o.append(b(A, "tiktok", e.get("tt") or e["threads"] + "\n\n읽는 목소리는 합성 음성입니다.", tiktokData=dict(title=e.get("ttitle") or e["fbtitle"], privacyOption="PUBLIC_TO_EVERYONE", isAigc=True, disableComment=False, disableDuet=False, disableStitch=False, autoAddMusic=False), **v))
     return o
 if __name__ == "__main__":
     ids = [x for x in sys.argv[1:] if re.fullmatch(r"n\d{6}[abc]|\d{6}", x)]; rest = [x for x in sys.argv[1:] if x not in ids]; ref = ([x for x in rest if x != "틱톡"] or ["main"])[0]

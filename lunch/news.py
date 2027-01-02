@@ -6,7 +6,7 @@ import sys, json, pathlib, subprocess, re, unicodedata, numpy as np, cv2, soundf
 from PIL import Image, ImageDraw
 from lunch import F, tw, fit, BAD, WORDS, ease, W, HH, FPS
 from three import chain, SR
-H = pathlib.Path(__file__).resolve().parent; L, R = 64, 984; GAP, LEAD, TAIL = .30, .12, 1.9; TEMPO = dict(n=1.16, m=1.17); RED, YEL, WH, GR = (212, 30, 38), (255, 214, 51), (255, 255, 255), (206, 208, 214); PY = 716
+H = pathlib.Path(__file__).resolve().parent; L, R = 64, 984; GAP, LEAD, TAIL = .15, .10, 1.1; TEMPO = dict(n=1.24, m=1.2); RED, YEL, WH, GR = (212, 30, 38), (255, 214, 51), (255, 255, 255), (206, 208, 214); PY = 716
 def check(e):
     o = []; P = e["items"] + [e["end"]]; t = []
     def walk(x): [walk(y) for y in (x.values() if isinstance(x, dict) else x)] if isinstance(x, (dict, list)) else t.append(str(x))
@@ -24,7 +24,7 @@ def timing(e, who):
     T = json.loads((vdir(e, who) / "timing.json").read_text()); k = TEMPO[who]; t = LEAD; P = []
     for i in range(len(e["items"]) + 1): q = T[str(i + 1)]; P.append((t, [t] + [t + c / k for c in q["cut"]], t + q["len"] / k)); t += q["len"] / k + GAP
     return P, t - GAP + TAIL
-def tight(d, mx=.40, to=.34):
+def tight(d, mx=.27, to=.22):
     """문장 안팎의 긴 쉼을 줄여 뉴스처럼 이어 읽게 한다. 문장이 바뀌는 시각도 함께 옮긴다. 여러 번 돌려도 같다"""
     T = json.loads((d / "timing.json").read_text())
     for k, q in T.items():
@@ -60,8 +60,8 @@ class S:
                 im, d = layer(200); w = max(tw(l, F("B", 54)) for l in c); h = 70 * len(c) + 30; d.rectangle((L, 8, L + w + 48, 8 + h), fill=(10, 12, 18, 232)); d.rectangle((L, 8, L + 9, 8 + h), fill=RED)
                 for k, l in enumerate(c): d.text((L + 30, 8 + 50 + 70 * k), l, font=F("B", 54), fill=WH, anchor="lm")
                 C.append(pre(im))
-            s.cap.append(C); im, d = layer(80)
-            if p.get("foot"): d.text((L, 38), p["foot"], font=F("B", 58), fill=YEL, anchor="lm")
+            s.cap.append(C); im, d = layer(170)
+            for k, x in enumerate(p.get("foot", [])): d.text((L, 38 + 84 * k), x, font=F("B", 58 if k == 0 else 46), fill=YEL if k == 0 else WH, anchor="lm")
             s.pan.append(([s.panel(q) for q in p.get("panel", [])], [pre(im)] if not p.get("src") else [s.line("자료 " + x) for x in p["src"]]))
     def line(s, t): im, d = layer(60); d.text((L, 30), t, font=F("S", fit(t, "S", 32, R - L, 24)), fill=GR, anchor="lm"); return pre(im)
     def panel(s, q):
@@ -72,9 +72,18 @@ class S:
         for k, r in enumerate(q.get("rows") or q["bars"]):
             hot = r[-1] == "hot"; im, d = layer(118); d.rectangle((L, 0, R, 106), fill=(RED + (238,)) if hot else (14, 17, 25, 214))
             if "rows" in q: d.text((L + 46, 53), str(r[0]), font=F("K", 62), fill=YEL if k == 0 else WH, anchor="mm"); d.text((L + 96, 53), r[1], font=F("B", 56), fill=WH, anchor="lm"); d.text((L + 96 + tw(r[1], F("B", 56)) + 20, 56), r[2], font=F("S", 38), fill=WH if hot else GR, anchor="lm"); d.text((R - 28, 53), r[3], font=F("K", 62), fill=YEL if k == 0 else WH, anchor="rm")
-            else: w = int((R - L) * r[2] / top); d.rectangle((L, 0, L + w, 106), fill=(RED if k == 0 else (70, 84, 112)) + (240,)); d.text((L + 28, 53), r[0], font=F("B", 56), fill=WH, anchor="lm"); d.text((R - 28, 53), r[1], font=F("K", 60), fill=WH, anchor="rm")
+            else: o.append((74 + 118 * k, dict(f=s.bar(r, k, top)))); continue
             o.append((74 + 118 * k, pre(im)))
         return o
+    def bar(s, r, k, top):
+        """막대가 자라면서 숫자가 따라 올라간다. 마지막 값은 자료에 적은 글자 그대로"""
+        mem = {}
+        def f(u):
+            u = round(u * 24) / 24
+            if u not in mem:
+                im, d = layer(118); d.rectangle((L, 0, R, 106), fill=(14, 17, 25, 214)); d.rectangle((L, 0, L + max(4, int((R - L) * r[2] / top * u)), 106), fill=(RED if k == 0 else (70, 84, 112)) + (240,)); d.text((L + 28, 53), r[0], font=F("B", 56), fill=WH, anchor="lm"); d.text((R - 28, 53), r[1] if u >= 1 else f"{int(r[2] * u):,}" + re.sub(r"[0-9,]", "", r[1]), font=F("K", 60), fill=WH, anchor="rm"); mem[u] = pre(im)
+            return mem[u]
+        return f
     def bg(s, v, t, z):
         v, *o = v if isinstance(v, list) else [v, 1, .5, .5]
         """촬영 영상 한 칸. 앞에서부터 차례로 읽는다"""
@@ -88,21 +97,31 @@ class S:
         c, al = q; h = c.shape[0]; y = int(round(y)); z = f[y:y + h]; c, al = c[:z.shape[0]], al[:z.shape[0]]
         if dx: c, al = np.roll(c, dx, 1), np.roll(al, dx, 1)
         z[:] = z * (1 - al * a) + c * a
+    def cuts(s, i):
+        """한 소식 안에서 배경이 바뀌는 시각"""
+        st, _, en = s.P[i]; n = len(s.I[i]["bg"]); a = st - GAP * .6 if i else 0; b = s.P[i + 1][0] - GAP * .6 if i + 1 < len(s.P) else s.T; return [a + (b - a) * k / n for k in range(n)]
     def frame(s, t):
-        i = max(0, sum(t >= p[0] - GAP * .6 for p in s.P) - 1); i = max(i, 0); st, cu, en = s.P[i]; p = s.I[i]; j = max(0, sum(t >= c - .04 for c in cu) - 1); v = p["bg"]; b = min(j, len(v) - 1); s0 = st if b == 0 else cu[b]; u = t - s0 + .3; f = s.bg(v[b], u + p.get("from", 0), 1.0 + .012 * u) * s.g * s.tint * p.get("lum", 1); s.put(f, s.top, 236)
-        k = 1.0 if i == 0 else float(ease((t - st + GAP * .6) / .24)); s.put(f, s.head[i], 358 + 22 * (1 - k), k); pn, sr = s.pan[i]
+        i = max(0, sum(t >= p[0] - GAP * .6 for p in s.P) - 1); st, cu, en = s.P[i]; p = s.I[i]; j = max(0, sum(t >= c - .04 for c in cu) - 1); C = s.cuts(i); b = max(0, sum(t >= c for c in C) - 1); u = t - C[b]; z = 1.0 + .03 * u + .10 * (1 - float(ease(u / .22))) * (t > .3); f = s.bg(p["bg"][b], u + .3, z) * s.g * s.tint * p.get("lum", 1)
+        if i and t - C[0] < .1: f += 150 * (1 - (t - C[0]) / .1)
+        s.put(f, s.top, 236); w = R - L; f[330:336, L:R] = f[330:336, L:R] * .6 + 40; f[330:336, L:L + int(w * min(1, t / (s.P[-1][2])))] = YEL
+        k = 1.0 if i == 0 else float(ease((t - C[0]) / .14)); s.put(f, s.head[i], 372, min(1, k * 1.5), int(-60 * (1 - k))); pn, sr = s.pan[i]
         if pn:
-            g = min(j, len(pn) - 1); a0 = (st if g == 0 else cu[g]) - .05; base = PY
+            g = min(j, len(pn) - 1); a0 = (st if g == 0 else cu[g]) - .06
             for m, (y, q) in enumerate(pn[g]):
-                a = float(ease((t - a0 - .10 * m) / .26)) if (i or g) else float(ease((t - a0 + .2 - .1 * m) / .2)); s.put(f, q, base + y + 26 * (1 - a), a)
-        a = 1.0 if (i == 0 and j == 0) else float(np.clip((t - cu[j] + .04) / .1, 0, 1)); s.put(f, s.cap[i][j], 1296, a); s.put(f, sr[min(j, len(sr) - 1)], 1478 if p.get("src") else 716); return np.clip(f, 0, 255).astype(np.uint8)
+                a = float(ease((t - a0 - .055 * m) / .15)) if (i or g) else 1.0
+                if isinstance(q, dict): q = q["f"](float(ease((t - a0 - .055 * m) / .5)) if (i or g) else 1.0)
+                if a > 0: s.put(f, q, PY + y, a, int(70 * (1 - a)))
+        a = 1.0 if (i == 0 and j == 0) else float(np.clip((t - cu[j] + .04) / .07, 0, 1)); s.put(f, s.cap[i][j], 1296, a); s.put(f, sr[min(j, len(sr) - 1)], 1478 if p.get("src") else 730); return np.clip(f, 0, 255).astype(np.uint8)
 def audio(e, who, out):
     import pyloudnorm as pl
     P, T = timing(e, who); m = np.zeros(int(T * SR) + 1); v = np.zeros_like(m)
     for i in range(len(P)): g = vdir(e, who) / "tempo.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vdir(e, who) / f"{i + 1}.wav"), "-af", f"atempo={TEMPO[who]}", str(g)], check=True); x, sr = sf.read(g); x = chain(x, sr); a = int(P[i][0] * SR); k = min(len(x), len(v) - a); v[a:a + k] += x[:k]
     v *= 10 ** ((-16.3 - pl.Meter(SR).integrated_loudness(v)) / 20)
+    Z, _ = sf.read(H / "voice" / "stac.flac"); st = lambda k: Z[int(k * .5 * SR):int(k * .5 * SR) + int(.24 * SR)]; q = 60 / 138 / 2; end = P[-1][0] - .05; t = 0.0; n = 0; rot = [(0, 3, 0, 3, 0, 3, 5, 3), (1, 4, 1, 4, 1, 4, 6, 4), (2, 5, 2, 5, 2, 5, 7, 5)]
+    while t < end - .1:
+        i = min(2, sum(t >= p[0] - GAP for p in P) - 1) if t > .1 else 0; x = st(rot[max(0, i)][n % 8]); a = int(t * SR); k = min(len(x), len(m) - a); m[a:a + k] += x[:k] * (.27 if n % 8 in (0, 6) else .16); t += q; n += 1
     for n, t, g in [("cue_a", .0, .2)] + [("cue_b" if i % 2 else "cue_a", P[i][0] - GAP + .02, .24) for i in range(1, len(P))] + [("cue_end", P[-1][2] + .05, .32)]: x, _ = sf.read(H / "voice" / f"{n}.flac"); a = int(t * SR); k = min(len(x), len(m) - a); m[a:a + k] += x[:k] * g
-    x = v + m; x[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR)); x = np.tanh(x / .86) * .86; sf.write(out, np.stack([x, x], 1), SR, subtype="PCM_24"); X = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(len(x), 1 / SR); print("소리", round(T, 1), "초, 음량", round(pl.Meter(SR).integrated_loudness(x), 1), "최고", round(20 * np.log10(np.abs(x).max()), 1), "dB, 120Hz 아래", round(X[f < 120].sum() / X.sum() * 100, 1), "%")
+    print("깔린 음", round(pl.Meter(SR).integrated_loudness(m), 1), "말소리", round(pl.Meter(SR).integrated_loudness(v), 1)); x = v + m; x[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR)); x = np.tanh(x / .86) * .86; sf.write(out, np.stack([x, x], 1), SR, subtype="PCM_24"); X = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(len(x), 1 / SR); print("소리", round(T, 1), "초, 음량", round(pl.Meter(SR).integrated_loudness(x), 1), "최고", round(20 * np.log10(np.abs(x).max()), 1), "dB, 120Hz 아래", round(X[f < 120].sum() / X.sum() * 100, 1), "%")
 if __name__ == "__main__":
     e = json.loads(pathlib.Path(sys.argv[2]).read_text()); who = sys.argv[3] if len(sys.argv) > 3 else e.get("who", "n"); c = check(e); print(e["id"], who, "통과" if not c else c)
     if sys.argv[1] == "voice": o = vdir(e, who); o.mkdir(parents=True, exist_ok=True); p = o / "say.json"; p.write_text(json.dumps([dict(id=str(i + 1), say=q["say"]) for i, q in enumerate(e["items"] + [e["end"]])], ensure_ascii=False)); subprocess.run([sys.executable, str(H / "voice.py"), str(p), str(o), who], check=True); tight(o)

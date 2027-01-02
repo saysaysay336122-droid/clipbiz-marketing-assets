@@ -30,16 +30,16 @@ def penlayer(e, h, yp):
 class Scene(rc.Scene):
     def __init__(s, k):
         s.e = e = R[k]; s.p, s.L, s.yp = paper(e, k); s.T, s.pen0, s.pend, s.end = rc.times(e); s.pen, s.pb = penlayer(e, s.p.shape[0], s.yp); b = cv2.cvtColor(cv2.imread(str(H.parent / f"270102/rc/bg/{e['bg']}.jpg")), cv2.COLOR_BGR2RGB); q = max((W + 60) / b.shape[1], (HH + 100) / b.shape[0]); b = cv2.resize(b, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(b, (0, 0), 3.2).astype(np.float32) * .74 * np.array(e["tint"], np.float32)
-        yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]]; v = 1 - .5 * (((xx / b.shape[1] - .5) ** 2 + (yy / b.shape[0] - .5) ** 2) * 2); n = np.random.default_rng(2).standard_normal(b.shape[:2]).astype(np.float32) * 3; s.b = np.clip(b * v[:, :, None] + n[..., None], 0, 255).astype(np.uint8); s.x0 = (W - PW) // 2; s.hk = s.hook()
+        yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]]; v = 1 - .5 * (((xx / b.shape[1] - .5) ** 2 + (yy / b.shape[0] - .5) ** 2) * 2); n = np.random.default_rng(2).standard_normal(b.shape[:2]).astype(np.float32) * 3; s.b = np.clip(b * v[:, :, None] + n[..., None], 0, 255).astype(np.uint8); s.x0 = (W - PW) // 2; s.hk = s.hook(); s.tf = next((i / 60 for i in range(600) if s.height(i / 60) > s.L[0] + 175), 3) - .15
     def hook(s):
-        im = Image.new("RGBA", (W, HH), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y0 = TOP + s.L[0] + 330
+        im = Image.new("RGBA", (W, HH), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y0 = TOP + s.L[0] + 470
         for i, h in enumerate(s.e["h"]): d.text((s.x0 + 4, y0 + 160 * i), h, font=fit(h, "T", 128, 880), fill=(255, 252, 244, 255) if i == 0 else (255, 208, 110, 255), anchor="lm")
         a = np.asarray(im).astype(np.float32); sh = np.zeros((HH, W), np.float32); sh[y0 - 130:y0 + 290] = 1; sh = cv2.GaussianBlur(sh, (0, 0), 70); s.hs = sh[..., None]; return a
     def frame(s, t):
         z = 1 + .035 * t / s.end; M = np.float32([[z, 0, W / 2 - z * s.b.shape[1] / 2], [0, z, HH / 2 - z * s.b.shape[0] / 2]]); fr = cv2.warpAffine(s.b, M, (W, HH)).astype(np.float32); h = int(round(s.height(t))); p = s.p[:h].astype(np.float32).copy()
         if t >= s.pen0:
             u = min(1, (t - s.pen0) / s.pend); x = int(s.pb[0] + (s.pb[2] - s.pb[0] + 30) * u); l = s.pen[:h]; a = (l[:, :, 3:] / 255.0).copy(); a[:, x:] = 0; p = p * (1 - a * .94) + l[:, :, :3] * a * .94
-        u = float(np.clip((2.7 - t) / .35, 0, 1))
+        u = float(np.clip(1 - (t - s.tf) / .3, 0, 1))
         if u > 0: fr *= 1 - .45 * u * s.hs; a = s.hk[:, :, 3:] / 255 * u; fr = fr * (1 - a) + s.hk[:, :, :3] * a
         done = np.clip((t - (s.T[-1][0] + s.T[-1][1])) / .35, 0, 1); cur = 1 - done; x0, x1, y1 = s.x0, s.x0 + PW, TOP + h
         sh = np.zeros((HH, W), np.float32); cv2.rectangle(sh, (x0 + 14, TOP + 16), (x1 + 20, y1 + 20), 1.0, -1); sh = cv2.GaussianBlur(sh, (0, 0), 24); fr *= (1 - .58 * sh)[:, :, None]

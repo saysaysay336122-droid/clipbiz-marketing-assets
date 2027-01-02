@@ -1,0 +1,5 @@
+소리와 사진 출처 (모두 CC0 또는 Pexels 이용 허락)
+Freesound CC0: 351145 마커, 234016 499189 펜, 550862 종이, 413949 거리, 338115 냉장고, 867597 승강기, 129443 방 안
+FreePats CC0: Upright Piano KW (마지막 화음은 직접 적어 이 악기로 낸다)
+Pexels 사진 번호는 tool/scenes.py의 bgfit, fridge 값, 종이와 테이프 사진 번호는 tool/note.py의 tex, tape 값
+글꼴: Pretendard, 나눔 손글씨, Yuji Boku (OFL)

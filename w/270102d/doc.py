@@ -196,12 +196,14 @@ def frames(k, ts=None):
             n += 1; fr.append(cv2.GaussianBlur(cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (135, 240), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 3.2))
         fr = np.stack(fr); hi = np.percentile(fr, 92); lo = np.percentile(fr, 5); fr = np.clip((fr - lo) / (hi - lo), 0, 1); sh = (1 - st) + st * fr; sh = np.concatenate([sh, sh[::-1]])
     TP = cv2.perspectiveTransform(np.float32([[[D.w / 2, D.ty]]]), M)[0][0]
+    QP = cv2.perspectiveTransform(np.float32([[[84, 300], [D.w - 84, 300]]]), M)[0]; zi = min(.30, .965 * W / np.linalg.norm(QP[1] - QP[0]) - 1)  # 첫 장면에서 글자가 잘리지 않을 만큼만 당긴다
+    top = wh / 2 - c['c'][1] / 100 * cv2.imread(str(H0 / f"ph/{c['ph']}.jpg")).shape[0] * W / (c['w'] / 100 * cv2.imread(str(H0 / f"ph/{c['ph']}.jpg")).shape[1]); lim = -1e9 if c.get('rot') else min(0, max(top, wh / 2 - H / 2 / 1.03) - wh / 2 + H / 2 / (1 + zi) / .985)  # 사진 위쪽 밖은 비추지 않는다
     stamps = [a for a, k2, _ in D.snd if k2 == "stamp"]; noise = [r.normal(0, 2.1, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
     for i, t in (enumerate(np.arange(int(D.T * FPS)) / FPS) if ts is None else enumerate(ts)):
         t = D.T if t < 0 else t; im, act = D.render(t)
         if cur is None or act: cur = comp(c, D, bg, M, sz, im)
         z = .985 + .045 * (t / D.T); dx = 3.2 * math.sin(t * .9 + ph[0]) + 2 * math.sin(t * 2.1 + ph[1]); dy = 3 * math.sin(t * .8 + ph[2]) + 1.8 * math.sin(t * 1.9 + ph[3]); ro = .12 * math.sin(t * .7 + ph[4])
-        u = min(1, t / 1.15); u = 1 - (1 - u) ** 3; zo = 1 + .30 * (1 - u); z *= zo; tx, ty = TP; fx, fy = (tx - ww / 2) * .9, (ty - wh / 2) * .55; dx -= fx * (1 - u) * zo; dy -= fy * (1 - u) * zo
+        u = min(1, t / 1.15); u = 1 - (1 - u) ** 3; zo = 1 + zi * (1 - u); z *= zo; tx, ty = TP; fx, fy = (tx - ww / 2) * .9, max((ty - wh / 2) * .55, lim); dx -= fx * (1 - u) * zo; dy -= fy * (1 - u) * zo
         for s in stamps:
             if 0 <= t - s < .28: dy += 9 * math.exp(-(t - s) * 16) * math.cos((t - s) * 70); z += .006 * math.exp(-(t - s) * 14)
         A = cv2.getRotationMatrix2D((ww / 2, wh / 2), ro, z); A[:, 2] += np.array([W / 2 - ww / 2 + dx, H / 2 - wh / 2 + dy]); f = cv2.warpAffine(cur, A, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)

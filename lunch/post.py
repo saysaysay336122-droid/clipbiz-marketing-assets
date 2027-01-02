@@ -1,14 +1,18 @@
 """예약에 넣을 글 꾸러미를 찍는다. Metricool createScheduledPost의 date와 info에 그대로 넣는다. blogId 7638337
-사용: python3 post.py 270112            표 편(11:20, 스레드 11:50)
-      python3 post.py t270111 [커밋]     목소리 편 넷(07:40 인스타, 페이스북, 스레드와 19:20 유튜브). 합성 음성이라 인스타와 유튜브의 AI 표시를 켠다. 자료에 "real": true가 있으면(대표가 직접 읽은 편) 표시와 합성 음성 문장을 뺀다. 커밋 번호를 붙이면 그 번호 주소로 적는다"""
-import json, sys, pathlib
-def packs(e, ref="main"):
-    RAW = f"https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/{ref}/lunch/pub/"; i = e["id"]; voice = i[0] in "tn"; ai = voice and not e.get("real"); cut = lambda t: t if ai else t.replace(" 읽는 목소리는 합성 음성입니다.", ""); n = i.lstrip("tn"); d = f"20{n[:2]}-{n[2:4]}-{n[4:]}"; A, B = ("07:40", "07:40") if voice else ("11:20", "11:50")
-    b = lambda t, w, tx, **k: (f"{d}T{t}:00+09:00", dict(autoPublish=True, draft=False, text=cut(tx), providers=[dict(network=w)], publicationDate=dict(dateTime=f"{d}T{t}:00", timezone="Asia/Seoul"), **k))
-    v = dict(media=[RAW + i + ".mp4"], videoThumbnailUrl=RAW + i + ".jpg", mediaAltText=[e["alt"]])
-    yt = [b("19:20", "youtube", e["yt"]["text"], firstCommentText=e["yt"]["q"], youtubeData=dict(title=e["yt"]["title"], type="short", privacy="public", category="EDUCATION", madeForKids=False, isAiGeneratedContent=ai, tags=e["yt"]["tags"]), **v)] if voice else []
-    return [b(A, "instagram", e["ig"], instagramData=dict(type="REEL", showReelOnFeed=True, isAiGenerated=ai), **v), b(A, "facebook", e["fb"], facebookData=dict(type="REEL", title=e["fbtitle"]), firstCommentText=e.get("fbc") or e.get("fbq", ""), **v), b(B, "threads", e["threads"], threadsData=dict(isAiGenerated=False))] + yt
+사용: python3 post.py 270112                 표 편(11:20, 스레드 11:50)
+      python3 post.py n270103a [커밋] [틱톡]   목소리 편. 번호 끝 글자가 나가는 때다: a 아침 07:40, b 낮 11:20, c 저녁 19:40(인스타, 페이스북, 스레드). 유튜브는 a 17:20, b 19:00, c 20:30
+커밋 번호를 붙이면 그 번호 주소로 적는다. '틱톡'을 붙이면 틱톡 꾸러미도 찍는다(클립비즈 틱톡이 Metricool에 연결된 뒤에만).
+합성 음성이라 인스타, 유튜브, 틱톡의 AI 표시를 켠다. 페이스북은 그날 20:43 작업이 화면에서 켠다."""
+import json, sys, pathlib, re
+AT = dict(a=("07:40", "17:20"), b=("11:20", "19:00"), c=("19:40", "20:30"))
+def packs(e, ref="main", tiktok=False):
+    RAW = f"https://raw.githubusercontent.com/saysaysay336122-droid/clipbiz-marketing-assets/{ref}/lunch/pub/"; i = e["id"]; voice = i[0] == "n"; n = re.sub(r"[^0-9]", "", i); d = f"20{n[:2]}-{n[2:4]}-{n[4:]}"; A, Y = AT[i[-1]] if voice else ("11:20", ""); B = A if voice else "11:50"
+    b = lambda t, w, tx, **k: (f"{d}T{t}:00+09:00", dict(autoPublish=True, draft=False, text=tx, providers=[dict(network=w)], publicationDate=dict(dateTime=f"{d}T{t}:00", timezone="Asia/Seoul"), **k))
+    v = dict(media=[RAW + i + ".mp4"], videoThumbnailUrl=RAW + i + ".jpg", mediaAltText=[e["alt"]]); o = [b(A, "instagram", e["ig"], instagramData=dict(type="REEL", showReelOnFeed=True, isAiGenerated=voice), **v), b(A, "facebook", e["fb"], facebookData=dict(type="REEL", title=e["fbtitle"]), firstCommentText=e.get("fbc") or e.get("fbq", ""), **v), b(B, "threads", e["threads"], threadsData=dict(isAiGenerated=False))]
+    if voice: o.append(b(Y, "youtube", e["yt"]["text"], firstCommentText=e["yt"]["q"], youtubeData=dict(title=e["yt"]["title"], type="short", privacy="public", category="EDUCATION", madeForKids=False, isAiGeneratedContent=True, tags=e["yt"]["tags"]), **v))
+    if voice and tiktok: o.append(b(A, "tiktok", e.get("tt") or e["threads"] + "\n\n읽는 목소리는 합성 음성입니다.", tiktokData=dict(privacyOption="PUBLIC_TO_EVERYONE", isAigc=True, disableComment=False, disableDuet=False, disableStitch=False, autoAddMusic=False), **v))
+    return o
 if __name__ == "__main__":
-    ids = [x for x in sys.argv[1:] if x.lstrip("tn").isdigit() and len(x.lstrip("tn")) == 6]; ref = ([x for x in sys.argv[1:] if x not in ids] or ["main"])[0]
+    ids = [x for x in sys.argv[1:] if re.fullmatch(r"n\d{6}[abc]|\d{6}", x)]; rest = [x for x in sys.argv[1:] if x not in ids]; ref = ([x for x in rest if x != "틱톡"] or ["main"])[0]
     for i in ids:
-        for d, x in packs(json.loads((pathlib.Path(__file__).parent / "data" / f"{i}.json").read_text()), ref): print(d); print(json.dumps(x, ensure_ascii=False))
+        for d, x in packs(json.loads((pathlib.Path(__file__).parent / "data" / f"{i}.json").read_text()), ref, "틱톡" in rest): print(d); print(json.dumps(x, ensure_ascii=False))

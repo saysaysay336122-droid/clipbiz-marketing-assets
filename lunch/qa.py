@@ -43,6 +43,16 @@ def words(e):
     first = {k: re.split(r"[\n.?]", T[k].strip())[0] for k in ("ig", "fb", "threads", "tt", "yt설명")}; K = list(first)
     f += [f"첫 문장이 닮았다: {x}, {y}" for i, x in enumerate(K) for y in K[i + 1:] if difflib.SequenceMatcher(None, first[x], first[y]).ratio() > .72]
     return f
+# 돈 소식(corner "돈", 계정 '내 돈에 생긴 일')에만 더 막는 말. 규칙 문서 claude/규칙_내돈에생긴일.md 2절과 5절
+MONEY = ("사세요", "파세요", "담으세요", "매수하세요", "매도하세요", "지금 사", "지금이 기회", "저점 매수", "추천주", "추천 종목", "급등주", "대장주", "수혜주", "목표가", "목표주가", "목표 주가", "떡상", "떡락", "폭등", "폭락", "수익 보장", "원금 보장", "돈 버는", "돈이 되는", "부자 되는", "리딩방", "오픈채팅", "멤버십", "HD현대", "현대중공업", "현대미포", "HD한국조선", "대통령", "여당", "야당", "민주당", "국민의힘", "사상자", "전사")
+def money(e):
+    if e.get("corner") != "돈": return []
+    T = texts(e); a = "\n".join(T.values()) + "\n" + "\n".join(screen(e)) + "\n".join(s for p in e["items"] + [e["end"]] for s in p["say"]); f = [f"돈 소식에서 쓰지 않는 말: {w}" for w in MONEY if w in a]
+    f += [f"권유가 아니라는 문장이 없다: {k}" for k in ("ig", "fb", "tt", "yt설명") if not re.search(r"권하는 (글|영상)이 아닙니다|권하지 않습니다", T[k])]
+    if not any("권하" in x or "권유" in x for x in e["end"].get("foot", [])): f.append("끝 화면에 투자 권유가 아니라는 줄이 없다")
+    if "전망" in a and len({x for x in re.findall(r"[가-힣A-Za-z]+(?:증권|은행|연구원|경제연구소|투자|캐피털)", a)}) < 3: f.append("전망을 다루면 기관 이름을 셋 이상 적는다")
+    if not re.search(r"\d+만 원|\d+억", "\n".join(screen(e))): f.append("내 돈으로 바꾼 값(몇만 원, 몇억)이 화면에 없다")
+    return f
 def numbers(e):
     """화면과 글에 적은 수가 모두 facts에 있는지. facts는 [적은 수나 이름, 근거 한 줄, 주소] 줄이다"""
     F_ = e.get("facts", []); N = lambda t: {x.strip(",.") for x in re.findall(r"\d[\d,.]*", t)}; ok = set()
@@ -68,7 +78,7 @@ def repeat(e):
     f, w = [], []; n = re.sub(r"\D", "", e["id"]); mine = {(b[0] if isinstance(b, list) else b) for p in e["items"] + [e["end"]] for b in p["bg"]}; h = " ".join(" ".join(p["head"]) for p in e["items"]); t = e["yt"]["title"]
     import datetime as D
     day = lambda s: D.date(2000 + int(s[:2]), int(s[2:4]), int(s[4:6])); reserve = e["id"][0] != "n"
-    for q in sorted((H / "data").glob("[nr]*.json")):
+    for q in sorted((H / "data").glob("[nrm]*.json")):
         if q.stem == e["id"]: continue
         x = json.loads(q.read_text()); m = re.sub(r"\D", "", x["id"])
         if not reserve and len(m) == 6 and not 0 <= (day(n) - day(m)).days <= 14: continue
@@ -129,7 +139,7 @@ def remote(e, ref):
         if b != (H / "pub" / f"{e['id']}.{x}").read_bytes(): f.append(f"저장소 파일이 내 파일과 다르다: {x}")
     return f
 if __name__ == "__main__":
-    e = json.loads(pathlib.Path(sys.argv[1]).read_text()); fail = news.check(e) + words(e) + numbers(e) + widths(e); a, warn = repeat(e); fail += a; b, w, info = video(e); fail += b; warn += w
+    e = json.loads(pathlib.Path(sys.argv[1]).read_text()); fail = news.check(e) + words(e) + money(e) + numbers(e) + widths(e); a, warn = repeat(e); fail += a; b, w, info = video(e); fail += b; warn += w
     if len(sys.argv) > 2: fail += remote(e, sys.argv[2]); info["커밋"] = sys.argv[2]
     (H / "qa").mkdir(exist_ok=True); (H / "qa" / f"{e['id']}.json").write_text(json.dumps(dict(통과=not fail, 걸린_것=fail, 살필_것=warn, **info), ensure_ascii=False, indent=1))
     print("통과" if not fail else "걸림"); [print(" 고칠 것:", x) for x in fail]; [print(" 살필 것:", x) for x in warn]; print(json.dumps(info, ensure_ascii=False)); sys.exit(1 if fail else 0)

@@ -6,7 +6,7 @@ from PIL import Image
 from lunch import F, tw
 import news
 H = pathlib.Path(__file__).resolve().parent; L, R = news.L, news.R
-LEN = {"셋": (17, 29), "하나": (27, 57)}; YEAR = ("올해", "내년", "작년", "지난해", "재작년", "내후년"); BIZ = ("ansimclip", "hiclip", "clipmarket", "clipbiz.kr", "안심클립", "하이클립", "클립마켓", "070-8098")
+LEN = {"셋": (17, 29), "하나": (27, 57)}; YEAR = ("올해", "내년", "작년", "지난해", "재작년", "내후년"); BIZ = ("ansimclip", "hiclip", "clipmarket", "clipbiz.kr", "클립비즈", "안심클립", "하이클립", "클립마켓", "070-8098")
 HYPE = ("충격", "속보", "대박", "난리", "경악", "필독", "레전드", "무조건", "100%", "역대급")
 POST = ("ig", "fb", "fbc", "fbtitle", "threads", "tt", "ttitle")
 def texts(e): return {**{k: e.get(k, "") for k in POST}, "yt제목": e.get("yt", {}).get("title", ""), "yt설명": e.get("yt", {}).get("text", ""), "yt댓글": e.get("yt", {}).get("q", "")}

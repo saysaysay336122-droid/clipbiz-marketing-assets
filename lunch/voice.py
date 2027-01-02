@@ -1,0 +1,64 @@
+"""소식과 이야기 원고를 읽는다. 기준 소리가 세 가지다.
+  m  대표 목소리(기본). 기준 소리는 공개 저장소에 없다. 환경 변수 OWNER_VOICE나 /home/claude/private_hcs/voice/owner.wav에서 읽고, 없으면 멈춘다
+  n  글로 설명해 새로 만든 남자 목소리(voice/ref.wav), f  같은 방법의 여자 목소리(voice/ref_f.wav). 실제 사람의 것이 아니다
+모델: Qwen3-TTS 1.7B Base(Apache 2.0). 받아쓰기: faster-whisper large-v3-turbo.
+사용: python3 voice.py 대본.json 폴더 [m|n|f]. 대본은 [{"id": "1", "say": ["문장", "문장"], "tail": "a"}]. 숫자는 한글로 적는다.
+한 대목을 두 번 읽혀 빠르기와 높이가 고르고 받아쓰기가 맞는 것을 고른다. 결과는 폴더/번호.wav, 폴더/timing.json"""
+import os, sys, json, re, gc, ctypes, pathlib, subprocess, time, numpy as np, soundfile as sf
+def model(hf, ms):
+    """받아 둔 것이 있으면 그것을, 없으면 허깅페이스, 거절되면(429) 모델스코프에서 받는다"""
+    from huggingface_hub import snapshot_download as h
+    try: return h(hf, local_files_only=True)
+    except Exception: pass
+    try: return h(hf)
+    except Exception as x: print("허깅페이스에서 받지 못함, 모델스코프로:", str(x)[:90], flush=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "modelscope"], check=True); from modelscope import snapshot_download as m; return m(ms)
+H = pathlib.Path(__file__).resolve().parent; WHO = sys.argv[3] if len(sys.argv) > 3 else "m"; RT0 = "우유팩을 종이와 함께 버리면 안 됩니다. 이달부터 300세대 이상 아파트는 따로 모아야 합니다."
+REF, HZ, RT = {"m": (pathlib.Path(os.environ.get("OWNER_VOICE", "/home/claude/private_hcs/voice/owner.wav")), 147, "태어난 해, 끝자리로 보는 나의 2027년이에요. 1월 22일, 보름달에 소원 빌기 좋은 띠예요. 2027년, 웃을 일 많은 출생연도예요. 우리 집엔 누가 있나요?"), "n": (H / "voice" / "ref.wav", 118, RT0), "f": (H / "voice" / "ref_f.wav", 238, RT0)}[WHO]
+if not REF.exists(): sys.exit(f"기준 소리가 없다: {REF}")
+D = {"영": "0", "공": "0", "일": "1", "이": "2", "삼": "3", "사": "4", "오": "5", "육": "6", "칠": "7", "팔": "8", "구": "9"}
+def speak(items, out, takes=2, seed=5):
+    import torch; torch.set_num_threads(2)
+    from qwen_tts import Qwen3TTSModel
+    m = Qwen3TTSModel.from_pretrained(model("Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-1.7B-Base"), device_map="cpu", dtype=torch.bfloat16); p = m.create_voice_clone_prompt(ref_audio=str(REF), ref_text=RT)
+    for e in items:
+        ok = len(list(out.glob(f"{e['id']}_?.wav"))); n = len(key("".join(e["say"]))); cap = int(n / 4.4 * 12.5) + 24  # 1초에 12.5칸. 끝을 못 맺고 늘어지면 여기서 끊기고 버린다
+        for k in range(6):
+            if ok >= takes: break
+            f = out / f"{e['id']}_{k}.wav"
+            if f.exists(): continue
+            torch.manual_seed(seed + 17 * k + 1000 * (len(e["id"]) % 7)); t = time.time(); w, sr = m.generate_voice_clone(text=" ".join(e["say"]), language="Korean", voice_clone_prompt=p, max_new_tokens=cap); L = len(w[0]) / sr; bad = L > cap / 12.5 - .3; print(f.name, round(L, 1), "초, 만드는 데", round(time.time() - t), "버림" if bad else "", flush=True)
+            if not bad: sf.write(f, w[0], sr); ok += 1
+            del w; gc.collect(); ctypes.CDLL("libc.so.6").malloc_trim(0)  # 비운 메모리를 돌려줘야 느려지지 않는다(메모리 6GB 환경)
+def trim(x, sr, th=.004):
+    i = np.flatnonzero(np.abs(x) > th); return x[max(0, i[0] - int(.03 * sr)): i[-1] + int(.16 * sr)] if len(i) else x
+def key(s): return re.sub(r"[^가-힣0-9a-zA-Z%]", "", s)
+def dist(a, b):
+    p = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        q = [i]
+        for j, y in enumerate(b, 1): q.append(min(p[j] + 1, q[-1] + 1, p[j - 1] + (x != y)))
+        p = q
+    return p[-1]
+def pick(items, out):
+    import parselmouth
+    from faster_whisper import WhisperModel
+    M = WhisperModel(model("mobiuslabsgmbh/faster-whisper-large-v3-turbo", "mobiuslabsgmbh/faster-whisper-large-v3-turbo"), device="cpu", compute_type="int8"); T = {}
+    for e in items:
+        best = None; n = len(e["say"]); want = key("".join(e["say"]))
+        for f in sorted(out.glob(f"{e['id']}_?.wav")):
+            x, sr = sf.read(f); x = trim(x, sr); g = out / "t.wav"; sf.write(g, x, sr)
+            a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(g), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+            seg = list(M.transcribe(a, language="ko", beam_size=5, word_timestamps=True)[0]); ws = [w for s in seg for w in s.words]; txt = "".join(w.word for w in ws)
+            v = parselmouth.Sound(str(g)).to_pitch(time_step=.01, pitch_floor=60, pitch_ceiling=420 if WHO == "f" else 300).selected_array["frequency"]; v = v[v > 0]; f0 = float(np.median(v)); wid = 12 * np.log2(np.percentile(v, 90) / np.percentile(v, 10)); rate = len(want) / (len(x) / sr)
+            err = dist(re.sub(r"[0-9%]", "", key(txt)), re.sub("", "", want)) / len(want)
+            tot = np.cumsum([len(key(s)) for s in e["say"]]) / len(want); L = len(x) / sr; gaps = [((b.start + a_.end) / 2, b.start - a_.end) for a_, b in zip(ws, ws[1:])]; cut = []
+            for q in tot[:-1]:  # 문장 사이: 글자 수로 어림한 자리 가까이에서 가장 긴 쉼
+                c = max(gaps, key=lambda g_: g_[1] - .22 * abs(g_[0] - q * L)) if gaps else (q * L, 0); cut.append(round(float(c[0]), 2))
+            sc = err * 4 + abs(rate - 6.1) * .25 + abs(f0 - HZ) / (HZ / 2) + max(0, max([g_[1] for g_ in gaps] or [0]) - .75) - .06 * min(wid, 11);  # 높낮이가 살아 있는 쪽을 고른다
+            print(f.name, "점수", round(sc, 2), "초당", round(rate, 1), "높이", round(f0), "폭", round(wid, 1), "어긋남", round(err, 2), cut, txt)
+            if best is None or sc < best[0]: best = (sc, x, sr, cut, txt)
+        sf.write(out / f"{e['id']}.wav", best[1], best[2]); T[e["id"]] = dict(len=len(best[1]) / best[2], cut=best[3], heard=best[4])
+    (out / "t.wav").unlink(missing_ok=True); (out / "timing.json").write_text(json.dumps(T, ensure_ascii=False, indent=1))
+if __name__ == "__main__":
+    it = json.loads(pathlib.Path(sys.argv[1]).read_text()); o = pathlib.Path(sys.argv[2]); o.mkdir(parents=True, exist_ok=True); speak(it, o); gc.collect(); ctypes.CDLL("libc.so.6").malloc_trim(0); pick(it, o)

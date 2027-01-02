@@ -16,6 +16,20 @@ def screen(e):
         o += p["head"] + [l for c in p["cap"] for l in c] + p.get("src", [])
         for q in p.get("panel", []): o += [q.get("title", "")] + [str(x) for r in q.get("rows", []) for x in r[:4]] + [str(x) for r in q.get("bars", []) for x in r[:2]]
     return o
+# 대표가 합격시킨 두 편(2027-01-02 그록 5, 태권도 학원비)을 잰 값에서 조금 여유를 둔 바닥. 낮추지 않는다. 못 맞추면 편수를 줄인다
+BASE = dict(장면당=4.0, 첫움직임=.3, 움직임=.3, 밝기=(42, 92), 말빠르기=(6.7, 8.4), 비트레이트=3.0, 그림=3)
+def floor(e, T, mv, lum, size):
+    f = []; I = e["items"] + [e["end"]]; n = sum(len(p["bg"]) for p in I); say = re.sub(r"[^가-힣]", "", "".join(s for p in I for s in p["say"])); sp = len(say) / max(1, T - 1.2); pn = sum(1 for p in e["items"] for q in p.get("panel", [])); br = size * 8 / T / 1e6; a, b = float(np.median(mv[:60])), float(np.median(mv)); v = dict(장면당=round(T / n, 1), 첫_움직임=round(a, 2), 움직임=round(b, 2), 밝기=round(lum), 말빠르기=round(sp, 1), 비트레이트=round(br, 1), 그림=pn)
+    if T / n > BASE["장면당"]: f.append(f"기준보다 장면이 느리게 바뀐다: 한 장면 {T / n:.1f}초(4초 안). 배경을 더 넣는다")
+    if a < BASE["첫움직임"]: f.append(f"첫 2초가 기준보다 멈춰 있다({a:.2f}). 움직이는 사람이 나오는 배경으로 바꾼다")
+    if b < BASE["움직임"]: f.append(f"전체 움직임이 기준보다 적다({b:.2f})")
+    if not BASE["밝기"][0] <= lum <= BASE["밝기"][1]: f.append(f"화면 밝기 {lum:.0f}, 기준은 42~92")
+    if not BASE["말빠르기"][0] <= sp <= BASE["말빠르기"][1]: f.append(f"말 빠르기 1초 {sp:.1f}자, 기준은 6.7~8.4")
+    if br < BASE["비트레이트"]: f.append(f"화질이 기준보다 낮다({br:.1f}Mbps)")
+    if pn < BASE["그림"]: f.append(f"표, 막대, 공식 화면이 {pn}개뿐이다. 셋은 있어야 한다")
+    if not any("rows" in q or "bars" in q for p in e["items"] for q in p.get("panel", [])): f.append("순위 줄이나 막대가 하나도 없다")
+    if not re.search(r"\d", " ".join(e["items"][0]["head"] + [l for c in e["items"][0]["cap"] for l in c] + [str(x) for q in e["items"][0].get("panel", []) for r in q.get("rows", []) + q.get("bars", []) for x in r[1:4]])): f.append("첫 대목에 숫자가 없다")
+    return f, v
 def words(e):
     f = []; T = texts(e)
     for k, v in T.items():
@@ -76,10 +90,11 @@ def video(e):
     try: marks = [x + .9 for p in news.timing(e, e.get("who", "n"))[0] for x in p[1]]
     except FileNotFoundError: marks = [T * (i + .5) / 12 for i in range(12)]  # 다른 자리에서 만든 편은 말소리 자료가 없어 고르게 뽑는다
     marks = sorted({round(min(m, T - .2), 2) for m in marks})
+    mv, lu0, pg = [], [], None
     while True:
         ok, a = c.read()
         if not ok: break
-        t = k / fps
+        t = k / fps; g1 = cv2.resize(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (108, 192), interpolation=cv2.INTER_AREA).astype(np.float32); lu0.append(float(g1.mean())); mv += [] if pg is None else [float(np.abs(g1 - pg).mean())]; pg = g1
         if k % 15 == 0:
             g = cv2.resize(a, (108, 192)).astype(np.float32); m = float(g.mean())
             if m < 10: f.append(f"{t:.1f}초 화면이 너무 어둡다")
@@ -88,6 +103,7 @@ def video(e):
             prev = g
         if marks and t >= marks[0]: shots.append(Image.fromarray(a[..., ::-1]).resize((270, 480), Image.LANCZOS)); marks.pop(0)
         k += 1
+    ff, info["기준과 견준 값"] = floor(e, T, np.array(mv), float(np.mean(lu0)), v.stat().st_size); f += ff
     (H / "qa").mkdir(exist_ok=True); n = 6; o = Image.new("RGB", (n * 276, 486 * -(-len(shots) // n)), "white"); [o.paste(s, (i % n * 276, i // n * 486)) for i, s in enumerate(shots)]; o.save(H / "qa" / f"{e['id']}.jpg", quality=88)
     import pyloudnorm as pl
     with tempfile.TemporaryDirectory() as d:

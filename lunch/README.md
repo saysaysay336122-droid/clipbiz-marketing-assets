@@ -1,6 +1,6 @@
 # 소식 편 만드는 법
 
-클립비즈 인스타(clipbiz2026), 페이스북, 유튜브, 스레드에 매일 세 번 나가는 소식 편이다. 소재, 사실 확인, 글, 예약 규칙은 프로젝트 문서 claude/규칙_점심얘깃거리.md에 있고 그 문서가 먼저다.
+클립비즈 인스타(clipbiz2026), 페이스북, 유튜브, 스레드, 틱톡에 매일 세 번 나가는 소식 편이다. 소재, 사실 확인, 글, 예약 규칙은 프로젝트 문서 claude/규칙_점심얘깃거리.md에 있고 그 문서가 먼저다.
 
 - 목소리 편: 아침 a 07:40, 낮 b 11:20, 저녁 c 19:40. news.py, data/nYYMMDDa.json(본보기 data/n270102.json).
 - 표 편: 목소리를 만들지 못한 날 대신 낸다. lunch.py, data/YYMMDD.json(본보기 data/270104.json).
@@ -8,13 +8,13 @@
 
 ## 목소리 편
 
-1. data/번호.json: corner(AI, 유행, 제도, 사업), tag, day, items 셋(head 두 줄, mark, say 두 문장, cap, panel, bg, src), end(say 두 문장. 둘째는 늘 '구독, 팔로우하시면, 매일 새 소식을 보실 수 있습니다.'), ig, fb, fbc, fbtitle, threads, yt, alt, sources.
+1. data/번호.json: corner(AI, 유행, 제도, 사업), tag, day, items 셋(head 두 줄, mark, say 두 문장, cap, panel, bg, src), end(say 두 문장. 둘째는 늘 '구독, 팔로우하시면, 매일 새 소식을 보실 수 있습니다.'), ig, fb, fbc, fbtitle, threads, tt(틱톡 글), ttitle(틱톡 제목), yt, alt, sources.
 2. 목소리 n은 voice/ref_n2.wav를 기준으로 읽는다(2027-01-02 밤부터). 대목마다 높이가 반음 세 개 반 넘게 다르면 저절로 버리고 다시 읽는다. python3 news.py check, voice(뒤에서 15분 안팎), still, build 차례. voice가 끝나면 voice/take/번호_n/timing.json이 생긴다. 낱말 하나만 고칠 때는 그 대목의 wav만 지우고 다시 돌린다.
 3. 배경은 bg.json 창고에서 고르고 번호로 받는다. bg 폴더는 올리지 않는다. 배경 자리에 [번호, 확대, 가로 중심, 세로 중심]을 쓰면 잘라 낼 수 있다.
 4. 필요한 것: pip install qwen-tts faster-whisper praat-parselmouth pyloudnorm soundfile opencv-python-headless scipy pillow --break-system-packages, ffmpeg. 목소리를 만드는 동안 메모리를 6GB까지 쓴다. 다른 무거운 일과 함께 돌리면 느려지거나 죽는다. MALLOC_ARENA_MAX=1 을 붙인다.
 5. 모델은 voice.py가 허깅페이스에서 파일을 하나씩 받는다(합쳐 2분 안팎). 429가 나오면 스스로 쉬었다 다시 받는다.
 6. 소리: cue_a, cue_b, cue_end(기타 두세 음), stac(짧게 끊은 기타 여덟 음). 모두 실제로 녹음한 기타(FreePats, CC0).
-7. 예약 글: python3 post.py 번호 커밋번호.
+7. 예약 글: python3 post.py 번호 커밋번호 틱톡. 묶음 다섯(인스타, 페이스북, 스레드, 유튜브, 틱톡)이 나온다.
 
 ## 표 편
 

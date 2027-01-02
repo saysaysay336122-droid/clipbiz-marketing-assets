@@ -53,8 +53,10 @@ def pick(items, out):
             v = parselmouth.Sound(str(g)).to_pitch(time_step=.01, pitch_floor=60, pitch_ceiling=420 if WHO == "f" else 300).selected_array["frequency"]; v = v[v > 0]; f0 = float(np.median(v)); wid = 12 * np.log2(np.percentile(v, 90) / np.percentile(v, 10)); rate = len(want) / (len(x) / sr)
             err = dist(re.sub(r"[0-9%]", "", key(txt)), re.sub("", "", want)) / len(want)
             tot = np.cumsum([len(key(s)) for s in e["say"]]) / len(want); L = len(x) / sr; gaps = [((b.start + a_.end) / 2, b.start - a_.end) for a_, b in zip(ws, ws[1:])]; cut = []
-            for q in tot[:-1]:  # 문장 사이: 글자 수로 어림한 자리 가까이에서 가장 긴 쉼
-                c = max(gaps, key=lambda g_: g_[1] - .22 * abs(g_[0] - q * L)) if gaps else (q * L, 0); cut.append(round(float(c[0]), 2))
+            W = [key(w.word) for w in ws]; acc = ""; pre = []
+            for w in W: acc += w; pre.append(acc)
+            for m in range(1, n):  # 문장 사이: 앞 문장까지의 원고와 받아쓰기가 가장 가까운 낱말 뒤, 비슷하면 쉼이 긴 자리
+                a0 = key("".join(e["say"][:m])); k = min(range(len(pre) - 1), key=lambda k: dist(pre[k], a0) - 1.5 * gaps[k][1]) if len(pre) > 1 else 0; cut.append(round(float(gaps[k][0]) if gaps else tot[m - 1] * L, 2))
             sc = err * 4 + abs(rate - 6.1) * .25 + abs(f0 - HZ) / (HZ / 2) + max(0, max([g_[1] for g_ in gaps] or [0]) - .75) - .06 * min(wid, 11);  # 높낮이가 살아 있는 쪽을 고른다
             print(f.name, "점수", round(sc, 2), "초당", round(rate, 1), "높이", round(f0), "폭", round(wid, 1), "어긋남", round(err, 2), cut, txt)
             if best is None or sc < best[0]: best = (sc, x, sr, cut, txt)

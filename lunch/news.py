@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from lunch import F, tw, fit, BAD, WORDS, ease, W, HH, FPS
 from three import chain, SR
 H = pathlib.Path(__file__).resolve().parent; L, R = 64, 984; GAP, LEAD, TAIL = .15, .10, 1.1; TEMPO = dict(n=1.24, m=1.2); RED, YEL, WH, GR = (212, 30, 38), (255, 214, 51), (255, 255, 255), (206, 208, 214); PY = 716
+COL = {"AI": (212, 30, 38), "유행": (206, 32, 104), "제도": (24, 92, 196), "사업": (10, 124, 82)}  # 왼쪽 위 표와 강조 줄의 색. 자료의 corner로 고른다
 def check(e):
     o = []; P = e["items"] + [e["end"]]; t = []
     def walk(x): [walk(y) for y in (x.values() if isinstance(x, dict) else x)] if isinstance(x, (dict, list)) else t.append(str(x))
@@ -17,6 +18,8 @@ def check(e):
         o += [f"자막이 길다: {l}" for c in p["cap"] for l in c if tw(l, F("B", 54)) > R - L - 48 or len(c) > 2]; o += [f"제목이 길다: {l}" for l in p["head"] if fit(l, "K", 132, R - L) < 100]
     for p in e["items"]:
         if not p.get("src"): o.append("소식마다 출처")
+    if e.get("corner", "AI") not in COL: o.append("corner는 AI, 유행, 제도, 사업 가운데 하나")
+    if "팔로우" not in e["end"]["say"][-1] or "구독" not in e["end"]["say"][-1]: o.append("마지막 문장에 구독, 팔로우 안내 멘트가 없다")
     if len(e.get("sources", [])) < 4: o.append("출처 주소 네 곳 이상")
     return o
 def vdir(e, who): return H / "voice" / "take" / f"{e['id']}_{who}"
@@ -44,7 +47,7 @@ def layer(h=HH): im = Image.new("RGBA", (W, h), (0, 0, 0, 0)); return im, ImageD
 def pre(im): a = np.asarray(im).astype(np.float32); al = a[..., 3:] / 255; return a[..., :3] * al, al
 class S:
     def __init__(s, e, who):
-        s.e = e; s.P, s.T = timing(e, who); s.N = int(s.T * FPS); s.I = e["items"] + [e["end"]]; s.vc = {}; s.head = []; s.cap = []; s.pan = []
+        global RED; RED = COL[e.get("corner", "AI")]; s.e = e; s.P, s.T = timing(e, who); s.N = int(s.T * FPS); s.I = e["items"] + [e["end"]]; s.vc = {}; s.head = []; s.cap = []; s.pan = []
         y = np.arange(HH, dtype=np.float32)[:, None, None]; s.g = (.60 - .22 * np.clip((720 - y) / 720, 0, 1) - .26 * np.clip((y - 1150) / 500, 0, 1)); s.tint = np.array((.92, .97, 1.06), np.float32)
         im, d = layer(140); z = F("K", 46); w = tw(e["tag"], z); d.rectangle((L, 18, L + w + 44, 90), fill=RED); d.text((L + 22, 54), e["tag"], font=z, fill=WH, anchor="lm"); d.text((L + w + 70, 55), e["day"], font=F("B", 42), fill=WH, anchor="lm"); s.top = pre(im)
         for i, p in enumerate(s.I):

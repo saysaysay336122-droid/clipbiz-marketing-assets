@@ -2,7 +2,7 @@
 사용: python3 lunch.py check 파일.json...   글자와 기호, 길이 검사
       python3 lunch.py still 파일.json...   첫 화면과 6초 화면을 out.jpg 한 장으로
       python3 lunch.py build 파일.json...   pub/번호.mp4, pub/번호.jpg
-자료 형식은 data/270104.json을 본다. 사진은 ph/번호.jpg(Pexels). 소리는 tone.flac(직접 만든 10초 이어지는 곡)."""
+자료 형식은 data/270104.json을 본다. 사진은 ph/번호.jpg(Pexels). 소리는 tone.flac(직접 적은 10초 이어지는 곡, 실제로 녹음한 기타 음원 CC0)."""
 import sys, json, pathlib, subprocess, re, unicodedata, numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 H = pathlib.Path(__file__).resolve().parent; W, HH, FPS, TOT = 1080, 1920, 30, 10.0
